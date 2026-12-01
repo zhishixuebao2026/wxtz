@@ -130,7 +130,7 @@ uncachedPortraits.length ? ng('人物画像未预存离线：' + uncachedPortrai
 portraitRefs.length >= 27 ? ok('人物画像覆盖至少二十七位有据人物') : ng('人物画像覆盖不足：当前 ' + portraitRefs.length + ' 幅');
 const reducedMotionGlobal = /@media \(prefers-reduced-motion: reduce\)[\s\S]*?scroll-behavior: auto !important[\s\S]*?transition-duration: 0\.01ms !important/.test(css);
 reducedMotionGlobal ? ok('全站统一尊重减少动态偏好') : ng('全站缺少减少动态偏好的兜底规则');
-/@media\(max-width:560px\)\{\.shiju-city,#shijuTails\{grid-template-columns:minmax\(0,1fr\)\}\}/.test(css) ? ok('拾句窄屏网格可收缩，320 像素视口不横溢') : ng('拾句京谚或卷尾网格在窄屏仍设固定最小宽度');
+/@media\(max-width:560px\)\{\.shiju-city\{grid-template-columns:minmax\(0,1fr\)\}\}/.test(css) ? ok('拾句窄屏网格可收缩，320 像素视口不横溢') : ng('拾句京谚网格在窄屏仍设固定最小宽度');
 const unicodeRanges = [];
 for (const m of fontCss.matchAll(/unicode-range:\s*([^;}]+)/g)) {
   for (const part of m[1].split(',')) {
@@ -842,7 +842,7 @@ const disclosuresRemoved = repeatedImageDisclosures.every(text => !visibleImageD
 disclosuresRemoved ? ok('插图旁不再重复堆叠声明；替代文字仍保留') : ng('插图旁仍有重复声明文字');
 const srcBlock = (appSrc.match(/var SOURCES = \[([\s\S]*?)\n    \];/) || [0, ''])[1];
 const srcCount = (srcBlock.match(/name: '/g) || []).length;
-const tipOk = html.indexOf('全书二十一篇') >= 0 && html.indexOf('索引二十一源') >= 0 && pageIds.length === 21 && srcCount === 21 && /data\/daily\.js\?v=\d+/.test(html) && /data\/daily\.js\?v=\d+/.test(swSource) && /data\/observatory\.js\?v=\d+/.test(html) && /data\/observatory\.js\?v=\d+/.test(swSource) && /data\/artifacts\.js\?v=\d+/.test(html) && /data\/artifacts\.js\?v=\d+/.test(swSource) && /data\/places\.js\?v=\d+/.test(html) && /data\/places\.js\?v=\d+/.test(swSource);
+const tipOk = html.indexOf('全书二十一篇') >= 0 && pageIds.length === 21 && srcCount === 21 && /data\/daily\.js\?v=\d+/.test(html) && /data\/daily\.js\?v=\d+/.test(swSource) && /data\/observatory\.js\?v=\d+/.test(html) && /data\/observatory\.js\?v=\d+/.test(swSource) && /data\/artifacts\.js\?v=\d+/.test(html) && /data\/artifacts\.js\?v=\d+/.test(swSource) && /data\/places\.js\?v=\d+/.test(html) && /data\/places\.js\?v=\d+/.test(swSource);
 tipOk ? ok('初见笺、篇目、索引与离线数据一致（二十一篇 · 二十一源）') : ng('初见笺计数脱节：实况 ' + pageIds.length + ' 篇 · ' + srcCount + ' 源，或新增设定未纳入离线册');
 
 console.log('\n【结论】' + (warn.length ? '需处理 ' + warn.length + ' 项' : '全部通过'));

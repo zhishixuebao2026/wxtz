@@ -2553,10 +2553,10 @@
     render(cur);
   }
 
-    /* ---------------- 拾句（谚、令、尾四池合页） ---------------- */
+    /* ---------------- 拾句（账房谚、京谚两池） ---------------- */
   function buildShiju() {
     txt($('#shijuLead'), '中界的账房没有座右铭，只有递到嘴边的句子。');
-    txt($('#shijuPre'), '这页不收字，收的是账的口气：京谚记一京的脾气，岁令记一年的步子，卷尾记每一桩旧事的落点。点京谚，进城看它的起处；点卷尾，回异闻找它的来路；账房谚点一下，盖一枚「抄」印。');
+    txt($('#shijuPre'), '这一页只收两样：账房里传下来的老话，和十三京各自的一句脾气。老话可盖一枚「抄」印；京谚点开，进那座城的卷宗。');
     var say = $('#shijuSay');
     say.innerHTML = '';
     WXSAYINGS.forEach(function (s) {
@@ -2594,26 +2594,6 @@
       card.addEventListener('click', goC);
       card.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); goC(); } });
       cy.appendChild(card);
-    });
-    var sl = $('#shijuSuiling');
-    sl.innerHTML = '';
-    WXSUILING.months.forEach(function (mo) {
-      var card = el('div', 'shiju-card');
-      card.setAttribute('role', 'button'); card.setAttribute('tabindex', '0');
-      card.appendChild(txt(el('span', 'sj-city'), mo.m + ' · ' + mo.name));
-      card.appendChild(txt(el('span', 'sj-body'), mo.order));
-      card.addEventListener('click', function () { show('suiling'); });
-      sl.appendChild(card);
-    });
-    var tl = $('#shijuTails');
-    tl.innerHTML = '';
-    WXSTORIES.forEach(function (st) {
-      var card = el('div', 'shiju-card tail');
-      card.setAttribute('role', 'button'); card.setAttribute('tabindex', '0');
-      card.appendChild(txt(el('span', 'sj-city'), st.no + '《' + st.title + '》'));
-      card.appendChild(txt(el('span', 'sj-body'), st.tail));
-      card.addEventListener('click', function () { show('stories'); });
-      tl.appendChild(card);
     });
   }
 

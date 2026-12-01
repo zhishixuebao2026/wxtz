@@ -29,11 +29,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2311100e'/%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='none' stroke='%23c0402e' stroke-width='2'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23c8a35a' font-family='serif'%3E%E8%B4%A6%3C/text%3E%3C/svg%3E">
 <!-- 自托管霞鹜文楷 Lite：页面无需依赖第三方字体/CDN，离线也能正确显示中文 -->
 <link rel="stylesheet" href="assets/fonts/lxgwwenkailite-regular.css">
-<link rel="stylesheet" href="assets/style.css?v=205">
+<link rel="stylesheet" href="assets/style.css?v=206">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
-<noscript><div class="nosig">此站全篇依 JS 成册——请开 JavaScript 后入站。<br>本站纯静：离线双击 index.html 亦可读，无需服务器。</div></noscript>
+<noscript><div class="nosig">这册书要靠 JavaScript 才翻得开，请开启后再入站。<br>它不依赖服务器：存到本机，断网也能读。</div></noscript>
 <div class="grain" aria-hidden="true"></div>
 <button type="button" id="backToTop" class="back-to-top" aria-label="回到卷首" title="回到卷首"><span aria-hidden="true">↑</span><i>卷首</i></button>
 
@@ -124,7 +124,7 @@
     <section class="reading-routes" aria-labelledby="readingRoutesTitle">
       <div class="reading-routes-head">
         <div><span class="reading-routes-kicker">读法不止一种 · 自选起步</span><h3 id="readingRoutesTitle">入卷路引</h3></div>
-        <p>全书不必从头读到尾。三条短路，各有入口；每一站都能直达原卷，读到哪里，本机便记到哪里。</p>
+        <p>全书不必从头读到尾。三条短路，各有入口；每一站都能直达原卷，读到哪儿，下回接着读。</p>
       </div>
       <div class="reading-route-grid" id="readingRouteGrid" role="group" aria-label="三条主题阅读路径"></div>
     </section>
@@ -147,23 +147,17 @@
       <button id="bibleBtnHome">存抄本</button>
     </div>
     <details id="firstGuide" class="first-guide">
-      <summary class="fg-summary"><span>初见笺 · 墨序</span><span class="fg-summary-note">十二条导读 · 点开阅览</span></summary>
-      <p class="fg-line">这个世界，凡有点者皆可点：</p>
+      <summary class="fg-summary"><span>初见笺 · 墨序</span><span class="fg-summary-note">六条导读 · 点开阅览</span></summary>
+      <p class="fg-line">这册书里，凡带金点处皆可点开：</p>
       <ul>
         <li>正文里字下点金 → 入词库、入人物志、入京卷宗；</li>
         <li>图上点京、点道、点桩 → 就地开卷宗桩签；</li>
-        <li>信路页辨封牒、搭票、背话：回执能证交接，不替来文作真；</li>
-        <li>人物卡点开弹出详传；传内另点「看关系网」，画像可全屏细看；</li>
+        <li>人物卡点开是详传，传内另点「看关系网」，画像可全屏细看；</li>
         <li>异闻卷尾三签：岁令、谱、线——点「线」只展这一条线的卷；</li>
-        <li>公门与故纸里的卷号 → 直回该桩公案；</li>
-        <li>卷首 ★ → 收卷入自家架上（存你本机）；卷目旁「我架」一签，只看收过的。</li>
-        <li>人间试账诸案：逐策看贷方、借方与余账，点京名可回天地图。</li>
-        <li>货殖页「仓衡三制」：切换丰年、青黄、水患，看三种仓的粮如何过账。</li>
-        <li>街巷日用页切换赠、借、共签：对照巷牌原记与止界，不把人情自动记作欠债。</li>
-        <li>见物页十件器具各归一域：看它留下什么痕，也看它不能替谁作证。</li>
-        <li>更新志页「存抄本」——整部书当场抄成一部抄本带走，不经网络。</li>
+        <li>卷首 ★ 收卷入自家架上；卷目旁「我架」一签，只看收过的；</li>
+        <li>更新志页「存抄本」——整部书当场抄成一部抄本带走。</li>
       </ul>
-      <p class="fg-tip">全书二十一篇，索引二十一源。收讫入站。</p>
+      <p class="fg-tip">全书二十一篇，各有出处，随点随读。余下的，翻到哪页自会看见。</p>
     </details>
     <article class="ns-card" id="newestStory" hidden></article>
     <p class="home-tally" id="homeTally"></p>
@@ -337,10 +331,6 @@
     <h3 class="sec-title"><span>京谚</span><em>CITY SAYINGS</em></h3>
     <p class="lead">十三京，一京一句。点一句，进那座城的卷宗。</p>
     <div class="shiju-city" id="shijuCity"></div>
-    <h3 class="sec-title"><span>岁令</span><em>THE YEAR'S ORDERS</em></h3>
-    <div id="shijuSuiling"></div>
-    <h3 class="sec-title"><span>卷尾</span><em>STORY TAILS</em></h3>
-    <div id="shijuTails"></div>
   </section>
 
   <!-- ================= 索引 ================= -->
@@ -459,32 +449,32 @@
 <footer class="foot">
   <p class="ticker" id="ticker" aria-live="off"></p>
   <p class="footline">万象天账 · 墨序司异闻籍 ——账不平，天不活。</p>
-  <p class="ver">版本 v1.64.1 · 资源戳 v=205 · 每笔有据，疑处留白。</p>
+  <p class="ver">版本 v1.65.0 · 资源戳 v=206 · 每笔有据，疑处留白。</p>
 </footer>
 
-<script src="data/core.js?v=205"></script>
-<script src="data/cities.js?v=205"></script>
-<script src="data/places.js?v=205"></script>
-<script src="data/beings.js?v=205"></script>
-<script src="data/timeline.js?v=205"></script>
-<script src="data/suiling.js?v=205"></script>
-<script src="data/organs.js?v=205"></script>
-<script src="data/arcs.js?v=205"></script>
-<script src="data/docs.js?v=205"></script>
-<script src="data/lexicon.js?v=205"></script>
-  <script src="data/sayings.js?v=205"></script>
-  <script src="data/goods.js?v=205"></script>
-  <script src="data/stakes.js?v=205"></script>
-<script src="data/stories.js?v=205"></script>
-<script src="data/characters.js?v=205"></script>
-<script src="data/relations.js?v=205"></script>
-<script src="data/updates.js?v=205"></script>
-<script src="data/trials.js?v=205"></script>
-<script src="data/granaries.js?v=205"></script>
-<script src="data/relay.js?v=205"></script>
-<script src="data/daily.js?v=205"></script>
-<script src="data/observatory.js?v=205"></script>
-<script src="data/artifacts.js?v=205"></script>
-<script src="assets/app.js?v=205"></script>
+<script src="data/core.js?v=206"></script>
+<script src="data/cities.js?v=206"></script>
+<script src="data/places.js?v=206"></script>
+<script src="data/beings.js?v=206"></script>
+<script src="data/timeline.js?v=206"></script>
+<script src="data/suiling.js?v=206"></script>
+<script src="data/organs.js?v=206"></script>
+<script src="data/arcs.js?v=206"></script>
+<script src="data/docs.js?v=206"></script>
+<script src="data/lexicon.js?v=206"></script>
+  <script src="data/sayings.js?v=206"></script>
+  <script src="data/goods.js?v=206"></script>
+  <script src="data/stakes.js?v=206"></script>
+<script src="data/stories.js?v=206"></script>
+<script src="data/characters.js?v=206"></script>
+<script src="data/relations.js?v=206"></script>
+<script src="data/updates.js?v=206"></script>
+<script src="data/trials.js?v=206"></script>
+<script src="data/granaries.js?v=206"></script>
+<script src="data/relay.js?v=206"></script>
+<script src="data/daily.js?v=206"></script>
+<script src="data/observatory.js?v=206"></script>
+<script src="data/artifacts.js?v=206"></script>
+<script src="assets/app.js?v=206"></script>
 </body>
 </html>
