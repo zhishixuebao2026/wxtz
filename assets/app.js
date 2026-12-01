@@ -175,18 +175,28 @@
     }
   } catch (e) {}
   var fontDown = $('#fontDown'), fontUp = $('#fontUp'), fsLevel = $('#fsLevel');
+  var mFontDown = $('#mFontDown'), mFontUp = $('#mFontUp'), mFsLevel = $('#mFsLevel');
   function applyFontScale() {
     var lv = FS_LEVELS[fsIndex];
     document.documentElement.style.setProperty('--content-zoom', String(lv.z));
     if (fsLevel) txt(fsLevel, lv.label);
+    if (mFsLevel) txt(mFsLevel, lv.label);
     if (fontDown) fontDown.disabled = fsIndex === 0;
     if (fontUp) fontUp.disabled = fsIndex === FS_LEVELS.length - 1;
+    if (mFontDown) mFontDown.disabled = fsIndex === 0;
+    if (mFontUp) mFontUp.disabled = fsIndex === FS_LEVELS.length - 1;
     try { localStorage.setItem(FS_KEY, String(fsIndex)); } catch (e) {}
   }
   if (fontDown) fontDown.addEventListener('click', function () {
     if (fsIndex > 0) { fsIndex--; applyFontScale(); }
   });
   if (fontUp) fontUp.addEventListener('click', function () {
+    if (fsIndex < FS_LEVELS.length - 1) { fsIndex++; applyFontScale(); }
+  });
+  if (mFontDown) mFontDown.addEventListener('click', function () {
+    if (fsIndex > 0) { fsIndex--; applyFontScale(); }
+  });
+  if (mFontUp) mFontUp.addEventListener('click', function () {
     if (fsIndex < FS_LEVELS.length - 1) { fsIndex++; applyFontScale(); }
   });
   applyFontScale();
@@ -277,6 +287,11 @@
         document.documentElement.style.scrollBehavior = priorBehavior;
       }
     }
+    (function () {
+      var nav = document.getElementById('mobileNav');
+      var bottom = nav ? nav.getBoundingClientRect().bottom : 58;
+      mobilePagePopover.style.top = Math.max(0, Math.round(bottom + 8)) + 'px';
+    })();
     mobilePicker.classList.add('is-open');
     mobilePageTrigger.setAttribute('aria-expanded', 'true');
     mobilePagePopover.setAttribute('aria-hidden', 'false');
@@ -410,12 +425,24 @@
     var root = document.documentElement, span = root.scrollHeight - root.clientHeight;
     return span > 0 ? Math.max(0, Math.min(1, readY() / span)) : 0;
   }
+  (function () {
+    var tools = document.getElementById('readerTools');
+    if (!tools) return;
+    var onScroll = function () {
+      var top = tools.getBoundingClientRect().top;
+      tools.classList.toggle('is-stuck', top <= 1 && window.scrollY > 40);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
   function updateReaderUI(ratio) {
     ratio = ratio == null ? scrollRatio() : ratio;
     var pos = $('#readerPosition'), pct = $('#readerPercent'), fill = $('#readerTrackFill'), resume = $('#readerContinue');
+    var mfill = $('#mReaderFill');
     if (pos) txt(pos, '正在读 · ' + pageLabel(CUR));
     if (pct) txt(pct, Math.round(ratio * 100) + '%');
     if (fill) fill.style.width = (ratio * 100).toFixed(1) + '%';
+    if (mfill) mfill.style.width = (ratio * 100).toFixed(1) + '%';
     if (resume) {
       resume.disabled = !LAST_READING;
       resume.title = LAST_READING ? '续读：' + pageLabel(LAST_READING.page) + ' · ' + Math.round((LAST_READING.ratio || 0) * 100) + '%' : '读过一段后，此处会记下续读位置';
@@ -841,7 +868,7 @@
   var cityById = {};
   /* ---------------- 图卷走看：滚轮缩放 / 拖拽平移 / 双击复位 ---------------- */
   function attachPanZoom(svg, W, H) {
-    if (!svg) return;
+    if (!svg) return null;
     var vb = { x: 0, y: 0, w: W, h: H };
     function apply() { svg.setAttribute('viewBox', vb.x.toFixed(1) + ' ' + vb.y.toFixed(1) + ' ' + vb.w.toFixed(1) + ' ' + vb.h.toFixed(1)); }
     function clamp() {
@@ -860,8 +887,17 @@
       vb.y = py - (py - vb.y) * (nw / vb.h);
       vb.w = nw; clamp(); apply();
     }
-    svg.addEventListener('dblclick', function () { vb = { x: 0, y: 0, w: W, h: H }; apply(); });
-    /* v1.05.0 缩放平移重写：Ctrl/⌘+滚轮（触控板捏合同此）绕光标缩放，普通滚轮照常翻页不劫持；
+    function setView(x, y, w, h) {
+      vb = { x: x, y: y, w: w, h: h };
+      apply();
+    }
+    function reset() { vb = { x: 0, y: 0, w: W, h: H }; apply(); }
+    function zoomBy(k) {
+      var r = svg.getBoundingClientRect();
+      zoomAt(r.left + r.width / 2, r.top + r.height / 2, k);
+    }
+    svg.addEventListener('dblclick', reset);
+    /* v1.05.0 缩放平移：Ctrl/⌘+滚轮（触控板捏合同此）绕光标缩放，普通滚轮照常翻页不劫持；
        左键拖拽不做 pointer 捕获（不吞京点点击），位移超 6px 则本次点击作废；拖中按增量续锚，缩放不跳图。 */
     svg.addEventListener('wheel', function (e) {
       if (!e.ctrlKey && !e.metaKey) return;
@@ -870,11 +906,43 @@
     }, { passive: false });
     (function () {
       var st = null, swallow = false;
+      var pts = {};
+      var pinch = null;
+      function twoPts() {
+        var keys = Object.keys(pts);
+        return keys.length >= 2 ? [pts[keys[0]], pts[keys[1]]] : null;
+      }
       svg.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') {
+          pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+          var two = twoPts();
+          if (two) {
+            pinch = { d: Math.hypot(two[0].x - two[1].x, two[0].y - two[1].y) || 1,
+              cx: (two[0].x + two[1].x) / 2, cy: (two[0].y + two[1].y) / 2, w: vb.w };
+            svg.classList.add('grabbing');
+          }
+          return;
+        }
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
         st = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y, moved: false };
       });
       window.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch' && pts[e.pointerId]) {
+          pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+          var two = twoPts();
+          if (pinch && two) {
+            var d = Math.hypot(two[0].x - two[1].x, two[0].y - two[1].y) || 1;
+            var r0 = svg.getBoundingClientRect();
+            var px = (pinch.cx - r0.left) / r0.width * pinch.w + vb.x;
+            var py = (pinch.cy - r0.top) / r0.height * (pinch.w * H / W) + vb.y;
+            var nw = Math.max(W / 5, Math.min(W, pinch.w * pinch.d / d));
+            var nh = nw * H / W;
+            vb.x = px - (px - vb.x) * (nw / vb.w);
+            vb.y = py - (py - vb.y) * (nh / vb.h);
+            vb.w = nw; vb.h = nh; clamp(); apply();
+          }
+          return;
+        }
         if (!st) return;
         var ddx = e.clientX - st.x, ddy = e.clientY - st.y;
         if (!st.moved) {
@@ -888,12 +956,19 @@
         clamp(); apply();
         st.x = e.clientX; st.y = e.clientY; st.vx = vb.x; st.vy = vb.y;
       });
-      window.addEventListener('pointerup', function () {
+      function lift(e) {
+        if (e && e.pointerType === 'touch') {
+          delete pts[e.pointerId];
+          if (Object.keys(pts).length < 2) pinch = null;
+          if (!Object.keys(pts).length) svg.classList.remove('grabbing');
+          return;
+        }
         if (st && st.moved) swallow = true;
         st = null;
         svg.classList.remove('grabbing');
-      });
-      window.addEventListener('pointercancel', function () { st = null; svg.classList.remove('grabbing'); });
+      }
+      window.addEventListener('pointerup', lift);
+      window.addEventListener('pointercancel', lift);
       svg.addEventListener('click', function (e) {
         if (swallow) { swallow = false; e.stopPropagation(); e.preventDefault(); }
       }, true);
@@ -907,9 +982,8 @@
         b.setAttribute('aria-label', bt[1] ? (bt[1] < 1 ? '放大' : '缩小') : '复位');
         b.addEventListener('click', function (e) {
           e.stopPropagation();
-          if (!bt[1]) vb = { x: 0, y: 0, w: W, h: H };
-          else { var r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, bt[1]); }
-          apply();
+          if (!bt[1]) reset();
+          else zoomBy(bt[1]);
         });
         bar.appendChild(b);
       });
@@ -918,6 +992,10 @@
       bar.appendChild(pzHint);
       wrap.appendChild(bar);
     }
+    function setSize(nw, nh) { W = nw; H = nh; vb = { x: 0, y: 0, w: nw, h: nh }; apply(); }
+    var ctrl = { setView: setView, reset: reset, zoomBy: zoomBy, setSize: setSize, get: function () { return vb; } };
+    svg.__pz = ctrl;
+    return ctrl;
   }
 
   function buildMap() {
@@ -1013,11 +1091,12 @@
       sv('path', { d: 'M' + (p[0] - 14) + ',' + (p[1] + 12) + ' L' + p[0] + ',' + (p[1] - 10) + ' L' + (p[0] + 14) + ',' + (p[1] + 12), fill: 'none', stroke: 'rgba(74,84,66,.8)', 'stroke-width': '1.6' }, lmg);
     });
     WXMAP.landmarks.forEach(function (l) {
-      var landmark = sv('g', { 'class': 'lm-item', 'data-landmark': l.id, tabindex: '0', role: 'button',
+      var landmark = sv('g', { 'class': 'lm-item' + (Math.abs(l.x - 500) < 80 ? ' lm-spine' : ''), 'data-landmark': l.id, tabindex: '0', role: 'button',
         'aria-label': l.t + ' · ' + l.s + '，按回车查看地标图景' }, lmg);
       sv('circle', { cx: l.x, cy: l.y + 4, r: 42, 'class': 'lm-hit' }, landmark);
-      sv('text', { x: l.x, y: l.y, 'text-anchor': 'middle', 'class': 'lm-t', text: l.t }, landmark);
-      sv('text', { x: l.x, y: l.y + 14, 'text-anchor': 'middle', 'class': 'lm-s', text: l.s }, landmark);
+      var ly = l.y + (l.dy || 0);   /* 名可另行让位：山形、波纹在处，字须避之 */
+      sv('text', { x: l.x, y: ly, 'text-anchor': 'middle', 'class': 'lm-t', text: l.t }, landmark);
+      sv('text', { x: l.x, y: ly + 14, 'text-anchor': 'middle', 'class': 'lm-s', text: l.s }, landmark);
       var tip = sv('title', {}, landmark);
       tip.textContent = l.t + ' · 点选查看图景与设定；不作实测方位。';
     });
@@ -1074,8 +1153,7 @@
         kept.push(box(c.pos[0], c.pos[1] + 21, 38, 15));
         kept.push(box(c.pos[0] + 8, c.pos[1] - 10, 18, 13));
       });
-      kept.push(box(500, 340, 26, 210));                                  /* 金沟竖注 */
-      kept.push(box(500, 22, 180, 26));                                   /* 存疑之框 */
+      kept.push(box(500, 22, 190, 30));                                   /* 页外悬牌（天账庭 · 存疑） */
       WXMAP.landmarks.forEach(function (l) { kept.push(box(l.x, l.y + 5, 110, 26)); });
       kept.push(box(215, 660, 74, 14)); kept.push(box(785, 660, 74, 14));  /* 坑／海名 */
       if (typeof WXSTAKES !== 'undefined') WXSTAKES.forEach(function (k) {
@@ -1109,8 +1187,20 @@
             });
           }
           if (found) {
-            setAttrs(g2.lb, { x: found.cx.toFixed(1), y: (found.cy - 3).toFixed(1) });
-            setAttrs(g2.ln, { x: found.cx.toFixed(1), y: (found.cy + 9).toFixed(1) });
+            var cx2 = found.cx;
+            /* 桥名居中于金沟；脊名免得贴着页缘只剩半个字 */
+            if (g2.rd.kind === '脊') {
+              if (cx2 - w / 2 < 570 && cx2 + w / 2 > 546) cx2 = 572 + w / 2;
+              if (cx2 + w / 2 > 430 && cx2 - w / 2 < 454) cx2 = 428 - w / 2;
+            }
+            setAttrs(g2.lb, { x: cx2.toFixed(1), y: (found.cy - 3).toFixed(1) });
+            setAttrs(g2.ln, { x: cx2.toFixed(1), y: (found.cy + 9).toFixed(1) });
+            if (g2.rd.kind === '桥') {   /* 桥身横在字中间不好看，两名一并抬到桥脊之上 */
+              setAttrs(g2.lb, { y: (found.cy - 17).toFixed(1) });
+              setAttrs(g2.ln, { y: (found.cy - 6).toFixed(1) });
+            }
+            if (Math.abs(cx2 - 500) < 46) g2.grp.classList.add('rd-gut');
+            found.bb.x0 += cx2 - found.cx; found.bb.x1 += cx2 - found.cx;
             kept.push(found.bb);
           } else {
             var mp = at(g2, 0.5);
@@ -1191,15 +1281,18 @@
           'aria-label': '灰廊 · 点选查看页缝地物图景与设定' }, svg);
         sv('path', { d: 'M60,728 C240,746 760,746 940,728', fill: 'none', stroke: 'transparent', 'stroke-width': '28', 'class': 'map-place-hit' }, corridor);
         sv('path', { d: 'M60,728 C240,746 760,746 940,728', fill: 'none', stroke: '#4a5a68', 'stroke-width': '1.6', 'stroke-dasharray': '9 7', opacity: '.8', 'pointer-events': 'none' }, corridor);
-        sv('text', { 'class': 'exl', x: 938, y: 714, 'text-anchor': 'end', text: '灰廊（页缝）', fill: '#55606e', 'pointer-events': 'none' }, corridor);
+        sv('text', { 'class': 'exl exl-dark', x: 938, y: 714, 'text-anchor': 'end', text: '灰廊（页缝）', fill: '#8494a6', 'pointer-events': 'none' }, corridor);
       }
     });
 
     var court = WXMAP.ghost;
     var courtGroup = sv('g', { 'class': 'map-place map-place-court', 'data-place': court.placeId || court.id, tabindex: '0', role: 'button',
       'aria-label': court.name + ' · ' + court.text + '，点选查看图景与设定' }, svg);
-    sv('ellipse', { cx: court.pos[0], cy: court.pos[1] + 18, rx: 78, ry: 22, fill: 'transparent', stroke: 'transparent', 'class': 'map-place-hit' }, courtGroup);
-    sv('text', { x: court.pos[0], y: court.pos[1] + 22, 'text-anchor': 'middle', text: court.name + ' · ' + court.text,
+    /* 页外地物悬于书脊之上：一块牌，压在脊头，不与纸面上的字抢位 */
+    sv('rect', { x: court.pos[0] - 62, y: court.pos[1] + 6, width: 124, height: 26, rx: 2, fill: 'rgba(16,13,10,.74)',
+      stroke: 'rgba(198,166,108,.34)', 'stroke-width': '1', 'stroke-dasharray': '3 4', 'pointer-events': 'none' }, courtGroup);
+    sv('ellipse', { cx: court.pos[0], cy: court.pos[1] + 16, rx: 78, ry: 20, fill: 'transparent', stroke: 'transparent', 'class': 'map-place-hit' }, courtGroup);
+    sv('text', { x: court.pos[0], y: court.pos[1] + 24, 'text-anchor': 'middle', text: court.name + ' · ' + court.text,
       'class': 'ghost-txt', 'pointer-events': 'none', style: 'paint-order:stroke;stroke:rgba(11,14,18,.78);stroke-width:2.6px' }, courtGroup);
 
     var lead = $('#mapLead');
@@ -1250,7 +1343,57 @@
         if (rdEl) { e.preventDefault(); openRoad(+rdEl.getAttribute('data-i')); revealMapDetail(); }
       }
     });
-    attachPanZoom(svg, 1000, 760);
+    /* 页缝裁字：金沟一道宽八十八，单页视图下居缝之字只剩半截。
+       凡字跨缝逾二厘者，标记出来，单页时整字不出；全图时照旧。
+       图未上屏时无从量字，故等它真有了尺寸再量一遍。 */
+    var gtDone = false;
+    function markGutterTexts() {
+      if (gtDone) return;
+      var hit = 0;
+      svg.querySelectorAll('text').forEach(function (t) {
+        var bb;
+        try { bb = t.getBBox(); } catch (err) { return; }
+        if (!bb || !bb.width) return;
+        hit++;
+        var cutL = bb.x < 458 && (bb.x + bb.width) > 460;
+        var cutR = bb.x < 540 && (bb.x + bb.width) > 542;
+        if (cutL || cutR) t.classList.add('gt-clip');
+      });
+      if (hit) gtDone = true;
+    }
+    if (window.ResizeObserver) {
+      var gtRO = new ResizeObserver(function () {
+        if (svg.getBoundingClientRect().width < 8) return;
+        markGutterTexts();
+        if (gtDone) gtRO.disconnect();
+      });
+      gtRO.observe(svg);
+    }
+    requestAnimationFrame(markGutterTexts);
+
+    var pz = attachPanZoom(svg, 1000, 760);
+    (function () {
+      var views = $$('#mapViews button');
+      var wrap = svg.closest('.map-wrap');
+      var narrow = window.matchMedia('(max-width: 720px)').matches;
+      /* 单页视图与纸面严丝合缝：纸自 x=52 起、宽 404，纵 34 起、高 664，四周各留二厘白边 */
+      var SIZES = { full: [0, 0, 1000, 760], left: [50, 32, 408, 668], right: [542, 32, 408, 668] };
+      function mark(v) {
+        views.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-view') === v); b.setAttribute('aria-pressed', b.getAttribute('data-view') === v ? 'true' : 'false'); });
+        if (wrap) wrap.setAttribute('data-view', v);
+      }
+      function go(v) {
+        if (!SIZES[v] || !pz) return;
+        pz.setView.apply(null, SIZES[v]);
+        mark(v);
+      }
+      views.forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-view')); }); });
+      var zi = $('#mapZoomIn'), zo = $('#mapZoomOut'), zr = $('#mapZoomReset');
+      if (zi) zi.addEventListener('click', function () { if (pz) pz.zoomBy(0.84); });
+      if (zo) zo.addEventListener('click', function () { if (pz) pz.zoomBy(1.19); });
+      if (zr) zr.addEventListener('click', function () { go(narrow ? 'left' : 'full'); });
+      if (narrow && pz) { pz.setView.apply(null, SIZES.left); mark('left'); } else mark('full');
+    })();
     openCity('zhao');
   }
   function revealMapDetail() {
@@ -1375,13 +1518,21 @@
       title: c.name, page: c.page, item: c });
     if (!box) return;
     var cityPlaces = typeof WXPLACES !== 'undefined' ? WXPLACES.filter(function (place) { return place.cityId === id && place.cityShow !== false; }) : [];
-    cityPlaces.forEach(function (place) {
-      var site = el('section', 'cd-site');
-      site.appendChild(txt(el('p', 'cd-site-kicker'), '城中地物 · ' + place.region));
-      appendMapScene(site, place, place.name);
-      site.appendChild(txt(el('p', 'cd-site-note'), place.note));
-      box.appendChild(site);
-    });
+    if (cityPlaces.length) {
+      var sites = el('details', 'cd-sites');
+      var sitesSum = el('summary');
+      sitesSum.appendChild(txt(el('span'), '城中地物'));
+      sitesSum.appendChild(txt(el('em'), cnNum(cityPlaces.length) + ' 处 · 展开看图'));
+      sites.appendChild(sitesSum);
+      cityPlaces.forEach(function (place) {
+        var site = el('section', 'cd-site');
+        site.appendChild(txt(el('p', 'cd-site-kicker'), place.region));
+        appendMapScene(site, place, place.name);
+        site.appendChild(txt(el('p', 'cd-site-note'), place.note));
+        sites.appendChild(site);
+      });
+      box.appendChild(sites);
+    }
     detailMeta(box, '总账塔 · ' + c.tower);
     detailMotto(box, c.motto);
     if (typeof WXCITYSAYINGS !== 'undefined') {
@@ -2511,6 +2662,11 @@
           gdFig.appendChild(gdImg);
           card.appendChild(gdFig);
           markImage(gdImg);
+        } else {
+          var blank = el('div', 'goods-blank');
+          blank.appendChild(txt(el('b'), g.n.charAt(0)));
+          blank.appendChild(txt(el('span'), '无图 · 以字为凭'));
+          card.appendChild(blank);
         }
         var gtxt = el('p', 'text');
         var seenG = {};
@@ -3084,19 +3240,38 @@
   function buildUpdates() {
     var wrap = $('#updList');
     wrap.innerHTML = '';
-    WXUPDATES.forEach(function (u, i) {
-      /* v1.17.0 归档：一百余版全摊是墙，折成档册——首档开，点牌展一版 */
-      var card = el('details', 'upd');
-      var h = el('summary', 'u-head');
-      h.appendChild(txt(el('span', 'v'), u.v));
-      h.appendChild(txt(el('span', 'date'), u.date));
-      h.appendChild(txt(el('span', 'title'), u.title));
-      card.appendChild(h);
-      var ul = el('ul');
-      u.items.forEach(function (it) { ul.appendChild(txt(el('li'), it)); });
-      card.appendChild(ul);
-      if (i === 0) card.open = true;
-      wrap.appendChild(card);
+    var years = {}, order = [];
+    WXUPDATES.forEach(function (u) {
+      var y = String(u.date || '').slice(0, 7) || '未纪年';
+      if (!years[y]) { years[y] = []; order.push(y); }
+      years[y].push(u);
+    });
+    order.sort().reverse();
+    order.forEach(function (y, yi) {
+      var group = el('details', 'upd-year');
+      if (yi === 0) group.open = true;
+      var gs = el('summary', 'upd-year-head');
+      var yy = y.split('-');
+      gs.appendChild(txt(el('span', 'uy'), yy[0] + ' · ' + (yy[1] ? Number(yy[1]) + ' 月' : '')));
+      gs.appendChild(txt(el('em'), years[y].length + ' 版'));
+      gs.appendChild(txt(el('i'), '按月归档'));
+      group.appendChild(gs);
+      var body = el('div', 'upd-year-body');
+      years[y].forEach(function (u, i) {
+        var card = el('details', 'upd');
+        var h = el('summary', 'u-head');
+        h.appendChild(txt(el('span', 'v'), u.v));
+        h.appendChild(txt(el('span', 'date'), u.date));
+        h.appendChild(txt(el('span', 'title'), u.title));
+        card.appendChild(h);
+        var ul = el('ul');
+        u.items.forEach(function (it) { ul.appendChild(txt(el('li'), it)); });
+        card.appendChild(ul);
+        if (yi === 0 && i === 0) card.open = true;
+        body.appendChild(card);
+      });
+      group.appendChild(body);
+      wrap.appendChild(group);
     });
     /* v1.18.0 更新志里的卷号也是活字 */
     linkVolumes(wrap);
@@ -3374,7 +3549,8 @@
     var xi = Math.min(11, Math.floor(dayIn / 30.42));
     var dayX = Math.floor(dayIn - xi * 30.42) + 1;
     var left = Math.ceil(365.25 - (dayIn + 1));
-    badge.innerHTML = '<i></i>　第' + cnN(yearNo) + '账期 · ' + WXTIMELINE.xun[xi] + ' · 第' + dayX + '日　·　距年结 ' + left + ' 日　·　岁名「' + suiName(yearNo).nm + '」';
+    badge.innerHTML = '<i></i><span class="era-full">　第' + cnN(yearNo) + '账期 · ' + WXTIMELINE.xun[xi] + ' · 第' + dayX + '日　·　距年结 ' + left + ' 日　·　岁名「' + suiName(yearNo).nm + '」</span>'
+      + '<span class="era-mini">第' + cnN(yearNo) + '账期 · ' + WXTIMELINE.xun[xi] + '</span>';
   }
 
   /* ---------------- 甲子账牌（岁名六十面） ---------------- */
@@ -3503,306 +3679,475 @@
     var svg = $('#netSvg');
     var detail = $('#netDetail');
     var legend = $('#netLegend');
+    var filters = $('#netFilters');
+    var roster = $('#netRoster');
+    var hint = $('#netHint');
+    var search = $('#netSearch');
     if (!lead || !svg || !detail || !legend) return;
-    txt(lead, '人名册' + cnNum(WXRELATIONS.nodes.length) + '，各归其京。此图坐标与天地图同一算位，两图可对读：人在哪一京，图上便在哪一格。'
-      + '实线为「同场」——传记或异闻里确实同处一事；虚线为「同题」——只共执一念，未必谋过面。'
-      + '点人看其牵连，点线看那笔分录。');
+    txt(lead, '人名册' + cnNum(WXRELATIONS.nodes.length) + '，各归其京，坐标与天地图同格。'
+      + '实线为「同场」，传记或异闻里确实同处一事；虚线为「同题」，只共执一念，未必谋过面。'
+      + '点人只看他这一账，点线看那笔分录；点空白退回全图。');
     svg.innerHTML = '';
     legend.innerHTML = '';
 
-    function setAttrs(n, o) { for (var k in o) { if (o.hasOwnProperty(k)) n.setAttribute(k, o[k]); } return n; }
-
-    /* 箭头 */
-    var defs = setAttrs(elNS('defs', NET_NS), {});
-    [['netAr', '#8a7e66'], ['netArOn', '#e0674f']].forEach(function (p) {
-      var mk = setAttrs(elNS('marker', NET_NS), {
-        id: p[0], markerWidth: 9, markerHeight: 9, refX: 7, refY: 3, orient: 'auto', markerUnits: 'userSpaceOnUse'
-      });
-      mk.appendChild(setAttrs(elNS('path', NET_NS), { d: 'M0,0 L0,6 L8,3 z', fill: p[1] }));
-      defs.appendChild(mk);
-    });
-    svg.appendChild(defs);
-
-    /* 底图：与天地图同一段纸、同一算位，两图可对读 */
-    var back = elNS('g', NET_NS);
-    back.setAttribute('class', 'net-back');
-    [['M52,42 L456,34 L456,688 L52,698 Z', '阴　页', 254],
-     ['M544,34 L948,42 L948,698 L544,688 Z', '阳　页', 746]].forEach(function (pg) {
-      back.appendChild(setAttrs(elNS('path', NET_NS), { d: pg[0], 'class': 'net-pg' }));
-      var t = setAttrs(elNS('text', NET_NS), { x: pg[2], y: 78, 'text-anchor': 'middle', 'class': 'net-page' });
-      t.textContent = pg[1];
-      back.appendChild(t);
-    });
-    back.appendChild(setAttrs(elNS('rect', NET_NS), { x: 456, y: 30, width: 88, height: 666, 'class': 'net-spine-box' }));
-    svg.appendChild(back);
-
+    var nodes = WXRELATIONS.nodes;
+    var links = WXRELATIONS.links;
     var byId = {};
-    WXRELATIONS.nodes.forEach(function (n) { byId[n.id] = n; });
-    /* v1.04.0 节点入画：超出图框者（如桩外的雾中人、账外的许留白）拉回框内——图上不许藏人 */
-    WXRELATIONS.nodes.forEach(function (n) {
+    nodes.forEach(function (n) { byId[n.id] = n; });
+    var GROUPS = ['塔主', '公门', '修士', '异闻', '邪路'];
+    var view = 'full', focus = null, filter = '全部', query = '';
+    var isNarrow = window.matchMedia('(max-width: 720px)').matches;
+    var NET_NS = 'http://www.w3.org/2000/svg';
+    var R_FULL = 31, R_EGO = 38;
+
+    function setAttrs(n, o) { for (var k in o) { if (o.hasOwnProperty(k)) n.setAttribute(k, o[k]); } return n; }
+    function groupCls(g) { return NET_GROUP_CLS[g] || 'c2'; }
+    function degree(id) { return links.reduce(function (n, l) { return n + (l.s === id || l.t === id ? 1 : 0); }, 0); }
+
+    /* 节点入画：超出图框者拉回框内——图上不许藏人 */
+    nodes.forEach(function (n) {
       n.x = Math.max(84, Math.min(916, n.x));
       n.y = Math.max(96, Math.min(628, n.y));
     });
 
-    var linkEls = [];
-    var nodeEls = {};
-    var current = null;
-
-    function paint(id) {
-      Object.keys(nodeEls).forEach(function (k) { nodeEls[k].classList.toggle('hl', k === id); });
-      linkEls.forEach(function (o) { o.g.classList.toggle('hl', !!id && (o.l.s === id || o.l.t === id)); });
+    function defs() {
+      var d = setAttrs(elNS('defs', NET_NS), {});
+      [['netAr', '#8a7e66'], ['netArOn', '#e0674f']].forEach(function (p) {
+        var mk = setAttrs(elNS('marker', NET_NS), {
+          id: p[0], markerWidth: 9, markerHeight: 9, refX: 7, refY: 3, orient: 'auto', markerUnits: 'userSpaceOnUse'
+        });
+        mk.appendChild(setAttrs(elNS('path', NET_NS), { d: 'M0,0 L0,6 L8,3 z', fill: p[1] }));
+        d.appendChild(mk);
+      });
+      svg.appendChild(d);
     }
 
+    function drawBack() {
+      var back = elNS('g', NET_NS);
+      back.setAttribute('class', 'net-back');
+      [['M52,42 L456,34 L456,688 L52,698 Z', '阴　页', 254],
+       ['M544,34 L948,42 L948,698 L544,688 Z', '阳　页', 746]].forEach(function (pg) {
+        back.appendChild(setAttrs(elNS('path', NET_NS), { d: pg[0], 'class': 'net-pg' }));
+        var t = setAttrs(elNS('text', NET_NS), { x: pg[2], y: 78, 'text-anchor': 'middle', 'class': 'net-page' });
+        t.textContent = pg[1];
+        back.appendChild(t);
+      });
+      back.appendChild(setAttrs(elNS('rect', NET_NS), { x: 456, y: 30, width: 88, height: 666, 'class': 'net-spine-box' }));
+      svg.appendChild(back);
+    }
+
+    function applyFilter() {
+      $$('.net-node', svg).forEach(function (g) {
+        var id = g.getAttribute('data-id'), n = byId[id];
+        g.classList.toggle('is-dim', filter !== '全部' && n && n.g !== filter);
+      });
+      $$('.net-link', svg).forEach(function (g) {
+        var s2 = g.getAttribute('data-s'), t2 = g.getAttribute('data-t');
+        var hit = filter === '全部' || (byId[s2] && byId[s2].g === filter) || (byId[t2] && byId[t2].g === filter);
+        g.classList.toggle('is-dim', !hit);
+      });
+    }
+
+    function paint(id) {
+      $$('.net-node', svg).forEach(function (g) { g.classList.toggle('hl', g.getAttribute('data-id') === id); });
+      $$('.net-link', svg).forEach(function (g) {
+        var on = !!id && (g.getAttribute('data-s') === id || g.getAttribute('data-t') === id);
+        g.classList.toggle('hl', on);
+      });
+      /* 指到谁，就只留谁的线：满图线网静着看已是负担，再不分亲疏就成了噪声 */
+      svg.classList.toggle('has-focus', !!id);
+    }
+
+    /* ---------- 卷宗栏 ---------- */
     function showNone() {
       detail.innerHTML = '';
       var h = el('div', 'nd-head');
-      h.appendChild(txt(el('h4'), '未展开'));
+      h.appendChild(txt(el('h4'), '择一人'));
       detail.appendChild(h);
-      detail.appendChild(txt(el('p', 'dim'), '点左侧一名人，看他在谁账上；点一线，看那一笔的分录。'));
+      detail.appendChild(txt(el('p', 'nd-dim'), '点图上一人，只看他这一账；点一条线，看那笔分录。若只想顺着读，可从牵连最多的几位起步。'));
+      detail.appendChild(txt(el('p', 'nd-sub'), '牵连最多'));
+      var top = nodes.slice(0).sort(function (a, b) { return degree(b.id) - degree(a.id); }).slice(0, 4);
+      var box = el('div', 'nd-quick');
+      top.forEach(function (n) {
+        var b = el('button', 'nd-quick-item');
+        b.type = 'button';
+        b.appendChild(el('i', 'lg-dot ' + groupCls(n.g)));
+        b.appendChild(txt(el('span'), n.name));
+        b.appendChild(txt(el('em'), '牵 ' + cnNum(degree(n.id))));
+        b.addEventListener('click', function () { select(n, true); });
+        box.appendChild(b);
+      });
+      detail.appendChild(box);
+      var key = el('div', 'nd-key');
+      var k1 = el('span', 'nd-key-row');
+      k1.appendChild(el('i', 'lg-rule real'));
+      k1.appendChild(txt(el('span'), '同场 · 确实同处一事'));
+      var k2 = el('span', 'nd-key-row');
+      k2.appendChild(el('i', 'lg-rule soft'));
+      k2.appendChild(txt(el('span'), '同题 · 只共执一念'));
+      key.appendChild(k1); key.appendChild(k2);
+      detail.appendChild(key);
     }
 
-    /* 人物志显式点「看关系网」后聚焦其人；网上无名者示「留白」 */
-    PAGE_HOOKS.network = function (id) {
-      var n = byId[id];
-      if (n) { showNode(n); return; }
-      current = null; paint(null);
-      detail.innerHTML = '';
-      var h = el('div', 'nd-head');
-      h.appendChild(txt(el('h4'), '留白'));
-      detail.appendChild(h);
-      detail.appendChild(txt(el('p', 'dim'), '此人在关系网上无名——名下无笔，账外之人。留白不是罪状，是不与人相欠。'));
-    };
-
     function showNode(n) {
-      current = n.id; paint(n.id);
       detail.innerHTML = '';
       var head = el('div', 'nd-head');
       head.appendChild(txt(el('h4'), n.name));
-      head.appendChild(txt(el('span', 'nd-tag ' + (NET_GROUP_CLS[n.g] || 'c2')), n.g));
+      head.appendChild(txt(el('span', 'nd-tag ' + groupCls(n.g)), n.g));
       detail.appendChild(head);
       var ch = null;
       for (var i = 0; i < WXCHARS.length; i++) { if (WXCHARS[i].id === n.id) { ch = WXCHARS[i]; break; } }
-      if (ch) {
-        detail.appendChild(txt(el('p', 'nd-meta'), ch.title + ' · ' + ch.place));
-      }
-      var act = el('div', 'cd-links');
+      if (ch) detail.appendChild(txt(el('p', 'nd-meta'), ch.title + ' · ' + ch.place));
+      var mine = links.filter(function (l) { return l.s === n.id || l.t === n.id; });
+      var act = el('div', 'nd-actions');
       var bC = el('button', 'chip');
       txt(bC, '开人物志');
       bC.addEventListener('click', function () { focusChar(n.id); });
       act.appendChild(bC);
+      if (view === 'full' && mine.length && isNarrow) {
+        var bE = el('button', 'chip');
+        txt(bE, '只看此人');
+        bE.addEventListener('click', function () { select(n, true); });
+        act.appendChild(bE);
+      }
+      if (view === 'ego') {
+        var bA = el('button', 'chip');
+        txt(bA, '退回全图');
+        bA.addEventListener('click', function () { goFull(); });
+        act.appendChild(bA);
+      }
       detail.appendChild(act);
-      var mine = WXRELATIONS.links.filter(function (l) { return l.s === n.id || l.t === n.id; });
-      if (!mine.length) { detail.appendChild(txt(el('p', 'dim'), '此人账上干净，不与旁人相欠 —— 孤账一笔记着。')); return; }
+      if (!mine.length) { detail.appendChild(txt(el('p', 'nd-dim'), '此人账上干净，不与旁人相欠 —— 孤账一笔记着。')); return; }
+      detail.appendChild(txt(el('p', 'nd-sub'), '往来 · ' + cnNum(mine.length) + ' 笔'));
       var ul = el('ul', 'net-links');
       mine.forEach(function (l) {
         var other = byId[l.s === n.id ? l.t : l.s];
         if (!other) return;
         var li = el('li', l.kind === '同题' ? 'soft' : '');
-        li.appendChild(el('span', 'nl-kind ' + (NET_GROUP_CLS[other.g] || 'c2'), l.kind + ' · ' + l.type));
-        li.appendChild(txt(el('b'), other.name));
+        var top = el('div', 'nl-top');
+        top.appendChild(el('span', 'nl-kind ' + groupCls(other.g), l.kind));
+        top.appendChild(txt(el('b'), other.name));
+        top.appendChild(txt(el('span', 'nl-type'), l.type));
+        li.appendChild(top);
         li.appendChild(txt(el('span', 'nl-note'), l.note));
+        li.addEventListener('click', function () { select(other, true); });
         ul.appendChild(li);
       });
       detail.appendChild(ul);
     }
 
     function showLink(l) {
-      current = null; paint(null);
       detail.innerHTML = '';
-      var s = byId[l.s], t = byId[l.t];
+      var s2 = byId[l.s], t2 = byId[l.t];
       var head = el('div', 'nd-head');
-      head.appendChild(txt(el('h4'), (s ? s.name : l.s) + ' ' + (l.kind === '同题' ? '···' : '→') + ' ' + (t ? t.name : l.t)));
-      head.appendChild(txt(el('span', 'nd-tag'), l.kind + ' · ' + l.type));
+      head.appendChild(txt(el('h4'), (s2 ? s2.name : l.s) + (l.kind === '同题' ? ' ··· ' : ' → ') + (t2 ? t2.name : l.t)));
+      head.appendChild(txt(el('span', 'nd-tag ' + groupCls((s2 || {}).g)), l.kind + ' · ' + l.type));
       detail.appendChild(head);
-      detail.appendChild(txt(el('p'), l.note));
+      detail.appendChild(txt(el('p', 'nd-note-full'), l.note));
+      var act = el('div', 'nd-actions');
+      if (s2) { var b1 = el('button', 'chip'); txt(b1, '看 ' + s2.name); b1.addEventListener('click', function () { select(s2, true); }); act.appendChild(b1); }
+      if (t2) { var b2 = el('button', 'chip'); txt(b2, '看 ' + t2.name); b2.addEventListener('click', function () { select(t2, true); }); act.appendChild(b2); }
+      detail.appendChild(act);
     }
 
-    /* 弧线路由：人钉本京算位不动，线在若干弯曲度中挑首个不穿他人圆的走法 */
-    function curveAt(rt, k) {
-      var u = 1 - k;
-      return { x: u * u * rt.p1.x + 2 * u * k * rt.c.x + k * k * rt.p2.x,
-               y: u * u * rt.p1.y + 2 * u * k * rt.c.y + k * k * rt.p2.y };
-    }
-    function routeTo(s2, t2, bend) {
-      var mx = (s2.x + t2.x) / 2, my = (s2.y + t2.y) / 2;
-      var dx = t2.x - s2.x, dy = t2.y - s2.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
-      var c = { x: mx - dy / len * bend, y: my + dx / len * bend };
-      var a0 = Math.atan2(c.y - s2.y, c.x - s2.x), a1 = Math.atan2(c.y - t2.y, c.x - t2.x);
-      return { c: c, p1: { x: s2.x + Math.cos(a0) * NET_R, y: s2.y + Math.sin(a0) * NET_R },
-               p2: { x: t2.x + Math.cos(a1) * (NET_R + 9), y: t2.y + Math.sin(a1) * (NET_R + 9) } };
-    }
-    function pathClear(rt, others) {
-      for (var k = 0; k <= 24; k++) {
-        var p = curveAt(rt, k / 24);
-        if (p.x < 60 || p.x > 940 || p.y < 46 || p.y > 700) return false;
-        for (var j = 0; j < others.length; j++) {
-          if (Math.hypot(p.x - others[j].x, p.y - others[j].y) < NET_R + 5) return false;
-        }
+    /* ---------- 全图 ---------- */
+    function drawFull() {
+      svg.setAttribute('viewBox', '0 0 1000 760');
+      svg.style.aspectRatio = '1000 / 760';   /* 画布比例随视图走，否则一人一账会被摆进横长框里空一大截 */
+      if (svg.__pz) svg.__pz.setSize(1000, 760);
+      drawBack();
+      /* 弧线路由：人钉本京算位不动，线在若干弯曲度中挑首个不穿他人圆的走法 */
+      function curveAt(rt, k) {
+        var u = 1 - k;
+        return { x: u * u * rt.p1.x + 2 * u * k * rt.c.x + k * k * rt.p2.x,
+                 y: u * u * rt.p1.y + 2 * u * k * rt.c.y + k * k * rt.p2.y };
       }
-      return true;
-    }
-    /* 弯度候选：按绝对值递增依次试放；240 一档不可省——铁无明—梅不扫那条走廊只有 ±240 能过。
-       全部不通过时按「最小净空最大」回退，绝不回退成穿节点的直线。 */
-    var BENDS = [0, 30, -30, 62, -62, 100, -100, 145, -145, 200, -200, 240, -240, 260, -260, 320, -320];
-    var occupied = [];
-
-    function minClear(rt, others) {
-      var mn = 1e9;
-      for (var k = 0; k <= 24; k++) {
-        var p = curveAt(rt, k / 24);
-        if (p.x < 60 || p.x > 940 || p.y < 46 || p.y > 700) return -1e9;
-        for (var j = 0; j < others.length; j++) {
-          var dd = Math.hypot(p.x - others[j].x, p.y - others[j].y);
-          if (dd < mn) mn = dd;
-        }
+      function routeTo(s2, t2, bend) {
+        var mx = (s2.x + t2.x) / 2, my = (s2.y + t2.y) / 2;
+        var dx = t2.x - s2.x, dy = t2.y - s2.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var c = { x: mx - dy / len * bend, y: my + dx / len * bend };
+        var a0 = Math.atan2(c.y - s2.y, c.x - s2.x), a1 = Math.atan2(c.y - t2.y, c.x - t2.x);
+        return { c: c, p1: { x: s2.x + Math.cos(a0) * R_FULL, y: s2.y + Math.sin(a0) * R_FULL },
+                 p2: { x: t2.x + Math.cos(a1) * (R_FULL + 8), y: t2.y + Math.sin(a1) * (R_FULL + 8) } };
       }
-      return mn;
-    }
-
-    WXRELATIONS.links.forEach(function (l) {
-      var s = byId[l.s], t = byId[l.t];
-      if (!s || !t) return;
-      var others = WXRELATIONS.nodes.filter(function (n) { return n.id !== l.s && n.id !== l.t; });
-      var rt = null, bi;
-      for (bi = 0; bi < BENDS.length; bi++) {
-        var trial = routeTo(s, t, BENDS[bi]);
-        if (pathClear(trial, others)) { rt = trial; break; }
-      }
-      if (!rt) {
-        var best = null, bestMn = -1e9;
-        for (bi = 0; bi < BENDS.length; bi++) {
-          var tri2 = routeTo(s, t, BENDS[bi]);
-          var m2 = minClear(tri2, others);
-          if (m2 > bestMn) { bestMn = m2; best = tri2; }
-        }
-        rt = best || routeTo(s, t, 0);
-      }
-      var d = 'M' + rt.p1.x.toFixed(1) + ',' + rt.p1.y.toFixed(1) + ' Q' + rt.c.x.toFixed(1) + ',' + rt.c.y.toFixed(1) + ' ' + rt.p2.x.toFixed(1) + ',' + rt.p2.y.toFixed(1);
-      var g = elNS('g', NET_NS);
-      g.setAttribute('class', 'net-link ' + (l.kind === '同题' ? 'soft' : 'real'));
-      g.appendChild(setAttrs(elNS('path', NET_NS), { d: d, class: 'net-hit' }));
-      g.appendChild(setAttrs(elNS('path', NET_NS), { d: d, class: 'net-line', 'marker-end': 'url(#netAr)' }));
-      /* 线签：沿弧 17 位 × 法向 7 偏移逐一试放；圆心、门类签（含本线两端）、已有签字皆当障碍 */
-      /* 字宽实测：门类签与线签每字约 13.9 unit，字身高 14.4 */
-      var halfW = l.type.length * 7 + 2, placed = null, tpos = [0.5], k;
-      for (k = 1; k < 9; k++) { tpos.push(0.5 + k * 0.06); tpos.push(0.5 - k * 0.06); }
-      var offs = [0, 12, -12, 24, -24, 36, -36];
-      function groupHits(x2, y2, hw) {
-        var c = 0, i, gn, gw;
-        for (i = 0; i < WXRELATIONS.nodes.length; i++) {
-          gn = WXRELATIONS.nodes[i];
-          gw = (gn.g || '').length * 13.9;
-          if (Math.abs(x2 - gn.x) < hw + gw / 2 && Math.abs(y2 - (gn.y + NET_R + 22)) < 15) c++;
-        }
-        return c;
-      }
-      function tryPlace(x2, y2) {
-        if (x2 - halfW < 60 || x2 + halfW > 940 || y2 < 46 || y2 > 700) return false;
-        for (var w = 0; w < others.length; w++) {
-          var bx = Math.max(x2 - halfW, Math.min(others[w].x, x2 + halfW));
-          var by = Math.max(y2 - 9, Math.min(others[w].y, y2 + 5));
-          if (Math.hypot(others[w].x - bx, others[w].y - by) <= NET_R + 2) return false;
-        }
-        if (groupHits(x2, y2, halfW)) return false;
-        for (var z = 0; z < occupied.length; z++) {
-          var ob = occupied[z];
-          if (Math.abs(x2 - ob.cx) < halfW + ob.hw + 2 && Math.abs(y2 - ob.cy) < 15) return false;
+      function pathClear(rt, others) {
+        for (var k = 0; k <= 24; k++) {
+          var p = curveAt(rt, k / 24);
+          if (p.x < 60 || p.x > 940 || p.y < 46 || p.y > 700) return false;
+          for (var j = 0; j < others.length; j++) {
+            if (Math.hypot(p.x - others[j].x, p.y - others[j].y) < R_FULL + 4) return false;
+          }
         }
         return true;
       }
-      for (k = 0; k < tpos.length && !placed; k++) {
-        var u = Math.max(0.08, Math.min(0.92, tpos[k]));
-        var a2 = curveAt(rt, u), t3 = curveAt(rt, Math.min(0.98, u + 0.02));
-        var nx2 = -(t3.y - a2.y), ny2 = (t3.x - a2.x), nl2 = Math.sqrt(nx2 * nx2 + ny2 * ny2) || 1;
-        nx2 /= nl2; ny2 /= nl2;
-        for (var oi = 0; oi < offs.length && !placed; oi++) {
-          var px = a2.x + nx2 * offs[oi], py = a2.y + ny2 * offs[oi] - 3;
-          if (tryPlace(px, py)) placed = { x: px, y: py };
+      var BENDS = [0, 30, -30, 62, -62, 100, -100, 145, -145, 200, -200, 240, -240, 260, -260, 320, -320];
+      links.forEach(function (l) {
+        var s2 = byId[l.s], t2 = byId[l.t];
+        if (!s2 || !t2) return;
+        var others = nodes.filter(function (n) { return n.id !== l.s && n.id !== l.t; });
+        var rt = null, bi;
+        for (bi = 0; bi < BENDS.length; bi++) {
+          var trial = routeTo(s2, t2, BENDS[bi]);
+          if (pathClear(trial, others)) { rt = trial; break; }
         }
-      }
-      if (!placed) {
-        /* 无处可放：弧顶附近细网格取与签字重叠最少之处，而非一律落弧顶 */
-        var m2 = curveAt(rt, 0.5), best = null, bestN = 99;
-        for (var i1 = -4; i1 <= 4; i1++) {
-          for (var i2 = -5; i2 <= 5; i2++) {
-            var px3 = m2.x + i1 * 12, py3 = m2.y + i2 * 10 - 3;
-            if (px3 - halfW < 60 || px3 + halfW > 940 || py3 < 46 || py3 > 700) continue;
-            var n3 = groupHits(px3, py3, halfW);
-            for (var z3 = 0; z3 < occupied.length; z3++) {
-              if (Math.abs(px3 - occupied[z3].cx) < halfW + occupied[z3].hw &&
-                  Math.abs(py3 - occupied[z3].cy) < 15) n3++;
-            }
-            if (n3 === 0) { placed = { x: px3, y: py3 }; break; }
-            if (n3 < bestN) { bestN = n3; best = { x: px3, y: py3 }; }
-          }
-          if (placed) break;
-        }
-        if (!placed) placed = best || { x: m2.x, y: m2.y - 3 };
-      }
-      occupied.push({ cx: placed.x, cy: placed.y, hw: halfW });
-      var tg = setAttrs(elNS('text', NET_NS), { x: placed.x, y: placed.y, class: 'net-ltype' });
-      tg.textContent = l.type;
-      g.appendChild(tg);
-      g.setAttribute('role', 'button');
-      g.setAttribute('tabindex', '0');
-      g.setAttribute('aria-label', (s ? s.name : l.s) + ' 与 ' + (t ? t.name : l.t) + '，' + l.kind + ' · ' + l.type + '。' + l.note + ' 按回车查看分录。');
-      g.addEventListener('click', function (e) { e.stopPropagation(); showLink(l); });
-      g.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showLink(l); }
+        if (!rt) rt = routeTo(s2, t2, 0);
+        var d = 'M' + rt.p1.x.toFixed(1) + ',' + rt.p1.y.toFixed(1) + ' Q' + rt.c.x.toFixed(1) + ',' + rt.c.y.toFixed(1) + ' ' + rt.p2.x.toFixed(1) + ',' + rt.p2.y.toFixed(1);
+        var g = elNS('g', NET_NS);
+        g.setAttribute('class', 'net-link ' + (l.kind === '同题' ? 'soft' : 'real'));
+        g.setAttribute('data-s', l.s); g.setAttribute('data-t', l.t);
+        g.appendChild(setAttrs(elNS('path', NET_NS), { d: d, class: 'net-hit' }));
+        g.appendChild(setAttrs(elNS('path', NET_NS), { d: d, class: 'net-line' }));
+        var mid = curveAt(rt, 0.5);
+        var tg = setAttrs(elNS('text', NET_NS), { x: mid.x.toFixed(1), y: (mid.y - 5).toFixed(1), class: 'net-ltype' });
+        tg.textContent = l.type;
+        g.appendChild(tg);
+        g.setAttribute('role', 'button');
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('aria-label', (s2.name || l.s) + ' 与 ' + (t2.name || l.t) + '，' + l.kind + ' · ' + l.type + '。' + l.note + ' 按回车查看分录。');
+        g.addEventListener('click', function (e) { e.stopPropagation(); showLink(l); paint(null); });
+        g.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showLink(l); paint(null); }
+        });
+        svg.appendChild(g);
       });
-      svg.appendChild(g);
-      linkEls.push({ g: g, l: l });
-    });
+      nodes.forEach(function (n) { svg.appendChild(nodeEl(n, R_FULL, false)); });
+    }
 
-    WXRELATIONS.nodes.forEach(function (n) {
+    function nodeEl(n, R, ego) {
       var g = elNS('g', NET_NS);
-      g.setAttribute('class', 'net-node ' + (NET_GROUP_CLS[n.g] || 'c2'));
+      g.setAttribute('class', 'net-node ' + groupCls(n.g) + (n.id === (focus || {}).id ? ' hl' : ''));
+      g.setAttribute('data-id', n.id);
       g.setAttribute('transform', 'translate(' + n.x + ',' + n.y + ')');
       g.setAttribute('role', 'button');
       g.setAttribute('tabindex', '0');
-      g.setAttribute('aria-label', n.name + '，' + n.g + '。按回车查看关系。');
+      g.setAttribute('aria-label', n.name + '，' + n.g + '，牵 ' + cnNum(degree(n.id)) + ' 线。按回车查看关系。');
       g.appendChild(setAttrs(elNS('circle', NET_NS), { r: 1, class: 'net-hit-target' }));
-      g.appendChild(setAttrs(elNS('circle', NET_NS), { r: NET_R }));
-      var nm = setAttrs(elNS('text', NET_NS), { y: 6, class: 'net-name' });
+      g.appendChild(setAttrs(elNS('circle', NET_NS), { r: R, class: 'net-disc' }));
+      g.appendChild(setAttrs(elNS('circle', NET_NS), { r: R + 5, class: 'net-ring' }));
+      var nm = setAttrs(elNS('text', NET_NS), { y: 5.5, class: 'net-name' });
       nm.textContent = n.name;
       g.appendChild(nm);
-      var gp = setAttrs(elNS('text', NET_NS), { y: NET_R + 22, class: 'net-group' });
+      var gp = setAttrs(elNS('text', NET_NS), { y: R + 20, class: 'net-group' });
       gp.textContent = n.g;
       g.appendChild(gp);
-      g.addEventListener('click', function (e) { e.stopPropagation(); showNode(n); });
+      g.addEventListener('click', function (e) { e.stopPropagation(); select(n, ego || isNarrow); });
       g.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showNode(n); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); select(n, ego || isNarrow); }
       });
       g.addEventListener('mouseenter', function () { paint(n.id); });
-      g.addEventListener('mouseleave', function () { paint(current); });
-      svg.appendChild(g);
-      nodeEls[n.id] = g;
+      g.addEventListener('mouseleave', function () { paint(focus ? focus.id : null); });
+      return g;
+    }
+
+    /* ---------- 一人一账：中心 + 直接往来 ---------- */
+    function drawEgo() {
+      var c = focus;
+      if (!c) { drawFull(); return; }
+      var EW = isNarrow ? 480 : 1000, EH = isNarrow ? 440 : 760;
+      var CX = EW / 2, CY = EH / 2;
+      var NR = isNarrow ? 38 : 48;
+      svg.setAttribute('viewBox', '0 0 ' + EW + ' ' + EH);
+      svg.style.aspectRatio = EW + ' / ' + EH;
+      if (svg.__pz) svg.__pz.setSize(EW, EH);
+      var back = elNS('g', NET_NS);
+      back.setAttribute('class', 'net-back ego-back');
+      back.appendChild(setAttrs(elNS('circle', NET_NS), { cx: CX, cy: CY, r: isNarrow ? 168 : 330, class: 'net-ego-halo' }));
+      back.appendChild(setAttrs(elNS('circle', NET_NS), { cx: CX, cy: CY, r: isNarrow ? 108 : 210, class: 'net-ego-halo inner' }));
+      svg.appendChild(back);
+      var mine = [];
+      links.forEach(function (l) {
+        if (l.s === c.id || l.t === c.id) {
+          var o = byId[l.s === c.id ? l.t : l.s];
+          if (o) mine.push({ n: o, l: l });
+        }
+      });
+      var cols = mine.length;
+      var ringR = (cols > 5 ? 0.31 : 0.29) * EW;
+      var placed = {};
+      mine.forEach(function (item, i) {
+        var a = -Math.PI / 2 + i * (Math.PI * 2 / Math.max(1, cols));
+        if (cols === 1) a = 0;
+        if (cols === 2) a = i === 0 ? -Math.PI / 2 : Math.PI / 2;
+        var x = CX + Math.cos(a) * ringR;
+        var y = CY + Math.sin(a) * ringR;
+        placed[item.n.id] = { x: x, y: y, a: a };
+      });
+      mine.forEach(function (item) {
+        var p = placed[item.n.id];
+        var sx = CX + Math.cos(p.a) * NR, sy = CY + Math.sin(p.a) * NR;
+        var ex = p.x - Math.cos(p.a) * (NR - 18), ey = p.y - Math.sin(p.a) * (NR - 18);
+        var d = 'M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' L' + ex.toFixed(1) + ',' + ey.toFixed(1);
+        var g = elNS('g', NET_NS);
+        g.setAttribute('class', 'net-link ego ' + (item.l.kind === '同题' ? 'soft' : 'real'));
+        g.appendChild(setAttrs(elNS('path', NET_NS), { d: d, class: 'net-hit' }));
+        g.appendChild(setAttrs(elNS('path', NET_NS), { d: d, class: 'net-line' }));
+        var lx = CX + Math.cos(p.a) * (NR + (isNarrow ? 42 : 64)), ly = CY + Math.sin(p.a) * (NR + (isNarrow ? 42 : 64));
+        var tg = setAttrs(elNS('text', NET_NS), { x: lx.toFixed(1), y: (ly + 4).toFixed(1), class: 'net-ltype ego-type' });
+        tg.textContent = item.l.type;
+        g.appendChild(tg);
+        g.setAttribute('role', 'button');
+        g.setAttribute('tabindex', '0');
+        g.setAttribute('aria-label', c.name + ' 与 ' + item.n.name + '，' + item.l.kind + ' · ' + item.l.type + '。' + item.l.note + ' 按回车查看分录。');
+        g.addEventListener('click', function (e) { e.stopPropagation(); showLink(item.l); paint(null); });
+        g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showLink(item.l); } });
+        svg.appendChild(g);
+      });
+      var cg = elNS('g', NET_NS);
+      cg.setAttribute('class', 'net-node ego-center ' + groupCls(c.g) + ' hl');
+      cg.setAttribute('data-id', c.id);
+      cg.setAttribute('transform', 'translate(' + CX + ',' + CY + ')');
+      cg.setAttribute('role', 'button'); cg.setAttribute('tabindex', '0');
+      cg.setAttribute('aria-label', c.name + '，' + c.g + '，牵 ' + cnNum(mine.length) + ' 线。按回车查看关系。');
+      cg.appendChild(setAttrs(elNS('circle', NET_NS), { r: 1, class: 'net-hit-target' }));
+      cg.appendChild(setAttrs(elNS('circle', NET_NS), { r: NR + 12, class: 'net-halo' }));
+      cg.appendChild(setAttrs(elNS('circle', NET_NS), { r: NR, class: 'net-disc' }));
+      cg.appendChild(setAttrs(elNS('circle', NET_NS), { r: NR + 5, class: 'net-ring' }));
+      var tn = setAttrs(elNS('text', NET_NS), { y: 7, class: 'net-name ego-name' });
+      tn.textContent = c.name;
+      cg.appendChild(tn);
+      var tg2 = setAttrs(elNS('text', NET_NS), { y: NR + 22, class: 'net-group' });
+      tg2.textContent = c.g;
+      cg.appendChild(tg2);
+      cg.addEventListener('click', function (e) { e.stopPropagation(); showNode(c); paint(c.id); });
+      cg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showNode(c); } });
+      svg.appendChild(cg);
+      mine.forEach(function (item) {
+        var p = placed[item.n.id];
+        var ghost = { id: item.n.id, name: item.n.name, g: item.n.g, x: p.x, y: p.y };
+        svg.appendChild(nodeEl(ghost, NR - 10, true));
+      });
+    }
+
+    /* ---------- 状态切换 ---------- */
+    function select(n, ego) {
+      focus = n;
+      if (ego) { view = 'ego'; }
+      draw();
+      showNode(n);
+      paint(n.id);
+    }
+    function goFull() {
+      view = 'full'; focus = null;
+      draw();
+      showNone();
+    }
+    function draw() {
+      svg.innerHTML = '';
+      defs();
+      if (view === 'ego' && focus) drawEgo(); else drawFull();
+      applyFilter();
+      if (focus) paint(focus.id);
+      updateHint();
+      var active = null;
+      $$('.net-roster-item', roster).forEach(function (b) {
+        var on = !!focus && b.getAttribute('data-id') === focus.id;
+        b.classList.toggle('on', on);
+        if (on) active = b;
+      });
+      if (active && roster.scrollWidth > roster.clientWidth) {
+        var want = active.offsetLeft - roster.clientWidth / 2 + active.offsetWidth / 2;
+        roster.scrollLeft = Math.max(0, Math.min(roster.scrollWidth - roster.clientWidth, want));
+      }
+    }
+    function updateHint() {
+      if (!hint) return;
+      if (view === 'ego' && focus) txt(hint, '正在看 · ' + focus.name + ' 的一账 · 点旁人换账，点空白退回全图');
+      else txt(hint, isNarrow ? '点一人，只看他这一账' : '点人看牵连 · 点线看分录');
+    }
+
+    /* ---------- 筛选、名册、寻人 ---------- */
+    var cnt = {};
+    nodes.forEach(function (n) { cnt[n.g] = (cnt[n.g] || 0) + 1; });
+    function chip(label, count, isAll) {
+      var b = el('button', 'net-chip' + (isAll ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('data-filter', label);
+      b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+      if (!isAll) b.appendChild(el('i', 'lg-dot ' + groupCls(label)));
+      b.appendChild(txt(el('span'), label));
+      b.appendChild(txt(el('em'), String(count)));
+      b.addEventListener('click', function () {
+        filter = label;
+        $$('.net-chip', filters).forEach(function (x) {
+          var on = x.getAttribute('data-filter') === label;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        applyFilter();
+      });
+      return b;
+    }
+    filters.appendChild(chip('全部', nodes.length, true));
+    GROUPS.forEach(function (g) { if (cnt[g]) filters.appendChild(chip(g, cnt[g], false)); });
+
+    var order = ['塔主', '公门', '修士', '邪路', '异闻'];
+    var sorted = nodes.slice(0).sort(function (a, b) {
+      var ia = order.indexOf(a.g), ib = order.indexOf(b.g);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || degree(b.id) - degree(a.id);
+    });
+    sorted.forEach(function (n) {
+      var b = el('button', 'net-roster-item');
+      b.type = 'button';
+      b.setAttribute('data-id', n.id);
+      b.appendChild(el('i', 'lg-dot ' + groupCls(n.g)));
+      b.appendChild(txt(el('span'), n.name));
+      b.addEventListener('click', function () { select(n, true); });
+      roster.appendChild(b);
     });
 
-    var order = ['塔主', '公门', '修士', '邪路', '异闻', '异物'];
-    var cnt = {};
-    WXRELATIONS.nodes.forEach(function (n) { cnt[n.g] = (cnt[n.g] || 0) + 1; });
-    Object.keys(cnt).sort(function (a, b) {
-      var ia = order.indexOf(a), ib = order.indexOf(b);
-      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-    }).forEach(function (gname) {
-      var item = el('span', 'lg-item');
-      item.appendChild(el('i', 'lg-dot ' + (NET_GROUP_CLS[gname] || 'c2')));
-      item.appendChild(txt(el('span'), gname + ' ' + cnt[gname] + ' 人'));
-      legend.appendChild(item);
-    });
+    if (search) {
+      search.addEventListener('input', function () {
+        query = search.value.trim();
+        var hits = 0;
+        $$('.net-roster-item', roster).forEach(function (b) {
+          var n = byId[b.getAttribute('data-id')];
+          var on = !query || (n && n.name.indexOf(query) >= 0);
+          b.hidden = !on;
+          if (on) hits++;
+        });
+        if (query && hits === 1) {
+          var only = sorted.filter(function (n) { return n.name.indexOf(query) >= 0; })[0];
+          if (only) select(only, true);
+        }
+      });
+    }
+
     var l1 = el('span', 'lg-item');
     l1.appendChild(el('i', 'lg-rule real'));
-    l1.appendChild(txt(el('span'), '同场 ' + WXRELATIONS.links.filter(function (l) { return l.kind === '同场'; }).length + ' 线'));
+    l1.appendChild(txt(el('span'), '同场 ' + links.filter(function (l) { return l.kind === '同场'; }).length + ' 线'));
     legend.appendChild(l1);
     var l2 = el('span', 'lg-item');
     l2.appendChild(el('i', 'lg-rule soft'));
-    l2.appendChild(txt(el('span'), '同题 ' + WXRELATIONS.links.filter(function (l) { return l.kind === '同题'; }).length + ' 线'));
+    l2.appendChild(txt(el('span'), '同题 ' + links.filter(function (l) { return l.kind === '同题'; }).length + ' 线'));
     legend.appendChild(l2);
+    var l3 = el('span', 'lg-item');
+    l3.appendChild(el('i', 'lg-hint'));
+    l3.appendChild(txt(el('span'), '点空白退回全图 · 缘线越密，此人牵涉越广'));
+    legend.appendChild(l3);
 
-    showNone();
-    svg.addEventListener('click', function () { showNone(); });
+    /* ---------- 外部入口：人物志「看关系网」 ---------- */
+    PAGE_HOOKS.network = function (id) {
+      var n = byId[id];
+      if (n) { select(n, isNarrow); return; }
+      focus = null; view = 'full'; draw();
+      detail.innerHTML = '';
+      var h = el('div', 'nd-head');
+      h.appendChild(txt(el('h4'), '留白'));
+      detail.appendChild(h);
+      detail.appendChild(txt(el('p', 'nd-dim'), '此人在关系网上无名——名下无笔，账外之人。留白不是罪状，是不与人相欠。'));
+    };
+
+    svg.addEventListener('click', function () { if (view === 'ego') goFull(); else { focus = null; paint(null); showNone(); } });
     attachPanZoom(svg, 1000, 760);
+    if (isNarrow) {
+      view = 'ego';
+      focus = byId.wenrenheng || nodes[0];
+      draw();
+      showNode(focus);
+    } else {
+      draw();
+      showNone();
+    }
   }
 
   /* 桩签：图上点桩不跳页，就地在卷宗栏开签（与京、道同制） */

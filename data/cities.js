@@ -102,8 +102,8 @@ var WXMAP = {
   bridges: [150, 300, 450],
   landmarks: [
     { x: 500, y: 236, t: '金沟三桥', s: '三桥连阴阳 · 民概不得渡', id: 'golden-gutter-bridges', image: 'assets/map-scenes/bridge-middle.webp', imageAlt: '金沟三桥之一横跨两页之间的金色水脉，雾中可见桥身与远处页城。', imageCaption: '金沟三桥 · 三处渡口各有独立桥簿。', note: '三桥连阴阳，通行须凭渡牒；桥影只作意象，不补造桥上行程。' },
-    { x: 250, y: 520, t: '澜江', s: '一江分六京 · 帆影即账影', id: 'lan-river', image: 'assets/map-scenes/stake-riverbank.webp', imageAlt: '澜江水尺立在涨水的堤岸，旧界桩与泊船在雨线后隐约可见。', imageCaption: '澜江 · 先记水位，再记时刻。', note: '江水、报汛与抵达分开留记；此处图景不表示洪水已至。' },
-    { x: 752, y: 540, t: '北屏山', s: '山脉入雾处 · 即界桩之外', id: 'north-screen-range', image: 'assets/map-scenes/route-mountain.webp', imageAlt: '北屏山云壁间的石道蜿蜒至雾外，山口界石只标出已核实的一段。', imageCaption: '北屏山 · 山脉入雾处。', note: '山外方位留白；此图不把雾外绘成已知疆界。' }
+    { x: 250, y: 520, dy: 30, t: '澜江', s: '一江分六京 · 帆影即账影', id: 'lan-river', image: 'assets/map-scenes/stake-riverbank.webp', imageAlt: '澜江水尺立在涨水的堤岸，旧界桩与泊船在雨线后隐约可见。', imageCaption: '澜江 · 先记水位，再记时刻。', note: '江水、报汛与抵达分开留记；此处图景不表示洪水已至。' },
+    { x: 752, y: 540, dy: 44, t: '北屏山', s: '山脉入雾处 · 即界桩之外', id: 'north-screen-range', image: 'assets/map-scenes/route-mountain.webp', imageAlt: '北屏山云壁间的石道蜿蜒至雾外，山口界石只标出已核实的一段。', imageCaption: '北屏山 · 山脉入雾处。', note: '山外方位留白；此图不把雾外绘成已知疆界。' }
   ],
   roads: [
     { a: 'zhao', b: 'yan', kind: '道', road: '历仓道', r: 0, li: 80, note: '昭京定历，晏京凭历以征', scene: 'assets/map-scenes/route-harvest.webp', sceneAlt: '昭京的历法路标穿过层叠稻田，粮车沿着堤道驶向晏京仓廪。', sceneCaption: '历仓道 · 先定节候，再核收成。' },
@@ -131,5 +131,5 @@ var WXMAP = {
     { id: 'hai', name: '废账海', type: 'sea', pos: [785, 620], placeId: 'debtless-sea' },
     { id: 'lang', name: '灰廊', type: 'line', placeId: 'ash-corridor' }
   ],
-  ghost: { id: 'court', name: '天账庭', pos: [500, 26], text: '存疑', placeId: 'heavenly-ledger-court' }
+  ghost: { id: 'court', name: '天账庭', pos: [500, 0], text: '存疑', placeId: 'heavenly-ledger-court' }
 };

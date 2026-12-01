@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>万象天账 · 墨序司异闻籍</title>
 <meta name="description" content="原创世界观：天不造物，天记账。中界如摊开的账册，十三京星布其上；墨序执三律，灰吏勾天下，修士以性命作票号。">
-<meta name="theme-color" content="#1a1815">
+<meta name="theme-color" content="#0d0c0b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="万象天账">
@@ -29,7 +29,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2311100e'/%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='none' stroke='%23c0402e' stroke-width='2'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23c8a35a' font-family='serif'%3E%E8%B4%A6%3C/text%3E%3C/svg%3E">
 <!-- 自托管霞鹜文楷 Lite：页面无需依赖第三方字体/CDN，离线也能正确显示中文 -->
 <link rel="stylesheet" href="assets/fonts/lxgwwenkailite-regular.css">
-<link rel="stylesheet" href="assets/style.css?v=206">
+<link rel="stylesheet" href="assets/style.css?v=208">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -109,6 +109,12 @@
       <div class="mobile-page-menu" id="mobilePageMenu" role="menu" aria-label="选择篇目"></div>
     </div>
   </div>
+  <div class="mobile-fs" role="group" aria-label="正文字号">
+    <button type="button" id="mFontDown" class="mobile-fs-btn" aria-label="缩小字号">A<sup>−</sup></button>
+    <span class="mobile-fs-level" id="mFsLevel" aria-hidden="true">中</span>
+    <button type="button" id="mFontUp" class="mobile-fs-btn" aria-label="放大字号">A<sup>＋</sup></button>
+  </div>
+  <span class="mobile-progress" aria-hidden="true"><i id="mReaderFill"></i></span>
 </div>
 
 <main id="main">
@@ -169,13 +175,28 @@
   <section id="pg-map" class="page">
     <h3 class="sec-title"><span>天地图</span><em>THE WORLD LEDGER</em></h3>
     <p class="lead" id="mapLead"></p>
+    <div class="map-bar">
+      <div class="map-views" id="mapViews" role="group" aria-label="地图视图">
+        <button type="button" data-view="full" class="on">全图</button>
+        <button type="button" data-view="left">阴页</button>
+        <button type="button" data-view="right">阳页</button>
+      </div>
+      <div class="map-zoom" role="group" aria-label="地图缩放">
+        <button type="button" id="mapZoomOut" aria-label="缩小地图">−</button>
+        <button type="button" id="mapZoomIn" aria-label="放大地图">＋</button>
+        <button type="button" id="mapZoomReset">复位</button>
+      </div>
+    </div>
     <div class="map-flex">
       <div class="map-wrap">
         <svg id="mapSvg" viewBox="0 0 1000 760" role="group" aria-label="可交互中界账图。使用 Tab 浏览京、道路、桥、地标、地物与界桩，按回车查看对应图文卷宗。"></svg>
       </div>
       <aside id="cityDetail" class="city-detail" aria-live="polite"></aside>
     </div>
-    <div class="map-legend" id="mapLegend"></div>
+    <details class="map-legend-wrap">
+      <summary><span>图例</span><em>图中记号皆可点</em></summary>
+      <div class="map-legend" id="mapLegend"></div>
+    </details>
     <section class="map-atlas" aria-labelledby="mapAtlasTitle">
       <div class="map-atlas-head">
         <div><span class="map-atlas-kicker">图景先行 · 图不代替实测</span><h4 id="mapAtlasTitle">中界地图图志</h4></div>
@@ -205,12 +226,22 @@
   <section id="pg-network" class="page">
     <h3 class="sec-title"><span>关系网</span><em>THE DEBT WEB</em></h3>
     <p class="lead" id="networkLead"></p>
-    <div class="net-flex">
-      <p class="net-scroll-note"><span aria-hidden="true">↔</span>横向滑动，查看整张关系网</p>
-      <div class="net-wrap">
-        <svg id="netSvg" viewBox="0 0 1000 760" role="group" aria-label="可交互人物关系网。使用 Tab 浏览人物与连线，按回车查看关系。坐标与天地图同格。"></svg>
+    <div class="net-shell">
+      <div class="net-bar">
+        <div class="net-filters" id="netFilters" role="group" aria-label="按门类筛选人物"></div>
+        <label class="net-search">
+          <span class="net-search-ico" aria-hidden="true">寻</span>
+          <input id="netSearch" type="search" placeholder="寻一个人名…" aria-label="在关系网中寻人" autocomplete="off">
+        </label>
       </div>
-      <aside id="netDetail" class="net-detail" aria-live="polite"></aside>
+      <div class="net-roster" id="netRoster" role="group" aria-label="人名册，点选查看此人的关系" hidden></div>
+      <div class="net-stage" id="netStage">
+        <div class="net-wrap" id="netWrap">
+          <div class="net-hint" id="netHint"></div>
+          <svg id="netSvg" viewBox="0 0 1000 760" role="group" aria-label="可交互人物关系网。使用 Tab 浏览人物与连线，按回车查看关系。点人只看其一账，点空白退回全图。"></svg>
+        </div>
+        <aside id="netDetail" class="net-detail" aria-live="polite"></aside>
+      </div>
       <div class="net-legend" id="netLegend"></div>
     </div>
   </section>
@@ -449,32 +480,32 @@
 <footer class="foot">
   <p class="ticker" id="ticker" aria-live="off"></p>
   <p class="footline">万象天账 · 墨序司异闻籍 ——账不平，天不活。</p>
-  <p class="ver">版本 v1.65.0 · 资源戳 v=206 · 每笔有据，疑处留白。</p>
+  <p class="ver">版本 v1.67.0 · 资源戳 v=208 · 每笔有据，疑处留白。</p>
 </footer>
 
-<script src="data/core.js?v=206"></script>
-<script src="data/cities.js?v=206"></script>
-<script src="data/places.js?v=206"></script>
-<script src="data/beings.js?v=206"></script>
-<script src="data/timeline.js?v=206"></script>
-<script src="data/suiling.js?v=206"></script>
-<script src="data/organs.js?v=206"></script>
-<script src="data/arcs.js?v=206"></script>
-<script src="data/docs.js?v=206"></script>
-<script src="data/lexicon.js?v=206"></script>
-  <script src="data/sayings.js?v=206"></script>
-  <script src="data/goods.js?v=206"></script>
-  <script src="data/stakes.js?v=206"></script>
-<script src="data/stories.js?v=206"></script>
-<script src="data/characters.js?v=206"></script>
-<script src="data/relations.js?v=206"></script>
-<script src="data/updates.js?v=206"></script>
-<script src="data/trials.js?v=206"></script>
-<script src="data/granaries.js?v=206"></script>
-<script src="data/relay.js?v=206"></script>
-<script src="data/daily.js?v=206"></script>
-<script src="data/observatory.js?v=206"></script>
-<script src="data/artifacts.js?v=206"></script>
-<script src="assets/app.js?v=206"></script>
+<script src="data/core.js?v=208"></script>
+<script src="data/cities.js?v=208"></script>
+<script src="data/places.js?v=208"></script>
+<script src="data/beings.js?v=208"></script>
+<script src="data/timeline.js?v=208"></script>
+<script src="data/suiling.js?v=208"></script>
+<script src="data/organs.js?v=208"></script>
+<script src="data/arcs.js?v=208"></script>
+<script src="data/docs.js?v=208"></script>
+<script src="data/lexicon.js?v=208"></script>
+  <script src="data/sayings.js?v=208"></script>
+  <script src="data/goods.js?v=208"></script>
+  <script src="data/stakes.js?v=208"></script>
+<script src="data/stories.js?v=208"></script>
+<script src="data/characters.js?v=208"></script>
+<script src="data/relations.js?v=208"></script>
+<script src="data/updates.js?v=208"></script>
+<script src="data/trials.js?v=208"></script>
+<script src="data/granaries.js?v=208"></script>
+<script src="data/relay.js?v=208"></script>
+<script src="data/daily.js?v=208"></script>
+<script src="data/observatory.js?v=208"></script>
+<script src="data/artifacts.js?v=208"></script>
+<script src="assets/app.js?v=208"></script>
 </body>
 </html>
