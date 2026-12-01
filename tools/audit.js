@@ -66,9 +66,9 @@ appleStandalone ? ok('iPhone 主屏安装配置为独立网页 App，含图标�
 const safeAreaUiOk = /viewport-fit=cover/.test(installHtmlSource) && /apple-mobile-web-app-status-bar-style" content="black-translucent"/.test(installHtmlSource) &&
   /--system-safe-area-top:env\(safe-area-inset-top,0px\)/.test(css) && /--system-safe-area-right:env\(safe-area-inset-right,0px\)/.test(css) &&
   /--system-safe-area-bottom:env\(safe-area-inset-bottom,0px\)/.test(css) && /--system-safe-area-left:env\(safe-area-inset-left,0px\)/.test(css) &&
-  /* v1.52.0 新契约：吸顶导航自视口顶端铺起，安全区由导航条内边距承担，不再叠一层假状态栏高度 */
+  /* v1.64.1 新契约：导航未吸顶时不占位——状态栏避让交给 sticky 的 top，不再写成自身 padding */
   /html\.standalone-app\{--safe-area-top:max\(var\(--system-safe-area-top\),44px\)/.test(css) &&
-  /\.mobile-nav\{top:0;padding:calc\(7px \+ var\(--safe-area-top\)\)/.test(css) &&
+  /\.mobile-nav\{top:var\(--safe-area-top\);padding:7px calc\(12px \+ var\(--safe-area-right\)\)/.test(css) &&
   /\.top\{padding-top:calc\(16px \+ var\(--safe-area-top\)\)/.test(css) &&
   /\.prog\{top:0\}/.test(css) && /scroll-padding-top:calc\(66px \+ var\(--safe-area-top\)\)/.test(css) &&
   /body::before\{/.test(css) && /z-index:51/.test(css) &&
@@ -77,7 +77,7 @@ const safeAreaUiOk = /viewport-fit=cover/.test(installHtmlSource) && /apple-mobi
   /popoverRect\.bottom \+ 8 > window\.innerHeight - bottomInset/.test(installAppSource) && /window\.scrollTo\(0, Math\.max\(0, currentY \+ navRect\.top - stickyTop\)\)/.test(installAppSource) &&
   /function stickyNavigationOffset\(extra\)/.test(installAppSource) && /bar\.getBoundingClientRect\(\)\.height \+ top \+ gap/.test(installAppSource) &&
   /scroll-margin-top:calc\(92px \+ var\(--safe-area-top\)\)/.test(css) && /var\(--safe-area-bottom\)/.test(css);
-safeAreaUiOk ? ok('手机状态栏改用不透叠暗底；吸顶栏、回案偏移、刘海横屏、弹层与手势区均避让系统安全区') : ng('手机主屏状态栏、吸顶导航或系统安全区避让不完整');
+safeAreaUiOk ? ok('手机状态栏透叠并同色兜底；吸顶栏只在吸顶时让位、未吸顶不留虚白；回案偏移、刘海横屏、弹层与手势区均避让系统安全区') : ng('手机主屏状态栏、吸顶导航或系统安全区避让不完整');
 const swFontsOk = /fontCss\.text\(\)/.test(swSource) && /cache\.addAll\(fonts\.slice\(/.test(swSource);
 swFontsOk ? ok('离线安装会分批预存 ' + fontRefs.length + ' 个本地字形子集') : ng('离线安装未覆盖本地字体子集');
 /['\"]\.\/data\/relay\.js\?v=\d+['\"]/.test(swSource) ? ok('Service Worker 预缓存信路数据') : ng('Service Worker 漏缓存信路数据');
