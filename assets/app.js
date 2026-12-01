@@ -156,6 +156,41 @@
   /* 跨页桥：人物志显式点「看关系网」后聚焦对应节点 */
   var PAGE_HOOKS = {};
 
+  /* ---------------- 正文字号调节（v1.64.0） ----------------
+     只缩放正文册页 #main；顶部工具栏保持原尺寸、始终可点。
+     档位存于本机，四档：小 / 中 / 大 / 特大。 */
+  var FS_KEY = 'wxtz_font_scale_v1';
+  var FS_LEVELS = [
+    { z: 0.9, label: '小' },
+    { z: 1, label: '中' },
+    { z: 1.12, label: '大' },
+    { z: 1.25, label: '特大' }
+  ];
+  var fsIndex = 1;
+  try {
+    var fsSaved = localStorage.getItem(FS_KEY);
+    if (fsSaved !== null && /^\d+$/.test(fsSaved)) {
+      var fi = Number(fsSaved);
+      if (fi >= 0 && fi < FS_LEVELS.length) fsIndex = fi;
+    }
+  } catch (e) {}
+  var fontDown = $('#fontDown'), fontUp = $('#fontUp'), fsLevel = $('#fsLevel');
+  function applyFontScale() {
+    var lv = FS_LEVELS[fsIndex];
+    document.documentElement.style.setProperty('--content-zoom', String(lv.z));
+    if (fsLevel) txt(fsLevel, lv.label);
+    if (fontDown) fontDown.disabled = fsIndex === 0;
+    if (fontUp) fontUp.disabled = fsIndex === FS_LEVELS.length - 1;
+    try { localStorage.setItem(FS_KEY, String(fsIndex)); } catch (e) {}
+  }
+  if (fontDown) fontDown.addEventListener('click', function () {
+    if (fsIndex > 0) { fsIndex--; applyFontScale(); }
+  });
+  if (fontUp) fontUp.addEventListener('click', function () {
+    if (fsIndex < FS_LEVELS.length - 1) { fsIndex++; applyFontScale(); }
+  });
+  applyFontScale();
+
   /* ---------------- 导航、返回与阅读记忆 ---------------- */
   var CUR = 'home';
   var SCROLLS = {};
