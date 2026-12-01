@@ -51,8 +51,8 @@ body{
   min-height:100vh;
 }
 ::selection{background:rgba(200,166,99,.35); color:#f5edda}
-.skip-link{position:fixed;top:8px;left:8px;z-index:1000;transform:translateY(-160%);padding:8px 14px;border:1px solid var(--gold);border-radius:3px;background:var(--ink2);color:var(--gold2);font:13px var(--hei);text-decoration:none}
-.skip-link:focus{transform:none}
+.skip-link{position:fixed;top:0;left:8px;z-index:1000;transform:translateY(calc(-100% - 8px));padding:8px 14px;border:1px solid var(--gold);border-radius:3px;background:var(--ink2);color:var(--gold2);font:13px var(--hei);text-decoration:none}
+.skip-link:focus{top:calc(8px + var(--safe-area-top));left:calc(8px + var(--safe-area-left));transform:none}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 
 /* 纸纹噪点（全屏） */
@@ -1738,7 +1738,7 @@ button,.chip,.artifact-link,.tch{transition:color .18s,border-color .18s,backgro
   .top{padding-top:calc(24px + var(--safe-area-top))}
   .reader-tools{position:sticky;top:var(--safe-area-top);z-index:52;min-height:48px;padding-top:7px;padding-bottom:7px;background:rgba(17,16,14,.97);border-bottom:1px solid rgba(200,166,99,.2);backdrop-filter:blur(12px)}
   .nav{top:calc(54px + var(--safe-area-top))}
-  .skip-link{top:calc(8px + var(--safe-area-top));left:calc(8px + var(--safe-area-left))}
+  .skip-link:focus{top:calc(8px + var(--safe-area-top));left:calc(8px + var(--safe-area-left))}
   .prog{top:var(--safe-area-top)}
 }
 @media(min-width:721px) and (max-width:900px){
@@ -1755,7 +1755,7 @@ button,.chip,.artifact-link,.tch{transition:color .18s,border-color .18s,backgro
   .nav{top:calc(54px + var(--safe-area-top))}
   #main{padding-left:calc(22px + var(--safe-area-left));padding-right:calc(22px + var(--safe-area-right))}
   .foot{padding-left:calc(22px + var(--safe-area-left));padding-right:calc(22px + var(--safe-area-right));padding-bottom:calc(40px + var(--safe-area-bottom))}
-  .skip-link{top:calc(8px + var(--safe-area-top));left:calc(8px + var(--safe-area-left))}
+  .skip-link:focus{top:calc(8px + var(--safe-area-top));left:calc(8px + var(--safe-area-left))}
   .prog{top:var(--safe-area-top)}
 }
 @media(max-width:720px){
@@ -1766,7 +1766,7 @@ button,.chip,.artifact-link,.tch{transition:color .18s,border-color .18s,backgro
   .mobile-page-popover{width:min(360px,calc(100vw - 24px - var(--safe-area-left) - var(--safe-area-right)));max-height:min(calc(68dvh - var(--safe-area-top) - var(--safe-area-bottom)),560px)}
   #main{padding-left:calc(12px + var(--safe-area-left));padding-right:calc(12px + var(--safe-area-right))}
   .foot{padding-left:calc(22px + var(--safe-area-left));padding-right:calc(22px + var(--safe-area-right));padding-bottom:calc(40px + var(--safe-area-bottom))}
-  .skip-link{top:calc(8px + var(--safe-area-top));left:calc(8px + var(--safe-area-left))}
+  .skip-link:focus{top:calc(8px + var(--safe-area-top));left:calc(8px + var(--safe-area-left))}
   .prog{top:0}
   .character-profile-heading{padding-left:calc(20px + var(--safe-area-left));padding-right:calc(20px + var(--safe-area-right))}
   .character-profile-body{padding-left:calc(20px + var(--safe-area-left));padding-right:calc(20px + var(--safe-area-right));padding-bottom:calc(28px + var(--safe-area-bottom))}

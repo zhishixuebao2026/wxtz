@@ -63,7 +63,7 @@ const appleStandalone = manifest.display === 'standalone' && manifest.display_ov
   installAppSource.includes("matchMedia('(display-mode: standalone)')") && /html\.standalone-app \.install-app-tool/.test(css) &&
   /作为网页 App 打开/.test(installAppSource) && /删除旧图标/.test(installAppSource);
 appleStandalone ? ok('iPhone 主屏安装配置为独立网页 App，含图标、启动方式与重加指引') : ng('iPhone 主屏安装未配置独立网页 App 或缺少 Safari 操作指引');
-const safeAreaUiOk = /viewport-fit=cover/.test(installHtmlSource) && /apple-mobile-web-app-status-bar-style" content="black"/.test(installHtmlSource) &&
+const safeAreaUiOk = /viewport-fit=cover/.test(installHtmlSource) && /apple-mobile-web-app-status-bar-style" content="black-translucent"/.test(installHtmlSource) &&
   /--system-safe-area-top:env\(safe-area-inset-top,0px\)/.test(css) && /--system-safe-area-right:env\(safe-area-inset-right,0px\)/.test(css) &&
   /--system-safe-area-bottom:env\(safe-area-inset-bottom,0px\)/.test(css) && /--system-safe-area-left:env\(safe-area-inset-left,0px\)/.test(css) &&
   /* v1.52.0 新契约：吸顶导航自视口顶端铺起，安全区由导航条内边距承担，不再叠一层假状态栏高度 */
