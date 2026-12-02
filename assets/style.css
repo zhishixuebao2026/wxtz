@@ -2468,20 +2468,20 @@ p.text,.text{font-size:15.5px;line-height:1.95}
 @media(prefers-reduced-motion:reduce){.net-node,.net-link{transition:none}}
 
 /* ============================================================
-   玄金内府 · 整册书（v1.68.0）
-   外为黑漆书封，内为象牙书页。卷目如目录页，页有书眉、版心、
-   版口与页码；翻卷时纸页侧转。天地图、关系网等阔图仍占满版心。
+   玄金内府 · 整册书（v1.69.0 重做）
+   玄色为纸、冷金为线、朱砂为印。卷目如目录，页有书眉版口页码；
+   扉页横图满幅铺开——仍是一册书，只是不再灰白。
    ============================================================ */
 
-/* ---- 书封：炭黑，去尽土黄 ---- */
+/* ---- 书封：炭黑 ---- */
 body{
   background:#0b0d10;
   background-image:
-    radial-gradient(1100px 520px at 14% -10%, rgba(150,150,158,.06), transparent 62%),
-    radial-gradient(900px 460px at 88% 6%, rgba(164,73,57,.045), transparent 64%),
+    radial-gradient(1100px 520px at 14% -10%, rgba(150,152,160,.07), transparent 62%),
+    radial-gradient(900px 460px at 88% 6%, rgba(184,80,60,.05), transparent 64%),
     linear-gradient(180deg,#0b0d10,#101216 58%,#0b0d10);
 }
-::selection{background:rgba(164,73,57,.28);color:#f4f0e4}
+::selection{background:rgba(184,80,60,.32);color:#f4f0e4}
 :focus-visible{outline-color:#c2b99a}
 
 /* ---- 整册骨架 ---- */
@@ -2491,76 +2491,78 @@ body{
 /* ---- 卷目：目录页上的书签 ---- */
 .vol-rail{
   position:sticky;top:0;align-self:start;height:100vh;min-height:520px;overflow:auto;
-  padding:20px 13px 22px 2px;border-right:1px solid rgba(176,163,128,.14);
-  scrollbar-width:thin;scrollbar-color:rgba(176,163,128,.24) transparent;
+  padding:20px 13px 22px 2px;border-right:1px solid rgba(184,171,138,.15);
+  scrollbar-width:thin;scrollbar-color:rgba(184,171,138,.24) transparent;
   background:linear-gradient(180deg,rgba(11,13,16,.6),rgba(11,13,16,.2));
 }
-.vol-rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 10px 12px;margin-bottom:8px;border-bottom:1px solid rgba(176,163,128,.16)}
+.vol-rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 10px 12px;margin-bottom:8px;border-bottom:1px solid rgba(184,171,138,.17)}
 .vol-rail-head span{color:#e8e4d8;font:600 17px var(--kai);letter-spacing:.3em;text-indent:.3em}
-.vol-rail-head em{color:#6e716f;font:9px var(--hei);letter-spacing:.18em;font-style:normal}
+.vol-rail-head em{color:#7a7d7a;font:9px var(--hei);letter-spacing:.18em;font-style:normal}
 .vol-list{display:flex;flex-direction:column;gap:1px;padding-bottom:14px}
 .vol-item{
   position:relative;display:flex;align-items:center;gap:9px;width:100%;min-height:33px;
   padding:6px 9px 6px 13px;border:0;border-radius:2px;background:transparent;
-  color:#9d9e96;text-align:left;cursor:pointer;
+  color:#a0a29a;text-align:left;cursor:pointer;
   font:13.5px var(--kai);letter-spacing:.1em;transition:color .18s,background .18s;
 }
 .vol-item::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:2px;background:transparent;transition:background .18s}
-.vol-item:hover{color:#e2ded2;background:rgba(176,163,128,.06)}
-.vol-item.on{color:#f2eee2;background:linear-gradient(90deg,rgba(164,73,57,.26),rgba(164,73,57,.02))}
-.vol-item.on::before{background:#c2634d;box-shadow:0 0 8px rgba(194,99,77,.4)}
-.vol-no{flex:none;width:20px;color:#666a6d;font:10px var(--hei);font-variant-numeric:tabular-nums;letter-spacing:0}
-.vol-item.on .vol-no{color:#c8a08d}
-.vol-rail-foot{display:flex;align-items:center;justify-content:space-between;padding:10px 9px 0;margin-top:6px;border-top:1px solid rgba(176,163,128,.12);color:#6d706e;font:10.5px var(--hei)}
-.vol-rail-foot kbd{padding:1px 5px;border:1px solid rgba(176,163,128,.25);border-radius:2px;font:10px var(--hei);color:#a8a69b}
+.vol-item:hover{color:#e2ded2;background:rgba(184,171,138,.07)}
+.vol-item.on{color:#f2eee2;background:linear-gradient(90deg,rgba(184,80,60,.28),rgba(184,80,60,.02))}
+.vol-item.on::before{background:#c2634d;box-shadow:0 0 8px rgba(194,99,77,.42)}
+.vol-no{flex:none;width:20px;color:#707472;font:10px var(--hei);font-variant-numeric:tabular-nums;letter-spacing:0}
+.vol-item.on .vol-no{color:#d0a08d}
+.vol-rail-foot{display:flex;align-items:center;justify-content:space-between;padding:10px 9px 0;margin-top:6px;border-top:1px solid rgba(184,171,138,.13);color:#777a77;font:10.5px var(--hei)}
+.vol-rail-foot kbd{padding:1px 5px;border:1px solid rgba(184,171,138,.25);border-radius:2px;font:10px var(--hei);color:#a8a69b}
 
 /* ---- 书眉 / 版口 ---- */
 .leaf-head{
   display:flex;align-items:center;gap:12px;min-height:38px;padding:6px 20px;
-  border:1px solid rgba(176,163,128,.16);border-bottom:0;border-radius:5px 5px 0 0;
+  border:1px solid rgba(184,171,138,.17);border-bottom:0;border-radius:5px 5px 0 0;
   background:linear-gradient(180deg,#15181d,#101216);
   color:#9c9e96;font:11.5px var(--kai);letter-spacing:.18em;
 }
 .leaf-head span:first-child{color:#ded9cc;font-size:13px;letter-spacing:.24em}
-.leaf-head i{flex:1;height:1px;background:linear-gradient(90deg,rgba(176,163,128,.22),transparent)}
-.leaf-head em,.leaf-head #leafHeadEn{color:#6f7270;font:9.5px var(--hei);letter-spacing:.16em;font-style:normal}
+.leaf-head i{flex:1;height:1px;background:linear-gradient(90deg,rgba(184,171,138,.24),transparent)}
+.leaf-head em,.leaf-head #leafHeadEn{color:#7a7d7a;font:9.5px var(--hei);letter-spacing:.16em;font-style:normal}
 .leaf-head-no{color:#c2b99a;font:11px var(--kai);letter-spacing:.16em}
 
-/* ---- 书页：象牙白纸 ---- */
+/* ---- 书页：玄色笺（深墨底 + 冷金 + 朱砂），不是白纸 ---- */
 #main{
-  --ink:#f4f1e8;--ink2:#eae6da;--ink3:#dcd7c9;--panel:#eae6da;
-  --line:#c8c1af;--line2:#dbd5c6;--dim:#6c6e67;
-  --gold:#948762;--gold2:#6e6347;--golddim:#b1a685;
-  --verm:#a34435;--verm2:#8e3b2d;--vermdim:#d6b3a9;
-  --silk:#23262b;--silk2:#464a4e;--silk3:#73756e;
-  --sage:#54655a;--moss:#837a5b;
-  --paper:#f8f6ef;--paper2:#ece8db;
+  --ink:#191c21;--ink2:#22252b;--ink3:#2b2e34;--panel:#22252b;
+  --line:#3a3d43;--line2:#2e3137;--dim:#8b8e88;
+  --gold:#b8ab8a;--gold2:#d4c9a8;--golddim:#8e8772;
+  --verm:#b8503c;--verm2:#cf6b52;--vermdim:#8a5850;
+  --silk:#e8e4d8;--silk2:#c6c2b6;--silk3:#969990;
+  --sage:#7a8c7e;--moss:#9a906d;
+  --paper:#22252b;--paper2:#1a1d22;
   position:relative;isolation:isolate;
   width:calc(100% / var(--content-zoom,1));max-width:none;margin:0;
-  padding:50px clamp(22px,4.4vw,66px) 66px;zoom:var(--content-zoom,1);
+  padding:44px clamp(22px,4.4vw,66px) 62px;zoom:var(--content-zoom,1);
   color:var(--silk);
-  background:var(--ink);
-  border:1px solid #c8c1af;border-left:5px solid #1a1d22;
-  box-shadow:0 26px 68px rgba(0,0,0,.6),inset 0 0 100px rgba(120,104,66,.05);
+  background:
+    radial-gradient(1200px 420px at 50% -12%,rgba(184,171,138,.05),transparent 60%),
+    linear-gradient(180deg,#191c21,#16191e 60%,#14171b);
+  border:1px solid #33363c;border-left:5px solid #0b0d10;
+  box-shadow:0 26px 68px rgba(0,0,0,.6),inset 0 0 120px rgba(0,0,0,.28);
 }
-/* 账簿横格：只在版心底纹里，极淡 */
+/* 玄笺横格：极淡冷金线 */
 #main::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:repeating-linear-gradient(180deg,transparent 0,transparent 33px,rgba(110,99,71,.045) 33px,rgba(110,99,71,.045) 34px);
+  background-image:repeating-linear-gradient(180deg,transparent 0,transparent 33px,rgba(184,171,138,.035) 33px,rgba(184,171,138,.035) 34px);
 }
 /* 版口朱线 */
 #main::after{
   content:"";position:absolute;top:0;bottom:0;left:5px;width:1px;z-index:0;pointer-events:none;
-  background:linear-gradient(180deg,transparent,rgba(163,68,53,.28) 12%,rgba(163,68,53,.28) 88%,transparent);
+  background:linear-gradient(180deg,transparent,rgba(184,80,60,.5) 12%,rgba(184,80,60,.5) 88%,transparent);
 }
-/* 纸页上的标题、正文直接用墨色；亮金需换深金 */
-#main .sec-title{color:#23262b;border-bottom-color:rgba(120,108,78,.24)}
-#main .sec-title::after{background:linear-gradient(90deg,rgba(148,135,98,.5),transparent)}
-#main .sec-title em{color:#8c8b81}
-#main .lead,#main .preamble{color:#3d4043}
+/* 书页文字：浅墨字压玄笺 */
+#main .sec-title{color:#ece8dc;border-bottom-color:rgba(184,171,138,.24)}
+#main .sec-title::after{background:linear-gradient(90deg,rgba(184,171,138,.6),transparent)}
+#main .sec-title em{color:#8f928a}
+#main .lead,#main .preamble{color:#c6c2b6}
 #main p,#main li,#main td,#main th{color:var(--silk2)}
-#main h2,#main h3,#main h4{color:#23262b}
-#main a{color:#8e3b2d}
+#main h2,#main h3,#main h4{color:#ece8dc}
+#main a{color:#d4836e}
 
 /* 翻卷：纸从书脊侧转过来 */
 #main .page.on{animation:leafTurn .5s cubic-bezier(.22,.68,.3,1) both}
@@ -2572,43 +2574,52 @@ body{
 /* ---- 页脚：翻卷 ---- */
 .leaf-foot{
   display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;
-  padding:7px 18px;border:1px solid rgba(176,163,128,.16);border-top:0;border-radius:0 0 5px 5px;
+  padding:7px 18px;border:1px solid rgba(184,171,138,.17);border-top:0;border-radius:0 0 5px 5px;
   background:linear-gradient(180deg,#101216,#15181d);
 }
 .leaf-turn{
   display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:5px 12px;
-  border:1px solid rgba(176,163,128,.2);border-radius:3px;background:rgba(176,163,128,.04);
+  border:1px solid rgba(184,171,138,.22);border-radius:3px;background:rgba(184,171,138,.05);
   color:#bcbab0;cursor:pointer;font:12.5px var(--kai);letter-spacing:.1em;transition:color .2s,border-color .2s,background .2s;
 }
-.leaf-turn em{color:#747772;font-style:normal;font-size:11px}
-.leaf-turn:hover:not(:disabled){color:#efe9d8;border-color:rgba(176,163,128,.5);background:rgba(176,163,128,.1)}
-.leaf-turn:disabled{opacity:.32;cursor:default}
-.leaf-folio{color:#8f9189;font:11px var(--kai);letter-spacing:.24em;white-space:nowrap}
+.leaf-turn em{color:#82857f;font-style:normal;font-size:11px}
+.leaf-turn:hover:not(:disabled){color:#efe9d8;border-color:rgba(184,171,138,.5);background:rgba(184,171,138,.12)}
+.leaf-turn:disabled{opacity:.3;cursor:default}
+.leaf-folio{color:#95988f;font:11px var(--kai);letter-spacing:.24em;white-space:nowrap}
 
-/* ---- 扉页：总纲卷首仍保留整页插图，字色另立 ---- */
+/* ---- 扉页：横图满幅铺开，恢复开局气势 ---- */
 #main .hero{
-  --silk:#ede9dd;--silk2:#d2cec2;--silk3:#a9a89d;
-  --gold:#b0a380;--gold2:#ded4b8;--golddim:#9b9178;
-  --verm:#a44939;--verm2:#cf8067;
+  --silk:#e8e4d8;--silk2:#c6c2b6;--silk3:#969990;
+  --gold:#b8ab8a;--gold2:#d4c9a8;--golddim:#8e8772;
+  --verm:#b8503c;--verm2:#cf6b52;
   --line:#4a4e56;--line2:#343840;
-  background:#15171b url('ledger-atmosphere.webp') center/cover;
-  border:1px solid #2c3036;border-radius:3px;
-  box-shadow:inset 0 0 70px rgba(0,0,0,.6);
+  margin-left:calc(-1 * clamp(22px,4.4vw,66px));
+  margin-right:calc(-1 * clamp(22px,4.4vw,66px));
+  min-height:min(72vh,640px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(44px,8vh,84px) clamp(18px,5vw,56px) clamp(36px,6vh,64px);
+  border:0;border-top:1px solid rgba(184,171,138,.16);border-bottom:1px solid rgba(184,171,138,.16);
+  border-radius:0;
+  background:
+    linear-gradient(100deg,rgba(11,13,16,.86),rgba(11,13,16,.34) 55%,rgba(11,13,16,.5)),
+    radial-gradient(ellipse at 50% 92%,rgba(184,80,60,.16),transparent 56%),
+    url('ledger-atmosphere.webp') center 52%/cover,
+    linear-gradient(135deg,#23262b,#14171b);
+  box-shadow:inset 0 0 90px rgba(0,0,0,.55);
 }
+#main .hero::after{content:"";position:absolute;inset:13px;z-index:-1;border:1px solid rgba(184,171,138,.22);pointer-events:none}
+#main .hero h2,#main .hero h3,#main .hero h4,#main .hero p,#main .hero li{color:#e8e4d8}
+#main .hero .motto{color:#fff2d3;text-shadow:0 3px 20px rgba(0,0,0,.9)}
+#main .hero .preamble,#main .hero .preamble p{color:#c6c2b6}
+#main .hero-rule{background:linear-gradient(90deg,transparent,rgba(184,171,138,.7),rgba(184,80,60,.6),transparent)}
+#main .hero-mark{color:#f0e6cd}
 
-/* ---- 纸面卡片：去深色底，改浅纸 ---- */
-#main .law,#main .moxu,#main .review-step,#main .reading-route-card,
-#main .reading-route-step,#main .ns-card,#main .first-guide,#main .entry-btns,
-#main .chip,#main .tabs,#main .detail-card,#main .card{
-  background:rgba(255,255,255,.56);border-color:rgba(120,108,78,.24);
-}
-#main .review-boundary{color:#7a3a2e;background:rgba(163,68,53,.07)}
-#main .law .law-prov{background:rgba(163,68,53,.055)}
-#main .moxu{box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-#main .entry-btns button{
-  background:rgba(255,255,255,.6);border-color:rgba(120,108,78,.3);color:#6e6347;
-}
-#main .entry-btns button:hover{background:rgba(163,68,53,.08);border-color:rgba(163,68,53,.4);color:#8e3b2d}
+/* 图版内文字保持浅色；图版留深 */
+#main .map-wrap,#main .net-stage{color:#e8e4d8}
+
+/* ---- 图不被裁：HTML 的 width/height 属性盖过 aspect-ratio，此处扳回 ---- */
+#main .being-figure img,#main .map-atlas-thumb{height:auto}
+#main .map-atlas-thumb{aspect-ratio:3/2}
 
 /* ---- 桌面：常驻卷目取代下拉目录 ---- */
 @media(min-width:901px){
@@ -2620,7 +2631,12 @@ body{
   .book-shell{display:block;padding:0 12px 28px}
   .vol-rail{display:none}
   .leaf-head{margin-top:8px}
-  #main{padding:36px clamp(18px,5vw,32px) 52px;border-left:1px solid #c8c1af}
+  #main{padding:34px clamp(18px,5vw,32px) 52px;border-left:1px solid #33363c}
+  #main .hero{
+    margin-left:calc(-1 * clamp(18px,5vw,32px));
+    margin-right:calc(-1 * clamp(18px,5vw,32px));
+    min-height:min(54vh,460px);
+  }
   .leaf-foot{padding:6px 8px}
   .leaf-turn{font-size:12px;padding:5px 8px}
   .leaf-turn em{display:none}
@@ -2634,65 +2650,16 @@ body{
   .vol-item,.leaf-turn{transition:none}
 }
 
-/* ---- 勘误：扉页里的字须留在纸上，不随版心墨色 ---- */
-#main .hero h2,#main .hero h3,#main .hero h4,#main .hero p,#main .hero li{color:#e8e4d8}
-#main .hero .motto{color:#f2eddf}
-#main .hero .preamble{color:#cfcbbf}
-#main .hero .preamble p{color:#cfcbbf}
-#main .hero-rule{background:linear-gradient(90deg,transparent,rgba(222,212,184,.55),transparent)}
-#main .hero-mark{color:#efe4cb}
-
-/* ---- 勘误二：版心里凡深色底皆浮为纸，图版（figure/thumb）仍是深色插图 ---- */
-#main .map-atlas-card,#main .dc-text,#main .office-link,#main .cs-item,
-#main .trial-choice,#main .trial-result,#main .upd,#main .upd-year,
-#main .map-atlas-filter,#main .net-chip,#main .net-search,#main .net-detail,
-#main .map-views,#main .map-legend-wrap,#main .cd-sites,#main .cd-site,#main .cd-hook,
-#main .falsify,#main .judge-out,#main .four-box,#main .home-four,
-#main .observatory-panel,#main .observatory-case-panel,#main .lex-list,#main .trace,
-#main .granary-store,#main .gp-move,#main .pz-hint,#main .artifact-number,
-#main .relay-letter,#main button,#main input,#main textarea,#main select{
-  background:rgba(255,255,255,.62);
-  border-color:rgba(120,108,78,.26);
-  color:#3f4246;
+/* ---- 窄屏扉页：竖幅切在账册上，别切到暗墙；提亮插画 ---- */
+@media(max-width:900px){
+  #main .hero{
+    background:
+      linear-gradient(180deg,rgba(11,13,16,.78),rgba(11,13,16,.30) 42%,rgba(11,13,16,.55)),
+      url('ledger-atmosphere.webp') center 68%/cover,
+      linear-gradient(135deg,#23262b,#14171b);
+  }
+  #main .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 62%,rgba(184,171,138,.1),transparent 60%);
+  }
 }
-#main .reading-route-no{background:#a34435;color:#f6f1e6}
-#main .map-atlas-card{background:rgba(255,255,255,.66)}
-#main .relay-letter{background:#e9e4d6;color:#3f4246}
-/* 书页上的控件悬停仍可辨 */
-#main button:hover:not(:disabled){background:rgba(163,68,53,.09);border-color:rgba(163,68,53,.38);color:#8e3b2d}
-#main input:focus,#main textarea:focus{border-color:rgba(163,68,53,.5);outline:none}
-
-/* ---- 勘误三：卡片渐变一并浮为纸；只留地图与关系网舞台作深色图版 ---- */
-#main .term,#main .goods-card,#main .story,#main .doc-card,
-#main .being.char-card,#main .organ-card,#main .being,#main .suiling-card,
-#main .stake-card,#main .lv,#main .trial-card,#main .reading-routes,
-#main .review-panel,#main .city-detail,#main .map-atlas,#main .relay-panel,
-#main .observatory-feature,#main .observatory-case,#main .granary-panel,
-#main .artifact-card,#main .story-arc-nav,#main .story-volume-nav,
-#main .daily-receipt,#main .daily-scene,#main .goods-blank{
-  background:#f6f3ea;
-  background-image:none;
-  border-color:rgba(120,108,78,.28);
-  color:#3f4246;
-}
-#main .city-detail{background:#f6f3ea;border:1px solid #c8c1af}
-#main .cd-page{color:#8e8160}
-#main .being,#main .story,#main .goods-card,#main .organ-card,
-#main .doc-card,#main .artifact-card,#main .suiling-card,#main .trial-card,
-#main .term,#main .lv,#main .daily-receipt{
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 10px rgba(90,78,55,.06);
-}
-/* 图版内文字保持浅色 */
-#main .map-wrap,#main .net-stage{color:#e8e4d8}
-
-/* ---- 勘误四：半透明白压在深色舞台上是灰，书页需实纸 ---- */
-#main .net-detail,#main .net-chip,#main .net-search,#main .net-roster,
-#main .map-atlas-card,#main .cd-sites,#main .cd-site,#main .cd-hook,
-#main .map-legend-wrap,#main .map-views,#main .city-detail,
-#main .upd,#main .upd-year,#main .cs-item,#main .trial-choice,
-#main .term,#main .granary-store,#main .net-search input,
-#main button,#main input,#main textarea,#main select{
-  background:#f6f3ea;
-}
-#main .net-detail{color:#3f4246;border:1px solid #c8c1af}
-#main .net-detail .nd-kicker,#main .net-detail small{color:#8a887e}

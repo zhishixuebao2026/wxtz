@@ -477,6 +477,7 @@
       b.setAttribute('aria-current', on ? 'page' : 'false');
     });
     CUR = id;
+    syncBackButton(id);
     syncFolio(id);
     closeMobileMenu(false);
     syncMobilePicker(id);
@@ -4891,6 +4892,13 @@
     var b = document.querySelector('#nav button[data-goto="' + id + '"]');
     return b ? b.textContent.trim() : id;
   }
+  /* 首页且无上一页可读时，返回键无处可返，隐去它 */
+  function syncBackButton(id) {
+    var canGoBack = id !== 'home' || (history.state && history.state.wxReader && Number(history.state.index) > 0);
+    var rb = $('#readerBack'), mb = $('#mobileBack');
+    if (rb) rb.style.display = canGoBack ? '' : 'none';
+    if (mb) mb.style.display = canGoBack ? '' : 'none';
+  }
   function syncFolio(id) {
     var i = PAGES.indexOf(id); if (i < 0) i = 0;
     var name = navName(id);
@@ -4932,4 +4940,5 @@
     var i = PAGES.indexOf(CUR); if (i < PAGES.length - 1) show(PAGES[i + 1]);
   });
   buildVolList();
+  syncBackButton(CUR);
 })();
