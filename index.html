@@ -29,7 +29,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2311100e'/%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='none' stroke='%23c0402e' stroke-width='2'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23c8a35a' font-family='serif'%3E%E8%B4%A6%3C/text%3E%3C/svg%3E">
 <!-- 自托管霞鹜文楷 Lite：页面无需依赖第三方字体/CDN，离线也能正确显示中文 -->
 <link rel="stylesheet" href="assets/fonts/lxgwwenkailite-regular.css">
-<link rel="stylesheet" href="assets/style.css?v=208">
+<link rel="stylesheet" href="assets/style.css?v=209">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -117,7 +117,15 @@
   <span class="mobile-progress" aria-hidden="true"><i id="mReaderFill"></i></span>
 </div>
 
-<main id="main">
+<div class="book-shell">
+  <aside class="vol-rail" id="volRail" aria-label="卷目">
+    <div class="vol-rail-head"><span>卷目</span><em>CONTENTS</em></div>
+    <nav class="vol-list" id="volList" aria-label="篇目目录"></nav>
+    <div class="vol-rail-foot"><span>按 <kbd>/</kbd> 检索全书</span><span id="volRailCount">廿一卷</span></div>
+  </aside>
+  <div class="leaf-wrap" id="leafWrap">
+    <div class="leaf-head" aria-hidden="true"><span id="leafHeadTitle">总纲</span><i></i><span id="leafHeadEn">THE LEDGER</span><span class="leaf-head-no" id="leafHeadNo">卷一</span></div>
+    <main id="main">
 
   <!-- ================= 总纲 ================= -->
   <section id="pg-home" class="page on">
@@ -455,7 +463,14 @@
     <p class="note" id="traceNote"></p>
   </section>
 
-</main>
+    </main>
+    <div class="leaf-foot">
+      <button type="button" class="leaf-turn" id="leafPrev"><span aria-hidden="true">←</span> 上一卷 <em id="leafPrevName"></em></button>
+      <span class="leaf-folio" id="leafFolio">第 一 卷 · 共 廿一 卷</span>
+      <button type="button" class="leaf-turn" id="leafNext"><em id="leafNextName"></em> 下一卷 <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</div>
 
 <dialog id="characterDialog" class="character-dialog" aria-labelledby="characterDialogTitle">
   <button type="button" id="characterDialogClose" class="dialog-close" aria-label="关闭人物详传">×</button>
@@ -480,32 +495,32 @@
 <footer class="foot">
   <p class="ticker" id="ticker" aria-live="off"></p>
   <p class="footline">万象天账 · 墨序司异闻籍 ——账不平，天不活。</p>
-  <p class="ver">版本 v1.67.0 · 资源戳 v=208 · 每笔有据，疑处留白。</p>
+  <p class="ver">版本 v1.68.0 · 资源戳 v=209 · 每笔有据，疑处留白。</p>
 </footer>
 
-<script src="data/core.js?v=208"></script>
-<script src="data/cities.js?v=208"></script>
-<script src="data/places.js?v=208"></script>
-<script src="data/beings.js?v=208"></script>
-<script src="data/timeline.js?v=208"></script>
-<script src="data/suiling.js?v=208"></script>
-<script src="data/organs.js?v=208"></script>
-<script src="data/arcs.js?v=208"></script>
-<script src="data/docs.js?v=208"></script>
-<script src="data/lexicon.js?v=208"></script>
-  <script src="data/sayings.js?v=208"></script>
-  <script src="data/goods.js?v=208"></script>
-  <script src="data/stakes.js?v=208"></script>
-<script src="data/stories.js?v=208"></script>
-<script src="data/characters.js?v=208"></script>
-<script src="data/relations.js?v=208"></script>
-<script src="data/updates.js?v=208"></script>
-<script src="data/trials.js?v=208"></script>
-<script src="data/granaries.js?v=208"></script>
-<script src="data/relay.js?v=208"></script>
-<script src="data/daily.js?v=208"></script>
-<script src="data/observatory.js?v=208"></script>
-<script src="data/artifacts.js?v=208"></script>
-<script src="assets/app.js?v=208"></script>
+<script src="data/core.js?v=209"></script>
+<script src="data/cities.js?v=209"></script>
+<script src="data/places.js?v=209"></script>
+<script src="data/beings.js?v=209"></script>
+<script src="data/timeline.js?v=209"></script>
+<script src="data/suiling.js?v=209"></script>
+<script src="data/organs.js?v=209"></script>
+<script src="data/arcs.js?v=209"></script>
+<script src="data/docs.js?v=209"></script>
+<script src="data/lexicon.js?v=209"></script>
+  <script src="data/sayings.js?v=209"></script>
+  <script src="data/goods.js?v=209"></script>
+  <script src="data/stakes.js?v=209"></script>
+<script src="data/stories.js?v=209"></script>
+<script src="data/characters.js?v=209"></script>
+<script src="data/relations.js?v=209"></script>
+<script src="data/updates.js?v=209"></script>
+<script src="data/trials.js?v=209"></script>
+<script src="data/granaries.js?v=209"></script>
+<script src="data/relay.js?v=209"></script>
+<script src="data/daily.js?v=209"></script>
+<script src="data/observatory.js?v=209"></script>
+<script src="data/artifacts.js?v=209"></script>
+<script src="assets/app.js?v=209"></script>
 </body>
 </html>

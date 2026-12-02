@@ -471,7 +471,13 @@
     $$('#nav button[data-goto]').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-goto') === id);
     });
+    $$('.vol-item[data-goto]').forEach(function (b) {
+      var on = b.getAttribute('data-goto') === id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-current', on ? 'page' : 'false');
+    });
     CUR = id;
+    syncFolio(id);
     closeMobileMenu(false);
     syncMobilePicker(id);
     var nb = document.querySelector('#nav button[data-goto="' + id + '"]');
@@ -1009,7 +1015,7 @@
     sv('stop', { offset: '0', 'stop-color': '#f2e6cb' }, lg);
     sv('stop', { offset: '1', 'stop-color': '#e2d0ab' }, lg);
     var lg2 = sv('linearGradient', { id: 'spineG', x1: '0', y1: '0', x2: '1', y2: '0' }, defs);
-    sv('stop', { offset: '0', 'stop-color': '#6b5426' }, lg2);
+    sv('stop', { offset: '0', 'stop-color': '#5e5c50' }, lg2);
     sv('stop', { offset: '.5', 'stop-color': '#c9a75c' }, lg2);
     sv('stop', { offset: '1', 'stop-color': '#54421f' }, lg2);
     var pat = sv('pattern', { id: 'ledger', width: '12', height: '26', patternUnits: 'userSpaceOnUse' }, defs);
@@ -1079,7 +1085,7 @@
     var bgrp = sv('g', {}, svg);
     bridges.forEach(function (by) {
       sv('line', { x1: 448, y1: by, x2: 552, y2: by, stroke: 'rgba(60,42,15,.85)', 'stroke-width': '5', 'stroke-linecap': 'round' }, bgrp);
-      sv('line', { x1: 448, y1: by, x2: 552, y2: by, stroke: '#d8bc78', 'stroke-width': '1.6', 'stroke-dasharray': '7 6' }, bgrp);
+      sv('line', { x1: 448, y1: by, x2: 552, y2: by, stroke: '#ac9f7d', 'stroke-width': '1.6', 'stroke-dasharray': '7 6' }, bgrp);
     });
 
     /* 地物：澜江 / 北屏山 / 桥注 */
@@ -4872,4 +4878,58 @@
   }
   if (document.readyState === 'complete') registerOfflineBook();
   else window.addEventListener('load', registerOfflineBook, { once: true });
+
+  /* ============ v1.68.0 · 卷目与版口页码 ============ */
+  function volCn(n) {
+    var CN_NUM = ['零','一','二','三','四','五','六','七','八','九','十'];
+    if (n <= 10) return CN_NUM[n];
+    if (n < 20) return '十' + (n % 10 ? CN_NUM[n % 10] : '');
+    if (n === 20) return '二十';
+    return '廿' + CN_NUM[n - 20];
+  }
+  function navName(id) {
+    var b = document.querySelector('#nav button[data-goto="' + id + '"]');
+    return b ? b.textContent.trim() : id;
+  }
+  function syncFolio(id) {
+    var i = PAGES.indexOf(id); if (i < 0) i = 0;
+    var name = navName(id);
+    var h1 = $('#leafHeadTitle'), h2 = $('#leafHeadEn'), h3 = $('#leafHeadNo'), f = $('#leafFolio');
+    if (h1) h1.textContent = name;
+    if (h2) h2.textContent = 'VOL. ' + ('0' + (i + 1)).slice(-2);
+    if (h3) h3.textContent = '卷' + volCn(i + 1);
+    if (f) f.textContent = '第 ' + volCn(i + 1) + ' 卷 · 共 廿一 卷';
+    var pv = $('#leafPrev'), nx = $('#leafNext');
+    if (pv) {
+      pv.disabled = i <= 0;
+      var pn = $('#leafPrevName'); if (pn) pn.textContent = i > 0 ? navName(PAGES[i - 1]) : '';
+      pv.setAttribute('aria-label', i > 0 ? '上一卷：' + navName(PAGES[i - 1]) : '已是第一卷');
+    }
+    if (nx) {
+      nx.disabled = i >= PAGES.length - 1;
+      var nn = $('#leafNextName'); if (nn) nn.textContent = i < PAGES.length - 1 ? navName(PAGES[i + 1]) : '';
+      nx.setAttribute('aria-label', i < PAGES.length - 1 ? '下一卷：' + navName(PAGES[i + 1]) : '已是末卷');
+    }
+  }
+  function buildVolList() {
+    var host = $('#volList'); if (!host) return;
+    PAGES.forEach(function (id, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'vol-item' + (id === CUR ? ' on' : '');
+      b.setAttribute('data-goto', id);
+      b.setAttribute('aria-current', id === CUR ? 'page' : 'false');
+      var no = document.createElement('span'); no.className = 'vol-no'; no.textContent = ('0' + (i + 1)).slice(-2);
+      var nm = document.createElement('span'); nm.textContent = navName(id);
+      b.appendChild(no); b.appendChild(nm); host.appendChild(b);
+    });
+    syncFolio(CUR);
+  }
+  var leafPrev = $('#leafPrev'), leafNext = $('#leafNext');
+  if (leafPrev) leafPrev.addEventListener('click', function () {
+    var i = PAGES.indexOf(CUR); if (i > 0) show(PAGES[i - 1]);
+  });
+  if (leafNext) leafNext.addEventListener('click', function () {
+    var i = PAGES.indexOf(CUR); if (i < PAGES.length - 1) show(PAGES[i + 1]);
+  });
+  buildVolList();
 })();
