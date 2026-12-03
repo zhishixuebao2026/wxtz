@@ -2199,6 +2199,7 @@
     wrap.innerHTML = '';
     WXCORE.levels.list.forEach(function (lv) {
       var card = el('article', 'lv' + (lv.ghost ? ' ghost' : ''));
+      card.classList.add('bg-' + lv.id);
       if (lv.ghost) card.appendChild(txt(el('span', 'ghost-rib'), '存疑'));
       card.appendChild(txt(el('div', 'lv-num'), lv.numeral));
       card.appendChild(txt(el('h4', 'lv-name'), lv.name));
