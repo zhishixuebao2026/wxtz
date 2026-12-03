@@ -313,16 +313,17 @@ mapRoads.length === 19 && mapLandmarks.length === 3 && stakes.length === 12 && !
   ? ok('十九条道路、三处地图地标与十二根界桩皆有轻量 WebP、图说和替代文字')
   : ng('道桥/地标/界桩图像或说明缺项、体积偏大或格式错误：' + badMapScenes.map(x => x.name || x.road).join('、'));
 uncachedMapScenes.length ? ng('地图道桥/地标/界桩图未预缓存：' + uncachedMapScenes.join('、')) : ok('全部地图道桥、地标与界桩图均列入离线册');
-/* v1.70.1/1.70.2：留白须有据——撤掉错配复用的图后，界面四处占位与审计口径同步 */
+/* v1.70.1/1.70.2：留白须有据——撤掉错配复用的图后，界面四处占位与审计口径同步；
+   v1.71.0 起补图归位（四桩三道），留白断言随余量收敛为二桩三人一道 */
 const blankStakes = stakes.filter(x => x.imageBlank);
 const blankBeings = q('WXBEINGS').filter(x => x.imageBlank);
 const blankRoads = mapRoads.filter(x => x.imageBlank);
-const blankOk = blankStakes.length === 6 && blankStakes.every(x => !x.image && x.imageBlank.length >= 10) &&
+const blankOk = blankStakes.length === 2 && blankStakes.every(x => !x.image && x.imageBlank.length >= 10) &&
   blankBeings.length === 3 && blankBeings.every(x => !x.image && x.imageBlank.length >= 10) &&
-  blankRoads.length === 4 && blankRoads.every(x => !x.scene && x.imageBlank.length >= 10) &&
+  blankRoads.length === 1 && blankRoads.every(x => !x.scene && x.imageBlank.length >= 10) &&
   /imageBlank/.test(placeAppSource) && /cd-scene-blank/.test(placeAppSource) &&
   /map-atlas-blank/.test(css) && /stake-card-figure/.test(placeAppSource);
-blankOk ? ok('十三处错配复用已撤图留白：六桩三人四道皆有说明，图志、卷宗、道路卷宗、界桩卡与众生谱统一占位')
+blankOk ? ok('错配留白收敛中：余二桩三人一道皆有撤图说明且界面统一占位；七处已补图归位（四桩三道）')
   : ng('留白条目缺说明或界面未接通：桩 ' + blankStakes.length + '、人 ' + blankBeings.length + '、道 ' + blankRoads.length);
 const bespokeRouteNames = ['炉历道', '药终道', '票边道'];
 const bespokeRoutes = mapRoads.filter(x => bespokeRouteNames.includes(x.road));

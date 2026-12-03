@@ -66,6 +66,10 @@
     'assets/map-scenes/route-north.webp':[1200,800],'assets/map-scenes/route-return-ticket.webp':[1280,853],
     'assets/map-scenes/route-river.webp':[1200,800],'assets/map-scenes/route-scale-road.webp':[1200,800],
     'assets/map-scenes/route-snow-ledger.webp':[1200,800],'assets/map-scenes/stake-riverbank.webp':[1200,800],
+    'assets/map-scenes/stake-erased-pass.webp':[1200,800],'assets/map-scenes/stake-blank-page.webp':[1200,800],
+    'assets/map-scenes/stake-ward-road.webp':[1200,800],'assets/map-scenes/stake-newyear-bell.webp':[1200,800],
+    'assets/map-scenes/route-sound-water.webp':[1200,800],'assets/map-scenes/route-dayfile.webp':[1200,800],
+    'assets/map-scenes/route-frontier-report.webp':[1200,800],
     /* organs */
     'assets/organs/coin-furnace-workshop.webp':[1200,800],'assets/organs/ink-order-office.webp':[1200,800],
     'assets/organs/joyful-stage-office.webp':[1200,800],'assets/organs/kitchen-hearth-office.webp':[1200,800],
