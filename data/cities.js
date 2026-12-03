@@ -108,7 +108,7 @@ var WXMAP = {
   roads: [
     { a: 'zhao', b: 'yan', kind: '道', road: '历仓道', r: 0, li: 80, note: '昭京定历，晏京凭历以征', scene: 'assets/map-scenes/route-harvest.webp', sceneAlt: '昭京的历法路标穿过层叠稻田，粮车沿着堤道驶向晏京仓廪。', sceneCaption: '历仓道 · 先定节候，再核收成。' },
     { a: 'zhao', b: 'chi', kind: '道', road: '墨铁道', r: 0, li: 60, note: '昭纸须砑，赤京为制印版', scene: 'assets/map-scenes/route-forge.webp', sceneAlt: '黑石道路由昭京纸作坊通向赤京炉场，远处山脊上烟火与铜色观星台相望。', sceneCaption: '墨铁道 · 纸纹与铁脉在此相接。' },
-    { a: 'zhao', b: 'xuan', kind: '道', road: '历术道', r: 0, li: 100, note: '观星须先授时', imageBlank: '原借北屏山山景作此道，图中并非昭京至玄京这一段；留白不作证。' },
+    { a: 'zhao', b: 'xuan', kind: '道', road: '历术道', r: 0, li: 100, note: '观星须先授时', scene: 'assets/map-scenes/route-calendar-art.webp', sceneAlt: '暮色里石道自梯田间上行，路旁日表座与望桩皆素面无字，山脊观星台一点灯先亮起，初星已现于天。', sceneCaption: '历术道 · 观星须先授时；道上的表不刻字，只认影。' },
     { a: 'yan', b: 'xuan', kind: '道', road: '秤算道', r: 0, li: 60, note: '晏京的秤，末了要交玄京去算', scene: 'assets/map-scenes/route-scale-road.webp', sceneAlt: '金色梯田间的石道通向远山城楼，路旁立着双盘衡器与未刻字的里牌。', sceneCaption: '秤算道 · 丰歉并记，差数留给复核。' },
     { a: 'chi', b: 'xuan', kind: '道', road: '炉历道', r: 0, li: 80, note: '赤京择日起炉，历出自推步台', scene: 'assets/map-scenes/route-calendar-forge.webp', sceneAlt: '封盖铁车从炉渠边驶向山脊推步台，棚下书吏分记起运时刻与到台时刻。', sceneCaption: '炉历道 · 起炉择日，去程与抵达各记一笔。' },
     { a: 'chi', b: 'lan', kind: '道', road: '铁漕道', r: 0, li: 60, note: '记名铁下水，须泊平流坊', scene: 'assets/map-scenes/route-river.webp', sceneAlt: '记名铁随漕船驶离赤京，澜京石埠与水尺在雨雾中显现。', sceneCaption: '铁漕道 · 铁入水路，票随船行。' },

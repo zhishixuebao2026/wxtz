@@ -70,6 +70,8 @@
     'assets/map-scenes/stake-ward-road.webp':[1200,800],'assets/map-scenes/stake-newyear-bell.webp':[1200,800],
     'assets/map-scenes/route-sound-water.webp':[1200,800],'assets/map-scenes/route-dayfile.webp':[1200,800],
     'assets/map-scenes/route-frontier-report.webp':[1200,800],
+    'assets/map-scenes/stake-observatory-steps.webp':[1200,800],'assets/map-scenes/stake-quench-register.webp':[1200,800],
+    'assets/map-scenes/route-calendar-art.webp':[1200,800],
     /* organs */
     'assets/organs/coin-furnace-workshop.webp':[1200,800],'assets/organs/ink-order-office.webp':[1200,800],
     'assets/organs/joyful-stage-office.webp':[1200,800],'assets/organs/kitchen-hearth-office.webp':[1200,800],
