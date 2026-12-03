@@ -874,6 +874,19 @@ body{
 .suiling-card{border:1px solid var(--line2);border-radius:5px;padding:16px 18px;
   background:linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));position:relative;transition:border-color .3s,transform .3s}
 .suiling-card:hover{border-color:rgba(176,163,128,.35);transform:translateY(-2px)}
+/* v1.75.0 岁令底图：十二月令各一图，三层半透明压暗（与境界九阶底图同语言），重心随母题偏移 */
+.suiling-card.bg-s01{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m01-kai-zhang.webp") center/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s02{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m02-xiao-cheng.webp") center/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s03{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m03-dui-chao.webp") 72% 78%/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s04{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m04-shai-ce.webp") center 45%/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s05{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m05-shou-zhou.webp") center/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s06{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m06-shou-zhi.webp") center 60%/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s07{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m07-gui-piao.webp") center 45%/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s08{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m08-man-qi.webp") center 32%/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s09{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m09-yi-xi.webp") center 55%/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s10{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m10-xun-zhuang.webp") 42% 62%/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s11{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m11-fang-zhou.webp") 45% 68%/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
+.suiling-card.bg-s12{background:linear-gradient(170deg,rgba(24,26,30,.6),rgba(28,31,36,.42)),url("suiling/m12-jie-zhang.webp") 50% 55%/cover,linear-gradient(170deg,var(--panel),rgba(30,33,38,.5));}
 .suiling-card .kicker{font-size:12px;color:var(--verm2);letter-spacing:.4em;font-family:var(--hei)}
 .suiling-card h4{margin-top:4px;font-size:20px;color:#ebe8de;letter-spacing:.24em;font-weight:600}
 .suiling-card .order{margin-top:6px;color:var(--gold);font-family:var(--kai);font-size:15px;letter-spacing:.1em}
@@ -1916,6 +1929,22 @@ img.wx-zoom:hover{filter:saturate(1.04) brightness(1.03)}
   padding:6px 11px 7px;border-top:1px solid rgba(176,163,128,.16);
   color:var(--dim);font:10.5px var(--hei);letter-spacing:.08em;
 }
+/* v1.75.0 庭审图栏：与公门 / 故纸图景同构 */
+.trial-figure{
+  position:relative;margin:11px 0 4px;overflow:hidden;
+  border:1px solid rgba(176,163,128,.2);border-radius:4px;
+  background:#1a1d22;
+}
+.trial-image{
+  display:block;width:100%;height:auto;object-fit:contain;
+  filter:saturate(.86) contrast(1.02);
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s;
+}
+.trial-card:hover .trial-image{transform:scale(1.03);filter:saturate(1) contrast(1.04);}
+.trial-figcaption{
+  padding:6px 11px 7px;border-top:1px solid rgba(176,163,128,.16);
+  color:var(--dim);font:10.5px var(--hei);letter-spacing:.08em;
+}
 .organ-card,.document-card,.goods-card{transition:border-color .25s,box-shadow .25s,transform .25s}
 .organ-card:hover,.document-card:hover{border-color:rgba(176,163,128,.5);box-shadow:0 16px 40px rgba(0,0,0,.32)}
 
@@ -2384,7 +2413,7 @@ p.text,.text{font-size:15.5px;line-height:1.95}
 @media(min-width:721px){.map-views{display:none}.map-bar{justify-content:flex-end}}
 .preamble{color:#ded4c3;font-size:16.5px;line-height:1.95}
 .preamble p{margin-bottom:15px}
-.goods-image,.organ-image,.document-image,.story-image,.artifact-image{height:auto}
+.goods-image,.organ-image,.document-image,.story-image,.artifact-image,.trial-image{height:auto}
 .goods-card{display:flex;flex-direction:column;align-self:start}
 .goods-card .gc-go{margin-top:auto}
 .goods-blank{display:grid;place-content:center;justify-items:center;gap:3px;aspect-ratio:3/2;margin:11px 0 4px;border:1px solid rgba(176,163,128,.13);border-radius:4px;background:repeating-linear-gradient(135deg,rgba(176,163,128,.03) 0 1px,transparent 1px 9px),radial-gradient(circle at 50% 45%,rgba(176,163,128,.07),transparent 62%);color:#7f7361}
@@ -2711,7 +2740,7 @@ h1,h2,h3,h4,h5,.cd-head h4,#characterDialogTitle,.brand-t h1,.nd .lb{text-wrap:b
 
 /* ---- 内容图不裁：以原图比例落纸；加载后由 width/height 属性占位，不跳动 ---- */
 /* 不写 aspect-ratio：让浏览器用 width/height 属性推导占位比例，加载前后高度一致 */
-#main .story-image,#main .being-figure img,#main .cd-scene-image,#main .goods-image,#main .organ-image,#main .document-image,
+#main .story-image,#main .being-figure img,#main .cd-scene-image,#main .goods-image,#main .organ-image,#main .document-image,#main .trial-image,
 #main .artifact-image,#main .observatory-figure img,#main .stake-card-image{height:auto;object-fit:contain}
 #main .cd-scene-image,#main .stake-card-image{width:100%}
 #main .stake-card-figure{overflow:hidden}

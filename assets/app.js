@@ -52,6 +52,11 @@
     'assets/docs/five-questions-board.webp':[1200,800],'assets/docs/frost-day-register.webp':[1200,800],
     'assets/docs/heaven-court-order.webp':[1200,800],'assets/docs/keep-open-petition.webp':[1200,800],
     'assets/docs/three-witness-slip.webp':[1200,800],
+    'assets/docs/boundary-hall-bridge-measure.webp':[1200,800],'assets/docs/copy-hall-check-slip.webp':[1200,800],
+    'assets/docs/fish-scale-master-atlas.webp':[1200,800],'assets/docs/fog-village-lamp-register.webp':[1200,800],
+    /* trials */
+    'assets/trials/blank-page.webp':[1200,800],'assets/trials/bridge-lamp.webp':[1200,800],
+    'assets/trials/nameless-copy.webp':[1200,800],'assets/trials/stake-three-steps.webp':[1200,800],
     /* goods */
     'assets/goods/cloud-ridge-tea.webp':[1200,800],'assets/goods/day-alum.webp':[1200,800],'assets/goods/granary-transfer-tag.webp':[1200,800],
     'assets/goods/official-dispatch-seal.webp':[1200,800],'assets/goods/remembered-iron.webp':[1200,800],'assets/goods/return-ticket.webp':[1200,800],
@@ -2506,6 +2511,19 @@
         else openCity(c.cityId);
       });
       head.appendChild(place); card.appendChild(head);
+      /* v1.75.0 庭审四笔有像：图栏与公门 / 故纸同构 */
+      if (c.image) {
+        var trialFig = el('figure', 'trial-figure');
+        var trialImg = el('img', 'trial-image');
+        trialImg.src = c.image;
+        trialImg.alt = c.imageAlt || (c.title + '意象');
+        trialImg.width = 1200; trialImg.height = 800;
+        trialImg.loading = 'lazy'; trialImg.decoding = 'async';
+        trialFig.appendChild(trialImg);
+        if (c.imageCaption) trialFig.appendChild(txt(el('figcaption', 'trial-figcaption'), c.imageCaption));
+        card.appendChild(trialFig);
+        markImage(trialImg);
+      }
       var laws = el('div', 'trial-laws');
       c.law.forEach(function (law) { laws.appendChild(txt(el('span', 'trial-law'), law)); });
       card.appendChild(laws);
@@ -3161,9 +3179,11 @@
     txt($('#suilingPre'), WXSUILING.pre);
     var grid = $('#suilingGrid');
     grid.innerHTML = '';
-    WXSUILING.months.forEach(function (mo) {
+    WXSUILING.months.forEach(function (mo, mi) {
       var card = el('article', 'suiling-card');
       card.id = 'suiling-' + mo.m;
+      /* v1.75.0 岁令底图：十二月令各一图 */
+      card.classList.add('bg-s' + String(mi + 1).padStart(2, '0'));
       card.appendChild(txt(el('p', 'kicker'), mo.m));
       card.appendChild(txt(el('h4'), mo.name));
       card.appendChild(txt(el('p', 'order'), mo.order));
