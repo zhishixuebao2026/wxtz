@@ -402,8 +402,9 @@ if (new Set(trialIds).size !== trialIds.length) ng('试账案 id 重复');
 else ok('人间试账案 id 无重复');
 const trialBad = q('WXTRIALS').filter(x => x.choices.length < 2 || x.choices.some(c => !c.title || !c.credit || !c.debit || !c.remainder || !c.verdict || !c.note));
 trialBad.length ? ng('试账案缺少有效抉择与明账：' + trialBad.map(x => x.title).join('、')) : ok('试账各案至少两策，贷方、借方、余账与判语齐全');
-const trialCityBad = q('WXTRIALS').filter(x => !q('WXCITIES').some(c => c.id === x.cityId));
-trialCityBad.length ? ng('试账案指向不存在之京：' + trialCityBad.map(x => x.title).join('、')) : ok('试账案所指京城全部存在');
+const trialPlaceIds = new Set(q('WXPLACES').map(p => p.id));
+const trialCityBad = q('WXTRIALS').filter(x => (x.cityId && !q('WXCITIES').some(c => c.id === x.cityId)) || (!x.cityId && !trialPlaceIds.has(x.placeId)) || (x.cityId && x.placeId));
+trialCityBad.length ? ng('试账案所指京城或地物不存在（须 cityId 或 placeId 二选一）：' + trialCityBad.map(x => x.title).join('、')) : ok('试账案所指京城或地物全部存在');
 const gran = q('WXGRANARIES');
 if (!gran || !Array.isArray(gran.stores) || !Array.isArray(gran.seasons)) ng('仓衡三制形状不全');
 else {
@@ -586,11 +587,35 @@ const dup = (arr) => arr.filter((x, i) => arr.indexOf(x) !== i);
 });
 const C = q('WXCITIES');
 const cityNames = C.map(c => c.name);
-const citySay = q('WXCITYSAYINGS').map(s => s.split('：')[0]);
+const sayPlaces = new Set(q('WXPLACES').map(p => p.name));
+const citySay = q('WXCITYSAYINGS').map(s => s.city || s.place);
 const missSay = cityNames.filter(n => citySay.indexOf(n) < 0);
-const extraSay = citySay.filter(n => cityNames.indexOf(n) < 0);
+const extraSay = citySay.filter(n => cityNames.indexOf(n) < 0 && !sayPlaces.has(n));
 missSay.length ? ng('无京谚之京：' + missSay.join('、')) : ok('十三京京谚全覆盖');
-extraSay.length ? ng('京谚前缀指向不存在之京：' + extraSay.join('、')) : ok('京谚前缀全部对应真实之京');
+extraSay.length ? ng('京谚归属指向不存在之京或地物：' + extraSay.join('、')) : ok('京谚归属全部对应真实之京或页外地物');
+/* v1.70 京谚归属有据：结构（city/place + text + source）必查；谚文与出处原文的对照只作提示，不作失败——谚是概括，不是引文 */
+{
+  const allText = JSON.stringify(q('WXSTORIES')) + JSON.stringify(q('WXCHARS')) + JSON.stringify(q('WXBEINGS')) + JSON.stringify(q('WXORGANS')) + JSON.stringify(q('WXLEXICON')) + JSON.stringify(q('WXCITIES')) + JSON.stringify(q('WXPLACES')) + JSON.stringify(q('WXARCS'));
+  const badForm = [], noSource = [], notFound = [];
+  q('WXCITYSAYINGS').forEach((s, i) => {
+    if (!s.text || !s.text.trim()) badForm.push('#' + (i + 1) + ' 无谚文');
+    else if (!s.city && !s.place) badForm.push('#' + (i + 1) + ' ' + s.text.slice(0, 8));
+    else if (s.city && !cityNames.includes(s.city)) badForm.push('#' + (i + 1) + ' 京名失实 ' + s.city);
+    else if (s.place && !sayPlaces.has(s.place)) badForm.push('#' + (i + 1) + ' 地名失实 ' + s.place);
+    if (!s.source) noSource.push(s.text.slice(0, 8));
+    else {
+      const clean = s.text.replace(/[——：:，。；、！？「」]/g, '');
+      let hit = false;
+      for (let k = 0; k + 3 <= clean.length && !hit; k++) if (allText.indexOf(clean.slice(k, k + 3)) >= 0) hit = true;
+      if (!hit) notFound.push(s.text.slice(0, 10) + '→' + s.source);
+    }
+  });
+  badForm.length ? ng('京谚结构不全（须 city 或 place + text）：' + badForm.join('、')) : ok('京谚结构齐全（city/place + text）');
+  noSource.length ? ng('京谚缺出处 source：' + noSource.join('、')) : ok('京谚逐条带出处');
+  const seenText = new Map();
+  q('WXCITYSAYINGS').forEach(s => { if (seenText.has(s.text) && seenText.get(s.text) !== (s.city || s.place)) ng('同谚两挂：' + s.text + '（' + seenText.get(s.text) + ' / ' + (s.city || s.place) + '）'); else seenText.set(s.text, s.city || s.place); });
+  notFound.length ? console.log('  · 提示：' + notFound.length + ' 条京谚的谚文未在站内数据中找到连续三字出处（谚为概括，不计失败）：' + notFound.join('、')) : console.log('  · 京谚 ' + q('WXCITYSAYINGS').length + ' 条谚文均能对上站内出处原文');
+}
 const missGoods = q('WXGOODS').filter(x => cityNames.indexOf(x.city) < 0).map(x => x.n + '(' + x.city + ')');
 missGoods.length ? ng('货殖指向不存在之京：' + missGoods.join('、')) : ok('货殖 ' + q('WXGOODS').length + ' 物所属之京全部存在');
 const perCity = {};
@@ -654,6 +679,54 @@ const dates = up.map(u => u.date);
 let mon = 0;
 for (let i = 0; i < dates.length - 1; i++) if (dates[i] < dates[i + 1]) mon++;
 mon ? ng('更新志日期非降序 ' + mon + ' 处') : ok('更新志日期降序');
+
+console.log('\n【七之二 v1.70 派生与路由】');
+/* 城市卷宗物产以货殖册为准：cities.goods 须与 WXGOODS 按京派生的清单一致，goods3 须由 goods 拼出 */
+{
+  const goods = q('WXGOODS');
+  const bad = [];
+  q('WXCITIES').forEach(c => {
+    const derived = goods.filter(g => g.city === c.name).map(g => g.n);
+    if (JSON.stringify(derived) !== JSON.stringify(c.goods || [])) bad.push(c.name + ' 卷宗「' + (c.goods || []).join('/') + '」≠ 货殖「' + derived.join('/') + '」');
+    if (c.goods3 !== (c.goods || []).join(' / ')) bad.push(c.name + ' goods3 与 goods 不一致');
+  });
+  bad.length ? ng('城市物产未与货殖册同步：' + bad.join('；')) : ok('十三京卷宗物产全部由货殖册派生，goods3 同步');
+  const noCity = goods.filter(g => !q('WXCITIES').some(c => c.name === g.city));
+  noCity.length ? ng('货殖指向不存在之京：' + noCity.map(g => g.n).join('、')) : ok('货殖 ' + goods.length + ' 物全部挂京');
+}
+/* 篇目总数由 PAGES.length 生成：导航 data-goto、section.page、app.js PAGES 三者同数同序；页眉目录脚注不再手写 */
+{
+  const appSrc = fs.readFileSync(P + 'assets/app.js', 'utf8');
+  const htmlSrc = fs.readFileSync(P + 'index.html', 'utf8');
+  const pm = appSrc.match(/var PAGES = \[([^\]]+)\]/);
+  const pages = pm ? pm[1].split(',').map(s => s.trim().replace(/['"]/g, '')).filter(Boolean) : [];
+  const sections = [...htmlSrc.matchAll(/<section id="pg-([a-z]+)"/g)].map(m => m[1]);
+  const gotos = [...htmlSrc.matchAll(/data-goto="([a-z]+)"/g)].map(m => m[1]);
+  /* DOM 里关系网一节排在力量等级之前，卷次以 PAGES（卷目）为准；审计只要求集合相同 */
+  pages.length && JSON.stringify([...pages].sort()) === JSON.stringify([...sections].sort()) ? ok('PAGES 与 section.page 篇目集合一致（' + pages.length + ' 篇；卷次以卷目为序）') : ng('PAGES 与 section.page 篇目不一致：' + pages.filter(p => !sections.includes(p)).concat(sections.filter(p => !pages.includes(p))).join('、'));
+  pages.every(p => gotos.includes(p)) ? ok('导航 data-goto 覆盖全部篇目') : ng('导航缺篇目：' + pages.filter(p => !gotos.includes(p)).join('、'));
+  /共 ' \+ volCn\(PAGES\.length\) \+ ' 卷/.test(appSrc) && !/共 廿一 卷' \)/.test(appSrc) ? ok('版口页码总数由 PAGES.length 生成') : ng('版口页码总数仍是手写');
+  /railCount, volCn\(PAGES\.length\) \+ '卷'\)/.test(appSrc) && /cnNum\(PAGES\.length\) \+ '篇，各有出处/.test(appSrc) ? ok('目录脚注与初见笺篇数由 PAGES.length 同步覆盖（静态文本仅作无脚本兜底）') : ng('目录脚注或初见笺篇数未由 PAGES.length 同步');
+  /* 索引行须有 goto 且 goto 为真实篇目 */
+  const badGoto = [...appSrc.matchAll(/goto: '([a-z]+)'/g)].map(m => m[1]).filter(g => !pages.includes(g));
+  badGoto.length ? ng('索引 goto 指向不存在之页：' + [...new Set(badGoto)].join('、')) : ok('索引全部 goto 指向真实篇目');
+  /* 卷线数量：头注与 README 结构表均与实数一致 */
+  const arcsN = q('WXARCS').length;
+  const arcsHead = fs.readFileSync(P + 'data/arcs.js', 'utf8').slice(0, 200);
+  const zhN = arcsN < 10 ? '一二三四五六七八九'[arcsN - 1] : arcsN < 20 ? '十' + (arcsN % 10 ? '一二三四五六七八九'[arcsN % 10 - 1] : '') : '廿' + (arcsN % 10 ? '一二三四五六七八九'[arcsN % 10 - 1] : '');
+  (arcsHead.includes(zhN + '线')) && readme.includes('卷线' + zhN + '线') ? ok('卷线 ' + arcsN + ' 线：arcs.js 头注与 README 结构表一致') : ng('卷线数量表述与实数 ' + arcsN + ' 不一致（arcs.js 头注 / README）');
+  const inArcs = new Set(); q('WXARCS').forEach(a => a.s.forEach(x => inArcs.add(x)));
+  const ghostArc = [...inArcs].filter(x => !q('WXSTORIES').some(s => s.id === x));
+  ghostArc.length ? ng('卷线引用不存在的异闻 id：' + ghostArc.join('、')) : ok('卷线引用异闻 id 全部存在（' + inArcs.size + ' 卷入线）');
+}
+/* 版本三处同号：更新志首条、页脚、sw.js CACHE_NAME；资源戳全部同号 */
+{
+  const up0 = q('WXUPDATES')[0].v;
+  const foot = (html.match(/版本 (v[\d.]+) ·/) || [])[1];
+  const swSrc = fs.readFileSync(P + 'sw.js', 'utf8');
+  const cacheV = (swSrc.match(/wxtz-app-(v[\d.]+)/) || [])[1];
+  (up0 === foot && foot === cacheV) ? ok('版本三处同号 ' + up0 + '（更新志首条 / 页脚 / sw.js）') : ng('版本号不一：更新志 ' + up0 + '、页脚 ' + foot + '、sw.js ' + cacheV);
+}
 
 console.log('\n【八 卷号勾稽】');
 const D2 = '零壹贰叁肆伍陆柒捌玖拾';
@@ -771,11 +844,11 @@ const sEmpty = S2.filter(function (s) { return !s || !String(s).trim(); }).lengt
 sEmpty ? ng('账房谚有空则：' + sEmpty + ' 则') : ok('账房谚无空则');
 const CS2 = q('WXCITYSAYINGS');
 const cNames = new Set(q('WXCITIES').map(function (c) { return c.name; }));
+const pNames = new Set(q('WXPLACES').map(function (p) { return p.name; }));
 const badCity = CS2.filter(function (s) {
-  const i = String(s).indexOf('：');
-  return i < 0 || !cNames.has(s.slice(0, i));
+  return !s.text || (!cNames.has(s.city) && !pNames.has(s.place));
 });
-badCity.length ? ng('京谚起首失实：' + badCity.join('、')) : ok('京谚 ' + CS2.length + ' 则起首皆实');
+badCity.length ? ng('京谚归属失实：' + badCity.map(s => JSON.stringify(s).slice(0, 40)).join('、')) : ok('京谚 ' + CS2.length + ' 则归属皆实（京或页外地物）');
 
 console.log('\n【十二 资源戳齐整】');
 const stamps = [...html.matchAll(/\?v=(\d+)/g)].map(m => Number(m[1]));

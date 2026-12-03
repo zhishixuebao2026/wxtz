@@ -24,20 +24,121 @@
   /* ============ v1.52.0 图景通用：淡入、缺图留白、点图全屏 ============ */
   var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   /* 可全屏细看的图景容器（缩略签、印章、图标不在此列） */
-  var ZOOM_HOSTS = '.cd-scene,.being-figure,.artifact-figure,.stake-card-figure,.story-figure,.observatory-figure,.organ-figure,.document-figure,.goods-figure,.cd-site,.place-figure';
+  var ZOOM_HOSTS = '.cd-scene,.being-figure,.artifact-figure,.stake-card-figure,.story-figure,.observatory-figure,.organ-figure,.document-figure,.goods-figure,.cd-site,.place-figure,.profile-portrait';
   var ZOOM_SKIP = '.place-atlas-thumb,.brand-seal,.install-dialog-head img,.app-icon';
 
+  /* 配图真实像素：渲染时即写进 width/height，占位比例与加载后一致，深链定位不因图片撑开而跑偏 */
+  var WX_IMAGE_SIZES = {
+    /* artifacts */
+    'assets/artifacts/ash-corridor-needle.webp':[1200,800],'assets/artifacts/day-storage-box.webp':[1200,800],
+    'assets/artifacts/fog-boundary-stake.webp':[1200,800],'assets/artifacts/four-pillar-tray.webp':[1200,800],
+    'assets/artifacts/map-square-ruler.webp':[1200,800],'assets/artifacts/missing-page-binder.webp':[1200,800],
+    'assets/artifacts/neighborhood-grain-measure.webp':[1200,800],'assets/artifacts/returned-ticket-vault.webp':[1200,800],
+    'assets/artifacts/sealed-tide-letter.webp':[1200,800],'assets/artifacts/three-witness-slip.webp':[1200,800],
+    /* beings */
+    'assets/beings/01-grey-clerk.webp':[1536,1024],'assets/beings/02-plain-mender.webp':[1536,1024],
+    'assets/beings/03-balance-cultivator.webp':[1536,1024],'assets/beings/04-inkmarked-citizen.webp':[1536,1024],
+    'assets/beings/05-seal-spirit.webp':[1536,1024],'assets/beings/06-white-remnant.webp':[1536,1024],
+    'assets/beings/07-between-periods.webp':[1536,1024],'assets/beings/08-altered-record.webp':[1536,1024],
+    'assets/beings/09-night-eraser.webp':[1536,1024],'assets/beings/10-boundary-post-spirit.webp':[1536,1024],
+    /* cities */
+    'assets/cities/bai.webp':[1440,960],'assets/cities/chi.webp':[1440,960],'assets/cities/lan.webp':[1440,960],'assets/cities/ming.webp':[1440,960],
+    'assets/cities/shu.webp':[1440,960],'assets/cities/wen.webp':[1672,941],'assets/cities/wuzi.webp':[1672,941],'assets/cities/xiu.webp':[1440,960],
+    'assets/cities/xuan.webp':[1440,960],'assets/cities/yan.webp':[1440,960],'assets/cities/ye.webp':[1672,941],'assets/cities/zhao.webp':[1440,960],
+    'assets/cities/zhong.webp':[1440,960],
+    /* docs */
+    'assets/docs/five-questions-board.webp':[1200,800],'assets/docs/frost-day-register.webp':[1200,800],
+    'assets/docs/heaven-court-order.webp':[1200,800],'assets/docs/keep-open-petition.webp':[1200,800],
+    'assets/docs/three-witness-slip.webp':[1200,800],
+    /* goods */
+    'assets/goods/cloud-ridge-tea.webp':[1200,800],'assets/goods/day-alum.webp':[1200,800],'assets/goods/granary-transfer-tag.webp':[1200,800],
+    'assets/goods/official-dispatch-seal.webp':[1200,800],'assets/goods/remembered-iron.webp':[1200,800],'assets/goods/return-ticket.webp':[1200,800],
+    'assets/goods/star-plate.webp':[1200,800],'assets/goods/sun-dial-record.webp':[1200,800],'assets/goods/twelve-tone-bell.webp':[1200,800],
+    'assets/goods/waterway-pass.webp':[1200,800],
+    /* assets */
+    'assets/ledger-atmosphere.webp':[1672,941],'assets/ledger-cover.jpg':[1200,630],'assets/three-seal-observatory.webp':[1536,1024],
+    /* map-scenes */
+    'assets/map-scenes/bridge-lower.webp':[1200,800],'assets/map-scenes/bridge-middle.webp':[1200,800],
+    'assets/map-scenes/bridge-upper.webp':[1200,800],'assets/map-scenes/route-boundary.webp':[1200,800],
+    'assets/map-scenes/route-calendar-forge.webp':[1280,853],'assets/map-scenes/route-forge.webp':[1200,800],
+    'assets/map-scenes/route-harvest.webp':[1200,800],'assets/map-scenes/route-herb-expiry.webp':[1280,853],
+    'assets/map-scenes/route-hidden-pass.webp':[1200,800],'assets/map-scenes/route-mountain.webp':[1200,800],
+    'assets/map-scenes/route-north.webp':[1200,800],'assets/map-scenes/route-return-ticket.webp':[1280,853],
+    'assets/map-scenes/route-river.webp':[1200,800],'assets/map-scenes/route-scale-road.webp':[1200,800],
+    'assets/map-scenes/route-snow-ledger.webp':[1200,800],'assets/map-scenes/stake-riverbank.webp':[1200,800],
+    /* organs */
+    'assets/organs/coin-furnace-workshop.webp':[1200,800],'assets/organs/ink-order-office.webp':[1200,800],
+    'assets/organs/joyful-stage-office.webp':[1200,800],'assets/organs/kitchen-hearth-office.webp':[1200,800],
+    'assets/organs/verification-balance-hall.webp':[1200,800],
+    /* places */
+    'assets/places/ash-corridor.webp':[1536,1024],'assets/places/ashen-corridor-outpost.webp':[1536,1024],
+    'assets/places/beacon-wall-watch.webp':[1200,800],'assets/places/cancellation-pit.webp':[1536,1024],
+    'assets/places/central-ledger-thirteenth-floor.webp':[1536,1024],'assets/places/cloud-tea-pavilion.webp':[1280,853],
+    'assets/places/copytower-interior.webp':[1536,1024],'assets/places/debtless-sea.webp':[1536,1024],
+    'assets/places/frost-prism-vault.webp':[1280,853],'assets/places/golden-gutter-binding-line.webp':[1536,1024],
+    'assets/places/hanging-sun-tower-interior.webp':[1536,1024],'assets/places/heavenly-ledger-court.webp':[1536,1024],
+    'assets/places/nether-capital-ticket-vault.webp':[1536,1024],'assets/places/quench-register-floor.webp':[1280,853],
+    'assets/places/rain-bell-court.webp':[1200,800],'assets/places/tide-pier.webp':[1200,800],
+    /* portraits */
+    'assets/portraits/a-shi.webp':[960,640],'assets/portraits/bai-wenjin.webp':[1200,900],'assets/portraits/bai-xihe.webp':[1200,896],
+    'assets/portraits/chen-xuan.webp':[1200,900],'assets/portraits/cheng-yicha.webp':[1200,900],'assets/portraits/gu-cun.webp':[1448,1086],
+    'assets/portraits/hong-sigu.webp':[1200,896],'assets/portraits/honglu-po.webp':[960,640],'assets/portraits/jia-sifang.webp':[1200,900],
+    'assets/portraits/jiang-keqing.webp':[1200,896],'assets/portraits/kong-guolao.webp':[1200,900],'assets/portraits/lao-piaoli.webp':[1200,900],
+    'assets/portraits/li-yuanbu.webp':[1200,900],'assets/portraits/liang-zhaohe.webp':[900,1200],'assets/portraits/lou-yan.webp':[960,640],
+    'assets/portraits/lu-qingjian.webp':[1200,900],'assets/portraits/mei-busao.webp':[1200,896],'assets/portraits/mi-shouchang.webp':[1200,896],
+    'assets/portraits/qi-cuoniang.webp':[960,640],'assets/portraits/qiao-zhongren.webp':[900,1200],'assets/portraits/san-qian.webp':[960,640],
+    'assets/portraits/sha-jingyi.webp':[1200,900],'assets/portraits/su-jiuting.webp':[1200,896],'assets/portraits/su-mo.webp':[1448,1086],
+    'assets/portraits/tie-wuming.webp':[1200,896],'assets/portraits/tuo-qingzhi.webp':[1448,1086],'assets/portraits/wenren-heng.webp':[900,1200],
+    'assets/portraits/wu-zhongren.webp':[1448,1086],'assets/portraits/xiao-lushi.webp':[1448,1086],'assets/portraits/xu-liubai.webp':[1448,1086],
+    'assets/portraits/xue-housheng.webp':[1448,1086],'assets/portraits/yan-busou.webp':[960,640],'assets/portraits/zheng-wu.webp':[1200,900],
+    /* stories */
+    'assets/stories/01-hook-needle.webp':[1536,1024],'assets/stories/02-night-bell.webp':[1536,1024],
+    'assets/stories/03-floating-ledgers.webp':[1536,1024],'assets/stories/04-wordless-guest.webp':[1376,768],
+    'assets/stories/05-hanging-grace.webp':[1536,1024],'assets/stories/06-waterfront-market.webp':[1536,1024],
+    'assets/stories/07-empty-pot.webp':[1376,768],'assets/stories/08-slow-clock.webp':[1536,1024],
+    'assets/stories/09-funeral-columns.webp':[1536,1024],'assets/stories/10-closing-gate.webp':[1408,768],
+    'assets/stories/100-same-name.webp':[1536,1024],'assets/stories/11-hearth-paper.webp':[1536,1024],
+    'assets/stories/12-nameless-blade.webp':[1376,768],'assets/stories/13-watching-the-year.webp':[1376,768],
+    'assets/stories/14-ash-corridor.webp':[1376,768],'assets/stories/15-missing-page.webp':[1536,1024],
+    'assets/stories/16-held-in-doubt.webp':[1376,768],'assets/stories/17-copytower-pages.webp':[1536,1024],
+    'assets/stories/18-grinding-sword.webp':[1536,652],'assets/stories/19-driving-stakes.webp':[1376,768],
+    'assets/stories/20-warm-characters.webp':[1376,768],'assets/stories/21-returned-daylight.webp':[1536,1024],
+    'assets/stories/22-lamp-snuffer.webp':[1376,768],'assets/stories/23-half-sentence.webp':[1376,768],
+    'assets/stories/24-unnamed-field.webp':[1536,1024],'assets/stories/25-willing-watch.webp':[1536,1024],
+    'assets/stories/26-half-name.webp':[1376,768],'assets/stories/27-ledger-balanced.webp':[1376,768],'assets/stories/28-river-debt.webp':[1536,652],
+    'assets/stories/29-stake-retreats.webp':[1376,768],'assets/stories/30-cold-tea.webp':[1376,768],
+    'assets/stories/31-singing-ledger.webp':[1408,768],'assets/stories/32-three-rings.webp':[1408,768],
+    'assets/stories/33-leave-open.webp':[1536,1024],'assets/stories/34-porters-fee.webp':[1376,768],
+    'assets/stories/39-river-measure.webp':[1536,1024],'assets/stories/47-shallow-mark.webp':[1536,1024],
+    'assets/stories/52-golden-gutter.webp':[1536,1024],'assets/stories/80-copytower.webp':[1536,1024],'assets/stories/93-empty-grid.webp':[1536,1024],
+    'assets/stories/s35.webp':[1376,768],'assets/stories/s36.webp':[1376,768],'assets/stories/s37.webp':[1376,768],
+    'assets/stories/s38.webp':[1536,652],'assets/stories/s40.webp':[1376,768],'assets/stories/s41.webp':[1376,768],
+    'assets/stories/s42.webp':[1376,768],'assets/stories/s43.webp':[1376,768],'assets/stories/s44.webp':[1376,768],
+    'assets/stories/s45.webp':[1376,768],
+  };
   function markImage(img) {
     if (!img || img.getAttribute('data-wx-img') === '1') return;
     img.setAttribute('data-wx-img', '1');
     img.classList.add('wx-img');
-    var done = function () { img.classList.add('is-in'); };
+    /* 渲染时先按真实像素占位：写死的 1536×1024 让 16:9 横幅在加载前后高度不一，深链定位会跑偏 */
+    var known = WX_IMAGE_SIZES[img.getAttribute('src')];
+    if (known) { img.width = known[0]; img.height = known[1]; }
+    else if (!img.getAttribute('width') && img.naturalWidth) { img.width = img.naturalWidth; img.height = img.naturalHeight; }
+    var isContent = !!(img.closest && img.closest(ZOOM_HOSTS) && !img.closest(ZOOM_SKIP));
+    /* 内容图按原比例落纸：写死的 1536×1024 让 16:9 甚或 2.36:1 的横幅被裁去两侧，竖幅人像被切去头脚 */
+    var fitNatural = function () {
+      if (!isContent || !img.naturalWidth || !img.naturalHeight) return;
+      img.width = img.naturalWidth;
+      img.height = img.naturalHeight;
+      img.classList.add('wx-fit-natural');
+    };
+    var done = function () { fitNatural(); img.classList.add('is-in'); };
     if (img.complete) { if (img.naturalWidth) done(); else img.classList.add('is-broken'); }
     else {
       img.addEventListener('load', done, { once: true });
       img.addEventListener('error', function () { img.classList.add('is-broken'); }, { once: true });
     }
-    if (img.closest && img.closest(ZOOM_HOSTS) && !(img.closest(ZOOM_SKIP))) {
+    if (isContent) {
       img.classList.add('wx-zoom');
       img.setAttribute('tabindex', '0');
       img.setAttribute('role', 'button');
@@ -56,7 +157,15 @@
     box.appendChild(txt(el('span', 'wx-empty-note'), note || '图景未收 · 留白不作证'));
     return box;
   }
-  function openImageZoom(src, alt, caption) {
+  function imageZoomCaption(image) {
+    if (!image) return '';
+    var explicit = image.getAttribute('data-zoom-caption');
+    if (explicit) return explicit;
+    var figure = image.closest ? image.closest('figure') : null;
+    var caption = figure ? figure.querySelector('figcaption') : null;
+    return caption ? caption.textContent : '';
+  }
+  function openImageZoom(src, alt, caption, fromHistory) {
     var dlg = $('#portraitDialog');
     var img = $('#portraitViewerImage');
     var cap = $('#portraitViewerCaption');
@@ -65,21 +174,38 @@
     img.alt = alt || '';
     if (cap) txt(cap, caption || alt || '');
     dlg.classList.add('is-generic');
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    if (!dlg.open) {
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    }
+    if (!fromHistory) pushOverlayState({ overlay: 'image', src: src, alt: alt || '', caption: caption || alt || '' });
   }
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || t.tagName !== 'IMG') return;
     if (!t.classList || !t.classList.contains('wx-zoom')) return;
     e.preventDefault();
-    openImageZoom(t.currentSrc || t.src, t.alt, t.getAttribute('data-zoom-caption') || t.closest('figure') ? ((t.closest('figure') && t.closest('figure').querySelector('figcaption')) ? t.closest('figure').querySelector('figcaption').textContent : '') : '');
+    openImageZoom(t.currentSrc || t.src, t.alt, imageZoomCaption(t));
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var t = e.target;
     if (!t || t.tagName !== 'IMG' || !t.classList || !t.classList.contains('wx-zoom')) return;
     e.preventDefault();
-    openImageZoom(t.currentSrc || t.src, t.alt, '');
+    openImageZoom(t.currentSrc || t.src, t.alt, imageZoomCaption(t));
+  });
+
+  ['character', 'portrait'].forEach(function (kind) {
+    var dialog = $('#' + kind + 'Dialog');
+    var closeButton = $('#' + kind + 'DialogClose');
+    if (!dialog) return;
+    if (closeButton) closeButton.addEventListener('click', closeTopOverlay);
+    dialog.addEventListener('cancel', function (event) {
+      event.preventDefault();
+      closeTopOverlay();
+    });
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) closeTopOverlay();
+    });
   });
 
   /* 入场渐显：只做一次，减少动效偏好下自动跳过 */
@@ -124,7 +250,10 @@
       try { window.scrollTo({ top: 0, behavior: behavior }); }
       catch (e) { window.scrollTo(0, 0); }
       var first = $('.page.on .sec-title, .page.on');
-      if (first && first.focus) { /* 回到页首即可，不抢焦点 */ }
+      if (first) {
+        first.setAttribute('tabindex', '-1');
+        try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); }
+      }
     });
   }
 
@@ -421,6 +550,74 @@
     }
   });
   function readY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
+  function motionBehavior() { return REDUCED ? 'auto' : 'smooth'; }
+  function jumpScroll(top) {
+    var root = document.documentElement;
+    var prior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, Math.max(0, Number(top) || 0));
+    root.style.scrollBehavior = prior;
+  }
+  function scrollToTarget(target, block, moveFocus) {
+    if (!target) return;
+    var rect = target.getBoundingClientRect();
+    var offset = stickyNavigationOffset(16);
+    var desired = block === 'center' ? rect.top + readY() - (window.innerHeight - rect.height) / 2 : rect.top + readY() - offset;
+    desired = Math.max(0, desired);
+    /* 远距离不滑：平滑滚过几千像素只会让人等 */
+    var far = Math.abs(desired - readY()) > 2400;
+    window.scrollTo({ top: desired, behavior: far ? 'auto' : motionBehavior() });
+    if (moveFocus) {
+      var hadTabindex = target.hasAttribute('tabindex');
+      if (!hadTabindex) target.setAttribute('tabindex', '-1');
+      try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+      if (!hadTabindex) target.addEventListener('blur', function () {
+        if (target.getAttribute('tabindex') === '-1') target.removeAttribute('tabindex');
+      }, { once: true });
+    }
+  }
+  function flashClass(target, cls, ms) {
+    if (!target || !cls) return;
+    target.classList.add(cls);
+    setTimeout(function () { target.classList.remove(cls); }, ms || 1800);
+  }
+  /* 站内一句话提示：筛选被解除、目标不在等，都要说出口而不是静默结束 */
+  var noticeTimer = 0;
+  function announce(message) {
+    if (!message) return;
+    var node = $('#wxNotice');
+    if (!node) {
+      node = el('div', 'wx-notice');
+      node.id = 'wxNotice';
+      node.setAttribute('role', 'status');
+      node.setAttribute('aria-live', 'polite');
+      document.body.appendChild(node);
+    }
+    txt(node, message);
+    node.classList.add('on');
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { node.classList.remove('on'); }, 3600);
+  }
+  function closeDialogsWithoutHistory() {
+    ['characterDialog', 'portraitDialog'].forEach(function (id) {
+      var dialog = $('#' + id);
+      if (dialog && dialog.open) dialog.close();
+    });
+  }
+  function pushOverlayState(details) {
+    if (!history.pushState) return;
+    NAV_INDEX = (history.state && history.state.wxReader ? Number(history.state.index) || 0 : NAV_INDEX) + 1;
+    var state = { wxReader: true, page: CUR, index: NAV_INDEX, scroll: readY() };
+    Object.keys(details || {}).forEach(function (key) { state[key] = details[key]; });
+    history.pushState(state, '', details && details.hash ? details.hash : location.hash);
+  }
+  function closeTopOverlay() {
+    if (history.state && history.state.wxReader && history.state.overlay) {
+      history.back();
+      return;
+    }
+    closeDialogsWithoutHistory();
+  }
   function scrollRatio() {
     var root = document.documentElement, span = root.scrollHeight - root.clientHeight;
     return span > 0 ? Math.max(0, Math.min(1, readY() / span)) : 0;
@@ -457,11 +654,11 @@
     try { localStorage.setItem(READER_KEY, JSON.stringify(record)); } catch (e) {}
     updateReaderUI(record.ratio);
   }
-  function show(id, noPush, restoreScroll) {
+  function show(id, noPush, restoreScroll, hashOverride) {
     if (PAGES.indexOf(id) < 0) id = 'home';
     closeDesktopToc(true);
     if (LAZY[id]) { var f0 = LAZY[id]; delete LAZY[id]; f0(); }
-    if (id === CUR && restoreScroll == null) return;
+    if (id === CUR && restoreScroll == null && !hashOverride) return;
     var currentY = readY();
     SCROLLS[CUR] = currentY;
     if (id !== CUR) persistReading();
@@ -483,35 +680,130 @@
     syncMobilePicker(id);
     var nb = document.querySelector('#nav button[data-goto="' + id + '"]');
     document.title = (nb ? nb.textContent + ' · ' : '') + '万象天账 · 墨序司异闻籍';
+    var routeHash = hashOverride || '#' + id;
     if (noPush) {
       if (history.replaceState) {
         var state = history.state && history.state.wxReader ? history.state : { wxReader: true, index: NAV_INDEX };
         NAV_INDEX = Number(state.index) || 0;
-        history.replaceState({ wxReader: true, page: id, index: NAV_INDEX, scroll: restoreScroll == null ? (SCROLLS[id] || 0) : restoreScroll }, '', '#' + id);
-      } else location.hash = id;
+        var nextState = Object.assign({}, state, { wxReader: true, page: id, index: NAV_INDEX,
+          scroll: restoreScroll == null ? (SCROLLS[id] || 0) : restoreScroll, route: routeHash });
+        history.replaceState(nextState, '', routeHash);
+      } else location.hash = routeHash;
     } else if (history.pushState) {
       if (history.state && history.state.wxReader) history.replaceState(Object.assign({}, history.state, { scroll: currentY }), '', location.href);
       NAV_INDEX = (history.state && history.state.wxReader ? Number(history.state.index) || 0 : NAV_INDEX) + 1;
-      history.pushState({ wxReader: true, page: id, index: NAV_INDEX, scroll: 0 }, '', '#' + id);
-    } else location.hash = id;
+      history.pushState({ wxReader: true, page: id, index: NAV_INDEX, scroll: 0, route: routeHash }, '', routeHash);
+    } else location.hash = routeHash;
     var targetY = restoreScroll == null ? (SCROLLS[id] || 0) : restoreScroll;
     SCROLLS[id] = targetY;
-    if (restoreScroll != null) {
-      var priorBehavior = document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo(0, targetY);
-      document.documentElement.style.scrollBehavior = priorBehavior;
-    } else window.scrollTo(0, targetY);
+    jumpScroll(targetY);
     persistReading();
+  }
+  function decodeRoutePart(value) {
+    try { return decodeURIComponent(value || ''); } catch (e) { return ''; }
+  }
+  function parseEntryHash(hash) {
+    var raw = hash && hash.charAt(0) === '#' ? hash : '#' + (hash || 'home');
+    var parts = raw.slice(1).split('/').filter(Boolean);
+    var page = parts.shift() || 'home';
+    if (PAGES.indexOf(page) < 0) return { page: 'home', entry: [], raw: '#home' };
+    return { page: page, entry: parts.map(decodeRoutePart), raw: '#' + [page].concat(parts).join('/') };
+  }
+  function replaceEntryHistory(route, extra) {
+    if (!history.replaceState) return;
+    var state = Object.assign({}, history.state || {}, { wxReader: true, page: CUR, route: route.raw }, extra || {});
+    history.replaceState(state, '', route.raw);
+  }
+  function applyEntryRoute(route) {
+    var entry = route.entry;
+    if (!entry.length) return;
+    var fallback = function (note) { if (note) announce(note); show(route.page, true, 0, '#' + route.page); };
+    if (route.page === 'stories') {
+      if (entry[0] === 'arc' && entry[1]) {
+        var knownArc = (typeof WXARCS !== 'undefined' ? WXARCS : []).some(function (a) { return a.n === entry[1]; });
+        if (knownArc) { arcSelect(entry[1]); replaceEntryHistory(route, { storyArc: entry[1] }); return; }
+        fallback('卷线里没有「' + entry[1] + '」。');
+        return;
+      }
+      var story = WXSTORIES.filter(function (item) { return item.id === entry[0] || item.no === entry[0]; })[0];
+      if (story) { volGo(story.no, true); replaceEntryHistory(route); return; }
+      fallback('卷目里没有「' + entry[0] + '」。');
+      return;
+    }
+    if (route.page === 'characters' && PAGE_HOOKS.characters) {
+      if (PAGE_HOOKS.characters(entry[0], true)) return;
+      fallback('名册里没有这一位。');
+      return;
+    }
+    if (route.page === 'lexicon' && PAGE_HOOKS.lexicon) {
+      if (PAGE_HOOKS.lexicon(entry[0])) { replaceEntryHistory(route); return; }
+      show(route.page, true, 0, '#lexicon');
+      return;
+    }
+    if (route.page === 'map') {
+      if (entry[0] === 'city' && cityById[entry[1]]) openCity(entry[1]);
+      else if (entry[0] === 'road' && WXMAP.roads[Number(entry[1])]) openRoad(Number(entry[1]));
+      else if (entry[0] === 'place') openPlace(entry[1]);
+      else if (entry[0] === 'landmark') openLandmark(entry[1]);
+      else { fallback('图上没有这一处。'); return; }
+      revealMapDetail();
+      replaceEntryHistory(route);
+      return;
+    }
+    if (route.page === 'network' && PAGE_HOOKS.network) {
+      if (PAGE_HOOKS.network(entry[0])) { scrollToTarget($('#netDetail'), 'start', true); replaceEntryHistory(route); return; }
+      fallback('关系网里没有这一位。');
+      return;
+    }
+    if (route.page === 'relay' && PAGE_HOOKS.relay) {
+      if (PAGE_HOOKS.relay(entry[0])) { replaceEntryHistory(route); return; }
+      fallback('信路里没有这一条。');
+      return;
+    }
+    var target = null;
+    var byDomId = function (prefix, key) { return document.getElementById(prefix + key); };
+    if (route.page === 'stakes') {
+      var stakeHost = $('#stakeList');
+      if (stakeHost) Array.prototype.some.call(stakeHost.children, function (node) { if (node.getAttribute && node.getAttribute('data-no') === entry[0]) { target = node; return true; } return false; });
+    }
+    /* 用 getElementById：更新志 id 含版本点号（update-v1.69.0），querySelector 会把它当类名 */
+    else if (route.page === 'docs') target = byDomId('doc-', entry[0]);
+    else if (route.page === 'organs') target = byDomId('organ-', entry[0]);
+    else if (route.page === 'timeline') target = byDomId('era-', entry[0]);
+    else if (route.page === 'suiling') target = byDomId('suiling-', entry[0]);
+    else if (route.page === 'updates') target = byDomId('update-', entry[0]);
+    else if (route.page === 'shiju') target = byDomId('saying-', entry[0]);
+    if (target) {
+      if (target.tagName === 'DETAILS') target.open = true;
+      var parentYear = target.closest('details.upd-year');
+      if (parentYear) parentYear.open = true;
+      scrollToTarget(target, 'start', true);
+      flashClass(target, 'home-focus', 1800);
+      replaceEntryHistory(route);
+    } else fallback('这一页里寻不见该条目。');
+  }
+  function openLocationRoute(state) {
+    var route = parseEntryHash(location.hash || '#home');
+    closeDialogsWithoutHistory();
+    show(route.page, true, state && state.wxReader ? Number(state.scroll) || 0 : 0, route.raw);
+    if (state && state.overlay === 'image') {
+      openImageZoom(state.src, state.alt, state.caption, true);
+      return;
+    }
+    if (state && state.overlay === 'character' && PAGE_HOOKS.characters) {
+      PAGE_HOOKS.characters(state.characterId, true);
+      return;
+    }
+    applyEntryRoute(route);
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-goto]') : null;
-    if (t) show(t.getAttribute('data-goto'));
+    if (t) { e.preventDefault(); show(t.getAttribute('data-goto')); }
   });
   function readerBack() {
     if (history.state && history.state.wxReader && Number(history.state.index) > 0) history.back();
     else if (CUR !== 'home') show('home', true, SCROLLS.home || 0);
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
+    else window.scrollTo({ top: 0, behavior: motionBehavior() });
   }
   var backButton = $('#readerBack');
   if (backButton) backButton.addEventListener('click', readerBack);
@@ -524,13 +816,9 @@
   });
   window.addEventListener('hashchange', function () {
     if (history.state && history.state.wxReader) return;
-    show(location.hash.slice(1) || 'home', true);
+    openLocationRoute(null);
   });
-  window.addEventListener('popstate', function (e) {
-    var state = e.state;
-    var target = state && state.wxReader ? state.page : (location.hash.slice(1) || 'home');
-    show(target, true, state && state.wxReader ? Number(state.scroll) || 0 : undefined);
-  });
+  window.addEventListener('popstate', function (e) { openLocationRoute(e.state); });
   /* 五本重书首入才开建；正文进度另存本机，续读不依赖网络。 */
   var LAZY = {};
   LAZY.relay = buildRelay;
@@ -559,6 +847,11 @@
   })();
   window.addEventListener('pagehide', persistReading);
 
+  /* 打印前把懒加载的配图全部转为立即加载：纸上看不到滚动，lazy 图会印成空块 */
+  window.addEventListener('beforeprint', function () {
+    $$('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+  });
+
   /* 「/」任意页直达全书索引；顶栏勾稽进度线 */
   document.addEventListener('keydown', function (e) {
     if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
@@ -570,10 +863,7 @@
   function routeTarget(targetId) {
     var target = targetId ? $('#' + targetId) : null;
     if (!target) return;
-    var stickyOffset = stickyNavigationOffset(18);
-    var targetY = Math.max(0, readY() + target.getBoundingClientRect().top - stickyOffset);
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
+    scrollToTarget(target, 'start', false);
     target.classList.add('route-target-focus');
     var hadTabindex = target.hasAttribute('tabindex');
     if (!hadTabindex) target.setAttribute('tabindex', '-1');
@@ -865,6 +1155,9 @@
     return s.indexOf('一十') === 0 ? s.slice(1) : s;
   }
   if (mobilePageCount) txt(mobilePageCount, '上下滑动 · 共' + cnNum(PAGES.length) + '篇');
+  /* 篇目总数一律由 PAGES.length 生成：目录脚注、初见笺，不再手写「廿一」 */
+  var railCount = $('#volRailCount'); if (railCount) txt(railCount, volCn(PAGES.length) + '卷');
+  var firstTip = $('.fg-tip'); if (firstTip) txt(firstTip, '全书' + cnNum(PAGES.length) + '篇，各有出处，随点随读。余下的，翻到哪页自会看见。');
   function qPath(a, b, r) {
     var ax = a.pos[0], ay = a.pos[1], bx = b.pos[0], by = b.pos[1];
     var mx = (ax + bx) / 2, my = (ay + by) / 2;
@@ -1351,7 +1644,7 @@
       }
     });
     /* 页缝裁字：金沟一道宽八十八，单页视图下居缝之字只剩半截。
-       凡字跨缝逾二厘者，标记出来，单页时整字不出；全图时照旧。
+       凡字框横跨缝左缘（x≈459）或右缘（x≈541）者，标记出来，单页时整字不出；全图时照旧。
        图未上屏时无从量字，故等它真有了尺寸再量一遍。 */
     var gtDone = false;
     function markGutterTexts() {
@@ -1451,7 +1744,9 @@
     image.decoding = 'async';
     figure.appendChild(image);
     var caption = el('figcaption', 'cd-scene-caption');
-    caption.appendChild(txt(el('span', 'cd-scene-label'), label + ' \u00b7 ' + (item.sceneCaption || item.imageCaption || item.caption || '\u610f\u8c61\u56fe')));
+    /* 数据里的图注多已自带「名 · 」前缀，再拼一次会读成「历仓道 · 历仓道 · …」；已带名则不再加 */
+    var capText = String(item.sceneCaption || item.imageCaption || item.caption || '\u610f\u8c61\u56fe');
+    caption.appendChild(txt(el('span', 'cd-scene-label'), (capText.indexOf(label) === 0 ? '' : label + ' \u00b7 ') + capText));
     var sharers = (sceneUsers()[src] || []).filter(function (u) { return u.item !== item; }).map(function (u) { return u.name; });
     if (sharers.length) {
       caption.appendChild(txt(el('span', 'cd-scene-share'),
@@ -1543,11 +1838,14 @@
     detailMeta(box, '总账塔 · ' + c.tower);
     detailMotto(box, c.motto);
     if (typeof WXCITYSAYINGS !== 'undefined') {
-      var ps = null;
+      var ps = [];
       for (var si = 0; si < WXCITYSAYINGS.length; si++) {
-        if (WXCITYSAYINGS[si].indexOf(c.name + '：') === 0) ps = WXCITYSAYINGS[si];
+        if (WXCITYSAYINGS[si].city === c.name) ps.push(WXCITYSAYINGS[si]);
       }
-      if (ps) box.appendChild(txt(el('p', 'cd-proverb'), ps.replace(c.name + '：', '京谚 · ')));
+      /* 一京可有数谚：一并列出，各带出处 */
+      ps.forEach(function (one) {
+        box.appendChild(txt(el('p', 'cd-proverb'), '京谚 · ' + one.text + (one.source ? '（' + one.source + '）' : '')));
+      });
     }
     detailText(box, c.text);
     /* 计里画方之验：京应落格点。不落者非疏漏，乃图上实状 —— 无字京方位存疑。 */
@@ -1557,8 +1855,11 @@
     else txt(lat, '画方核验：此京偏出格点　横 ' + fx + ' 度 · 纵 ' + fy + ' 度（合 ' +
       ((fx + fy) * 2 / 5).toFixed(1) + ' 里）—— 格上量不到它，方位存疑。');
     box.appendChild(lat);
-    if (c.goods.length) {
-      detailLinks(box, '本京物产', c.goods.map(function (gd) { return { text: '物 · ' + gd }; }));
+    /* 物产以货殖册为准（v1.70 前两处各写一份，无字京卷宗说「册上无货」而货殖册有其两物）；货殖缺录时才退回卷宗自带的清单 */
+    var cityGoods = (typeof WXGOODS !== 'undefined' ? WXGOODS.filter(function (g) { return g.city === c.name; }).map(function (g) { return g.n; }) : []);
+    var goodsList = cityGoods.length ? cityGoods : (c.goods || []);
+    if (goodsList.length) {
+      detailLinks(box, '本京物产', goodsList.map(function (gd) { return { text: '物 · ' + gd, title: '到货殖册看' + gd, onClick: function () { openGoodsItem(gd); } }; }));
     }
     var hk = el('div', 'cd-hook');
     hk.appendChild(txt(el('b'), '账缝钩'));
@@ -1819,6 +2120,14 @@
       button.addEventListener('click', function () { renderChannel(channel.id); });
       tabs.appendChild(button);
     });
+    PAGE_HOOKS.relay = function (id) {
+      var known = WXRELAY.channels.some(function (c) { return c.id === id; });
+      if (!known) return false;
+      renderChannel(id);
+      scrollToTarget(panel, 'start', true);
+      flashClass(panel, 'home-focus', 1800);
+      return true;
+    };
     renderChannel(selected);
 
     var dispatch = WXRELAY.dispatch;
@@ -1990,6 +2299,7 @@
     wrap.innerHTML = '';
     WXTIMELINE.eras.forEach(function (er) {
       var era = el('div', 'tl-era' + (er.live ? ' live' : ''));
+      era.id = 'era-' + er.no;
       var o = el('div', 'tlo');
       o.appendChild(txt(el('span', 'no'), er.no));
       o.appendChild(txt(el('span', 'name'), er.name));
@@ -2123,6 +2433,7 @@
       }
       list.forEach(function (x) {
         var d = el('details', 'term');
+        d.setAttribute('data-t', x.t);
         var s = el('summary');
         s.appendChild(txt(el('span', 't'), x.t));
         s.appendChild(txt(el('span', 'p'), x.p));
@@ -2136,6 +2447,23 @@
       q = e.target.value;
       render();
     });
+    /* 定位到词：撤分类、填词、展开并滚到该条；寻不见时退回原列表并说明 */
+    function focusTerm(term) {
+      if (!term) return false;
+      curCat = '全部';
+      $$('#lexChips .chip').forEach(function (c) { c.classList.toggle('on', c.textContent === '全部'); });
+      q = term;
+      $('#lexSearch').value = q;
+      render();
+      var host = $('#lexList'), found = null;
+      Array.prototype.forEach.call(host.children, function (d) { if (!found && d.getAttribute('data-t') === term) found = d; });
+      if (!found) { announce('词库里暂无「' + term + '」一词。'); return false; }
+      found.open = true;
+      scrollToTarget(found, 'start', true);
+      flashClass(found, 'home-focus', 1800);
+      return true;
+    }
+    PAGE_HOOKS.lexicon = focusTerm;
     render();
   }
 
@@ -2152,7 +2480,13 @@
       var no = el('span', 'trial-no'); txt(no, '案 ' + c.no); head.appendChild(no);
       var name = el('h4', 'trial-title'); txt(name, c.title); head.appendChild(name);
       var place = el('button', 'trial-place'); txt(place, c.place + ' ↗');
-      place.type = 'button'; place.addEventListener('click', function () { show('map'); openCity(c.cityId); });
+      place.type = 'button';
+      /* 案发地在页外（废账海）时开地物卷宗，在京则开城卷宗 */
+      place.addEventListener('click', function () {
+        show('map');
+        if (c.placeId && typeof openPlace === 'function') openPlace(c.placeId);
+        else openCity(c.cityId);
+      });
       head.appendChild(place); card.appendChild(head);
       var laws = el('div', 'trial-laws');
       c.law.forEach(function (law) { laws.appendChild(txt(el('span', 'trial-law'), law)); });
@@ -2388,6 +2722,27 @@
     for (var i = 0; i < WXCITIES.length; i++) if (WXCITIES[i].name === n) return WXCITIES[i];
     return null;
   }
+  /* 京谚自 v1.70 起为 { city | place, text, source }：显示时拼「出处：谚」，落卷宗时按归属找卷 */
+  function citySayingLabel(sy) { return (sy.city || sy.place || '') + '：' + sy.text; }
+  function citySayingTarget(sy) {
+    if (!sy) return null;
+    if (sy.city) {
+      var c = cityByName(sy.city);
+      return c ? { page: 'map', id: c.id, kind: 'city', routeKey: 'city/' + c.id } : null;
+    }
+    if (sy.place) {
+      var pl = (typeof WXPLACES !== 'undefined' ? WXPLACES : []).filter(function (p) { return p.name === sy.place; })[0];
+      return pl ? { page: 'map', id: pl.id, kind: 'place', routeKey: 'place/' + pl.id } : null;
+    }
+    return null;
+  }
+  function openMapTarget(t) {
+    if (!t) return false;
+    show('map');
+    if (t.kind === 'city') openCity(t.id); else openPlace(t.id);
+    revealMapDetail();
+    return true;
+  }
 
   /* ---------------- 索引（一索全书） ---------------- */
   function buildFind() {
@@ -2405,41 +2760,40 @@
     if (typeof WXFOUR !== 'undefined') coreRows.push({ t: '四柱清册 · ' + WXFOUR.formula, s: WXFOUR.intro + '　' + WXFOUR.pillars.map(function (x) { return x.name + ' ' + x.text; }).join('　'), goto: 'home', targetId: 'homeFour' });
     var SOURCES = [
       { name: '总纲', rows: coreRows },
-      { name: '词库', rows: WXLEXICON.map(function (x) { return { t: x.t, s: x.p + '　' + x.cat + '　' + x.d, goto: 'lexicon' }; }) },
-      { name: '异闻', rows: WXSTORIES.map(function (x) { return { t: x.no + '《' + x.title + '》', s: x.sub + '　' + x.paras.join('') + '　' + x.tail, goto: 'stories' }; }) },
-      { name: '人物', rows: WXCHARS.map(function (x) { return { t: x.name + ' · ' + x.title, s: x.place + '　' + x.temper + '　' + x.text, goto: 'characters' }; }) },
-      { name: '十三京', rows: WXCITIES.map(function (x) { return { t: x.name + ' · ' + x.tower, s: x.text + '　' + x.hook, goto: 'map', cid: x.id }; }).concat(
+      { name: '词库', rows: WXLEXICON.map(function (x) { return { t: x.t, s: x.p + '　' + x.cat + '　' + x.d, goto: 'lexicon', lexTerm: x.t, routeKey: x.t }; }) },
+      { name: '异闻', rows: WXSTORIES.map(function (x) { return { t: x.no + '《' + x.title + '》', s: x.sub + '　' + x.paras.join('') + '　' + x.tail, goto: 'stories', storyNo: x.no, routeKey: x.no }; }) },
+      { name: '人物', rows: WXCHARS.map(function (x) { return { t: x.name + ' · ' + x.title, s: x.place + '　' + x.temper + '　' + x.text, goto: 'characters', charId: x.id, routeKey: x.id }; }) },
+      { name: '十三京', rows: WXCITIES.map(function (x) { return { t: x.name + ' · ' + x.tower, s: x.text + '　' + x.hook, goto: 'map', cid: x.id, routeKey: 'city/' + x.id }; }).concat(
         (typeof WXCITYSAYINGS !== 'undefined' ? WXCITYSAYINGS : []).map(function (sy) {
-          var p = sy.indexOf('：'), cn = p >= 0 ? sy.slice(0, p) : '';
-          var csa = cityByName(cn);
-          return { t: sy, s: '京谚 · ' + cn + '卷宗所见', goto: 'map', cid: csa ? csa.id : null };
+          var csa = citySayingTarget(sy);
+          return { t: citySayingLabel(sy), s: '京谚 · ' + (sy.source || '') + (csa ? '' : ' · 出处待核'), goto: 'map', cid: csa && csa.kind === 'city' ? csa.id : null, placeId: csa && csa.kind === 'place' ? csa.id : null, routeKey: csa ? csa.routeKey : null };
         })) },
       { name: '货殖', rows: (typeof WXGOODS !== 'undefined' ? WXGOODS : []).map(function (x) {
           var cgo = cityByName(x.city);
           return { t: x.n + ' · ' + x.city, s: x.d, goto: 'goods', cid: cgo ? cgo.id : null };
         }) },
-      { name: '界桩', rows: (typeof WXSTAKES !== 'undefined' ? WXSTAKES : []).map(function (x) { return { t: x.name + ' · ' + x.no, s: x.where + '　' + x.state + '　桩面：' + x.face + '　' + x.note, goto: 'stakes' }; }) },
-      { name: '公门', rows: (typeof WXORGANS !== 'undefined' ? WXORGANS : []).map(function (x) { return { t: x.n + ' · ' + x.role, s: x.seat + '　主事：' + x.head + '　规矩：' + x.law + '　' + (x.ref || ''), goto: 'organs' }; }) },
-      { name: '卷线', rows: (typeof WXARCS !== 'undefined' ? WXARCS : []).map(function (x) { return { t: x.n + ' · ' + x.s.length + ' 卷', s: x.d + '　' + x.s.join(' '), goto: 'stories' }; }) },
-      { name: '故纸', rows: (typeof WXDOCS !== 'undefined' ? WXDOCS : []).map(function (x, i) { return { t: x.n + ' · ' + x.kind, s: x.seat + '　' + x.when + '　' + x.text + '　' + (x.ref || ''), goto: 'docs', targetId: 'doc-' + i }; }) },
-      { name: '岁令', rows: (typeof WXSUILING !== 'undefined' ? WXSUILING.months : []).map(function (x) { return { t: x.m + ' · ' + x.name, s: x.order + '　' + x.text, goto: 'suiling' }; }) },
-      { name: '账房谚', rows: (typeof WXSAYINGS !== 'undefined' ? WXSAYINGS : []).map(function (s) { return { t: s, s: '账房谚 · 拾句页可抄', goto: 'shiju' }; }) },
+      { name: '界桩', rows: (typeof WXSTAKES !== 'undefined' ? WXSTAKES : []).map(function (x) { return { t: x.name + ' · ' + x.no, s: x.where + '　' + x.state + '　桩面：' + x.face + '　' + x.note, goto: 'stakes', stakeNo: x.no, routeKey: x.no }; }) },
+      { name: '公门', rows: (typeof WXORGANS !== 'undefined' ? WXORGANS : []).map(function (x) { return { t: x.n + ' · ' + x.role, s: x.seat + '　主事：' + x.head + '　规矩：' + x.law + '　' + (x.ref || ''), goto: 'organs', targetId: 'organ-' + x.n, routeKey: x.n }; }) },
+      { name: '卷线', rows: (typeof WXARCS !== 'undefined' ? WXARCS : []).map(function (x) { return { t: x.n + ' · ' + x.s.length + ' 卷', s: x.d + '　' + x.s.join(' '), goto: 'stories', arcName: x.n, routeKey: 'arc/' + x.n }; }) },
+      { name: '故纸', rows: (typeof WXDOCS !== 'undefined' ? WXDOCS : []).map(function (x, i) { return { t: x.n + ' · ' + x.kind, s: x.seat + '　' + x.when + '　' + x.text + '　' + (x.ref || ''), goto: 'docs', targetId: 'doc-' + i, routeKey: String(i) }; }) },
+      { name: '岁令', rows: (typeof WXSUILING !== 'undefined' ? WXSUILING.months : []).map(function (x) { return { t: x.m + ' · ' + x.name, s: x.order + '　' + x.text, goto: 'suiling', targetId: 'suiling-' + x.m, routeKey: x.m }; }) },
+      { name: '账房谚', rows: (typeof WXSAYINGS !== 'undefined' ? WXSAYINGS : []).map(function (s, i) { return { t: s, s: '账房谚 · 拾句页可抄', goto: 'shiju', targetId: 'saying-' + (i + 1), routeKey: String(i + 1) }; }) },
       { name: '众生谱', rows: (typeof WXBEINGS !== 'undefined' ? WXBEINGS : []).map(function (x) { return { t: x.name + ' · ' + x.also, s: x.cat + '　' + x.head + '　' + x.text, goto: 'beings', cid: x.cat }; }) },
-      { name: '历纪', rows: (typeof WXTIMELINE !== 'undefined' && WXTIMELINE.eras ? WXTIMELINE.eras : []).map(function (x) { return { t: x.name + ' · ' + x.no, s: x.events.join('　'), goto: 'timeline' }; }) },
+      { name: '历纪', rows: (typeof WXTIMELINE !== 'undefined' && WXTIMELINE.eras ? WXTIMELINE.eras : []).map(function (x) { return { t: x.name + ' · ' + x.no, s: x.events.join('　'), goto: 'timeline', targetId: 'era-' + x.no, routeKey: x.no }; }) },
       { name: '时签', rows: (typeof WXOBSERVATORY !== 'undefined' ? WXOBSERVATORY.instruments.map(function (x) {
           return { t: x.mark + ' · ' + x.name + ' · ' + x.place, s: x.work + '　' + x.record + '　' + x.limit, goto: 'timeline', obsInstrument: x.id };
         }).concat(WXOBSERVATORY.case.events.map(function (x) {
           return { t: WXOBSERVATORY.case.title + ' · ' + x.time + ' · ' + x.title, s: x.mark + '　' + x.text, goto: 'timeline', obsEvent: x.id };
         })) : []) },
-      { name: '更新志', rows: (typeof WXUPDATES !== 'undefined' ? WXUPDATES : []).map(function (x) { return { t: x.v + ' · ' + x.title, s: x.items.join('　'), goto: 'updates' }; }) },
+      { name: '更新志', rows: (typeof WXUPDATES !== 'undefined' ? WXUPDATES : []).map(function (x) { return { t: x.v + ' · ' + x.title, s: x.items.join('　'), goto: 'updates', targetId: 'update-' + x.v, routeKey: x.v }; }) },
       { name: '试账', rows: (typeof WXTRIALS !== 'undefined' ? WXTRIALS : []).map(function (x) {
           return { t: '案' + x.no + '《' + x.title + '》 · ' + x.place,
             s: x.premise + '　' + x.question + '　' + x.choices.map(function (c) { return c.title + ' ' + c.credit + ' ' + c.debit + ' ' + c.remainder + ' ' + c.verdict; }).join('　'),
             goto: 'trial', caseId: x.id };
         }) },
       { name: '信路', rows: (typeof WXRELAY !== 'undefined' ? WXRELAY.channels.map(function (x) {
-          return { t: x.name + ' · ' + x.mark, s: x.purpose + '　' + x.advantage + '　' + x.limit + '　' + x.steps.join('　'), goto: 'relay' };
-        }).concat([{ t: WXRELAY.dispatch.title + ' · ' + WXRELAY.dispatch.ref, s: WXRELAY.dispatch.sender + '　' + WXRELAY.dispatch.receiver + '　' + WXRELAY.dispatch.text + '　' + WXRELAY.dispatch.after, goto: 'relay' }]) : []) },
+          return { t: x.name + ' · ' + x.mark, s: x.purpose + '　' + x.advantage + '　' + x.limit + '　' + x.steps.join('　'), goto: 'relay', relayId: x.id, routeKey: x.id };
+        }).concat([{ t: WXRELAY.dispatch.title + ' · ' + WXRELAY.dispatch.ref, s: WXRELAY.dispatch.sender + '　' + WXRELAY.dispatch.receiver + '　' + WXRELAY.dispatch.text + '　' + WXRELAY.dispatch.after, goto: 'relay', targetId: 'relayCase' }]) : []) },
       { name: '仓衡', rows: (typeof WXGRANARIES !== 'undefined' ? WXGRANARIES.stores.map(function (x) {
           return { t: x.name + ' · ' + x.mark, s: x.place + '　' + x.role + '　' + x.guard + '　' + x.risk, goto: 'goods', targetId: 'grain-store-' + x.id };
         }).concat(WXGRANARIES.seasons.map(function (x) {
@@ -2532,23 +2886,28 @@
       host.innerHTML = '';
       if (moreBtn) moreBtn.hidden = true;
       txt(cntEl, '');
-      if (!terms.length || terms.join('').length < 2) {
-        host.appendChild(txt(el('div', 'empty-tip'), '书上无名，笔下无人——写下两个字，或点一枚引签试索。'));
+      if (!terms.length) {
+        host.appendChild(txt(el('div', 'empty-tip'), '书上无名，笔下无人——写下一个字或一串词，或点一枚引签试索。'));
         return;
       }
+      /* 单字只查题名：一个「账」字若也查全文，勾出来的便是整本书 */
       var hits = [];
       SOURCES.forEach(function (src, si) {
         if (activeSource !== '全部' && src.name !== activeSource) return;
         src.rows.forEach(function (r, ri) {
           var title = r.t.toLocaleLowerCase();
           var body = r.s.toLocaleLowerCase();
-          var all = terms.every(function (term) { var t = term.toLocaleLowerCase(); return title.indexOf(t) >= 0 || body.indexOf(t) >= 0; });
+          var all = terms.every(function (term) {
+            var t = term.toLocaleLowerCase(), inTitle = title.indexOf(t) >= 0;
+            return Array.from(term).length === 1 ? inTitle : (inTitle || body.indexOf(t) >= 0);
+          });
           if (!all) return;
           var titleAll = terms.every(function (term) { return title.indexOf(term.toLocaleLowerCase()) >= 0; });
           var titleExact = terms.every(function (term) { return title === term.toLocaleLowerCase(); });
           var titlePrefix = terms.every(function (term) { return title.indexOf(term.toLocaleLowerCase()) === 0; });
           var rank = titleExact ? 0 : titlePrefix ? 1 : titleAll ? 2 : 3;
-          hits.push({ label: src.name, t: r.t, s: r.s, goto: r.goto, cid: r.cid, caseId: r.caseId, targetId: r.targetId, modeId: r.modeId, obsInstrument: r.obsInstrument, obsEvent: r.obsEvent, rank: rank, si: si, ri: ri });
+          hits.push({ label: src.name, t: r.t, s: r.s, goto: r.goto, cid: r.cid, placeId: r.placeId, caseId: r.caseId, targetId: r.targetId, modeId: r.modeId, obsInstrument: r.obsInstrument, obsEvent: r.obsEvent,
+            storyNo: r.storyNo, arcName: r.arcName, charId: r.charId, lexTerm: r.lexTerm, relayId: r.relayId, stakeNo: r.stakeNo, routeKey: r.routeKey, rank: rank, si: si, ri: ri });
         });
       });
       hits.sort(function (a, b) { return a.rank - b.rank || a.si - b.si || a.ri - b.ri; });
@@ -2562,65 +2921,53 @@
       shown.forEach(function (h) {
         var row = el('div', 'find-hit');
         row.setAttribute('role', 'button'); row.setAttribute('tabindex', '0');
-        row.setAttribute('aria-label', h.label + '：' + h.t + '。按回车打开');
+        row.setAttribute('aria-label', h.label + '：' + String(h.t).replace(/[。．.]+$/, '') + '。按回车打开');
         row.appendChild(txt(el('span', 'fh-kicker'), h.label));
         var tt = el('div', 'fh-t'); tt.innerHTML = highlighter(h.t, terms); row.appendChild(tt);
         var ss = el('div', 'fh-s'); ss.innerHTML = highlighter(snip(h.s, terms), terms); row.appendChild(ss);
+        /* 每一笔都要落到原条目：词填进词库、卷回到卷首、人开详传、公门岁令展开定位 */
         function go() {
+          var block = h.goto === 'artifacts' ? 'center' : 'start';
+          var flash = { trial: 'trial-flash', artifacts: 'artifact-flash', life: 'daily-flash', timeline: 'observatory-flash' }[h.goto] || 'home-focus';
+          function settle(node, focus) { if (!node) return; scrollToTarget(node, block, !!focus); flashClass(node, flash); }
+          if (h.goto === 'stories' && h.storyNo) { volGo(h.storyNo); return; }
+          if (h.goto === 'stories' && h.arcName) {
+            show('stories', false, 0, '#stories/arc/' + encodeURIComponent(h.arcName));
+            arcSelect(h.arcName);
+            jumpScroll(0);
+            return;
+          }
           show(h.goto);
-          if (h.goto === 'trial' && h.caseId) {
-            var target = $('#trial-' + h.caseId);
-            if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); target.classList.add('trial-flash'); setTimeout(function () { target.classList.remove('trial-flash'); }, 1800); }
+          if (h.goto === 'characters' && h.charId) { if (PAGE_HOOKS.characters) PAGE_HOOKS.characters(h.charId); return; }
+          if (h.goto === 'lexicon' && h.lexTerm) { if (PAGE_HOOKS.lexicon && PAGE_HOOKS.lexicon(h.lexTerm)) replaceEntryHistory({ raw: '#lexicon/' + encodeURIComponent(h.lexTerm) }); return; }
+          if (h.goto === 'relay' && h.relayId) { if (PAGE_HOOKS.relay && PAGE_HOOKS.relay(h.relayId)) replaceEntryHistory({ raw: '#relay/' + encodeURIComponent(h.relayId) }); return; }
+          if (h.goto === 'stakes' && h.stakeNo) {
+            var st = null, stHost = $('#stakeList');
+            if (stHost) Array.prototype.some.call(stHost.children, function (n) { if (n.getAttribute && n.getAttribute('data-no') === h.stakeNo) { st = n; return true; } return false; });
+            if (st) { scrollToTarget(st, 'start', true); flashClass(st, 'home-focus'); replaceEntryHistory({ raw: '#stakes/' + encodeURIComponent(h.stakeNo) }); }
             return;
           }
+          if (h.goto === 'trial' && h.caseId) { settle($('#trial-' + h.caseId)); return; }
           if (h.goto === 'goods' && h.cid) { var cit = cityById[h.cid]; var chip = cit ? document.querySelector('#goodsTabs .chip[data-cat="' + cit.name + '"]') : null; if (chip) chip.click(); return; }
-          if (h.goto === 'goods' && h.modeId && window.__wx_setGranaryMode) {
-            window.__wx_setGranaryMode(h.modeId);
-            var modeTarget = $('#granaryPanel');
-            if (modeTarget) { modeTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }); modeTarget.classList.add('trial-flash'); setTimeout(function () { modeTarget.classList.remove('trial-flash'); }, 1800); }
-            return;
-          }
-          if (h.goto === 'life' && h.modeId && window.__wx_setDailyMode) {
-            window.__wx_setDailyMode(h.modeId);
-            var lifeTarget = $('#dailyPanel');
-            if (lifeTarget) { lifeTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }); lifeTarget.classList.add('daily-flash'); setTimeout(function () { lifeTarget.classList.remove('daily-flash'); }, 1800); }
-            return;
-          }
-          if (h.goto === 'timeline' && h.obsInstrument && window.__wx_setObservatoryMode) {
-            window.__wx_setObservatoryMode(h.obsInstrument);
-            var observatoryTarget = $('#observatoryFeature');
-            if (observatoryTarget) { observatoryTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }); observatoryTarget.classList.add('observatory-flash'); setTimeout(function () { observatoryTarget.classList.remove('observatory-flash'); }, 1800); }
-            return;
-          }
-          if (h.goto === 'timeline' && h.obsEvent && window.__wx_setObservatoryCase) {
-            window.__wx_setObservatoryCase(h.obsEvent);
-            var caseTarget = $('#observatoryCase');
-            if (caseTarget) { caseTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }); caseTarget.classList.add('observatory-flash'); setTimeout(function () { caseTarget.classList.remove('observatory-flash'); }, 1800); }
-            return;
-          }
-          if (h.goto === 'goods' && h.targetId) {
-            var grainTarget = $('#' + h.targetId);
-            if (grainTarget) { grainTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }); grainTarget.classList.add('trial-flash'); setTimeout(function () { grainTarget.classList.remove('trial-flash'); }, 1800); }
-            return;
-          }
-          if (h.goto === 'artifacts' && h.targetId) {
-            var artifactTarget = $('#' + h.targetId);
-            if (artifactTarget) { artifactTarget.scrollIntoView({ behavior: 'smooth', block: 'center' }); artifactTarget.classList.add('artifact-flash'); setTimeout(function () { artifactTarget.classList.remove('artifact-flash'); }, 1800); }
-            return;
-          }
+          if (h.goto === 'goods' && h.modeId && window.__wx_setGranaryMode) { window.__wx_setGranaryMode(h.modeId); settle($('#granaryPanel')); return; }
+          if (h.goto === 'life' && h.modeId && window.__wx_setDailyMode) { window.__wx_setDailyMode(h.modeId); settle($('#dailyPanel')); return; }
+          if (h.goto === 'timeline' && h.obsInstrument && window.__wx_setObservatoryMode) { window.__wx_setObservatoryMode(h.obsInstrument); settle($('#observatoryFeature')); return; }
+          if (h.goto === 'timeline' && h.obsEvent && window.__wx_setObservatoryCase) { window.__wx_setObservatoryCase(h.obsEvent); settle($('#observatoryCase')); return; }
           if (h.goto === 'beings' && h.cid) { var bch = document.querySelector('#beingTabs .chip[data-cat="' + h.cid + '"]'); if (bch) bch.click(); return; }
           if (h.targetId) {
-            var indexedTarget = $('#' + h.targetId);
+            var indexedTarget = document.getElementById(h.targetId);
             if (indexedTarget) {
-              var stickyOffset = stickyNavigationOffset(16);
-              var targetY = readY() + indexedTarget.getBoundingClientRect().top - stickyOffset;
-              window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
-              indexedTarget.classList.add('home-focus');
-              setTimeout(function () { indexedTarget.classList.remove('home-focus'); }, 1800);
+              if (indexedTarget.tagName === 'DETAILS') indexedTarget.open = true;
+              var parentYear = indexedTarget.closest('details.upd-year');
+              if (parentYear) parentYear.open = true;
+              scrollToTarget(indexedTarget, block, false);
+              flashClass(indexedTarget, flash);
+              if (h.routeKey != null) replaceEntryHistory({ raw: '#' + h.goto + '/' + encodeURIComponent(h.routeKey) });
             }
             return;
           }
-          if (h.cid && typeof openCity === 'function') openCity(h.cid);
+          if (h.cid && typeof openCity === 'function') { openCity(h.cid); revealMapDetail(); if (h.routeKey) replaceEntryHistory({ raw: '#map/' + h.routeKey }); }
+          else if (h.placeId && typeof openPlace === 'function') { openPlace(h.placeId); revealMapDetail(); if (h.routeKey) replaceEntryHistory({ raw: '#map/' + h.routeKey }); }
         }
         row.addEventListener('click', go);
         row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -2648,13 +2995,15 @@
   function buildGoods() {
     var tabs = $('#goodsTabs'), grid = $('#goodsGrid');
     if (!tabs || !grid || typeof WXGOODS === 'undefined') return;
-    txt($('#goodsLead'), '货殖一册，' + cnNum(WXGOODS.length) + '物入账，物物有账；无字京正在冲销，册上无货。按京择筛；点货就地打钩细看，点「城」签才入京卷宗——去了，浏览器返回键带回原位。');
+    txt($('#goodsLead'), '货殖一册，' + cnNum(WXGOODS.length) + '物入账，物物有账；无字京两物皆自捞字而来，物性待核。按京择筛；点货就地打钩细看，点「城」签才入京卷宗——去了，浏览器返回键带回原位。');
     var cur = '全部';
     function render(c) {
       grid.innerHTML = '';
       WXGOODS.filter(function (g) { return c === '全部' || g.city === c; }).forEach(function (g) {
         var card = el('article', 'being goods-card');
         card.setAttribute('tabindex', '0');
+        card.setAttribute('data-goods', g.n);
+        card.id = 'goods-' + WXGOODS.indexOf(g);
         var top = el('div', 'being-top');
         top.appendChild(txt(el('h4'), g.n));
         top.appendChild(txt(el('span', 'also'), g.city));
@@ -2712,8 +3061,23 @@
       tabs.appendChild(ch);
     }
     addTab('全部');
-    WXCITIES.forEach(function (c) { if (!c.blank) addTab(c.name); });
+    WXCITIES.forEach(function (c) { if (WXGOODS.some(function (g) { return g.city === c.name; })) addTab(c.name); });
     render(cur);
+  }
+  /* 城市卷宗的物产签直达货殖卡：被京筛挡住时先切到该京 */
+  function openGoodsItem(name) {
+    show('goods');
+    var grid = $('#goodsGrid');
+    if (!grid || typeof WXGOODS === 'undefined') return;
+    var sel = '[data-goods="' + name + '"]';
+    var card = grid.querySelector(sel);
+    if (!card) {
+      var g = WXGOODS.filter(function (x) { return x.n === name; })[0];
+      var tab = (g && $('#goodsTabs [data-cat="' + g.city + '"]')) || $('#goodsTabs [data-cat="全部"]');
+      if (tab) tab.click();
+      card = grid.querySelector(sel);
+    }
+    if (card) { scrollToTarget(card, 'start', true); flashClass(card, 'home-focus', 1800); }
   }
 
     /* ---------------- 拾句（账房谚、京谚两池） ---------------- */
@@ -2722,8 +3086,9 @@
     txt($('#shijuPre'), '这一页只收两样：账房里传下来的老话，和十三京各自的一句脾气。老话可盖一枚「抄」印；京谚点开，进那座城的卷宗。');
     var say = $('#shijuSay');
     say.innerHTML = '';
-    WXSAYINGS.forEach(function (s) {
+    WXSAYINGS.forEach(function (s, si) {
       var card = el('div', 'shiju-card');
+      card.id = 'saying-' + (si + 1);
       card.setAttribute('role', 'button'); card.setAttribute('tabindex', '0');
       txt(card, s);
       /* 源卷：话出自哪卷，点之回卷 */
@@ -2747,13 +3112,16 @@
     var cy = $('#shijuCity');
     cy.innerHTML = '';
     WXCITYSAYINGS.forEach(function (sy) {
-      var p = sy.indexOf('：'), cn = p >= 0 ? sy.slice(0, p) : '', rest = p >= 0 ? sy.slice(p + 1) : sy;
-      var c = cityByName(cn);
+      var tgt = citySayingTarget(sy);
       var card = el('div', 'shiju-card');
       card.setAttribute('role', 'button'); card.setAttribute('tabindex', '0');
-      card.appendChild(txt(el('span', 'sj-city'), cn));
-      card.appendChild(txt(el('span', 'sj-body'), rest));
-      function goC() { show('map'); if (c) openCity(c.id); }
+      card.title = sy.source ? '出处 · ' + sy.source : '';
+      card.appendChild(txt(el('span', 'sj-city'), sy.city || sy.place || ''));
+      card.appendChild(txt(el('span', 'sj-body'), sy.text));
+      function goC() {
+        show('map');
+        if (tgt) { openMapTarget(tgt); if (tgt.routeKey) replaceEntryHistory({ raw: '#map/' + tgt.routeKey }); }
+      }
       card.addEventListener('click', goC);
       card.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); goC(); } });
       cy.appendChild(card);
@@ -2777,6 +3145,7 @@
     grid.innerHTML = '';
     WXSUILING.months.forEach(function (mo) {
       var card = el('article', 'suiling-card');
+      card.id = 'suiling-' + mo.m;
       card.appendChild(txt(el('p', 'kicker'), mo.m));
       card.appendChild(txt(el('h4'), mo.name));
       card.appendChild(txt(el('p', 'order'), mo.order));
@@ -2831,6 +3200,7 @@
       var cards = el('div', 'organ-group-grid');
       group.rows.forEach(function (g) {
         var card = el('article', 'organ-card');
+        card.id = 'organ-' + g.n;
         var head = el('header', 'office-head');
         head.appendChild(txt(el('span', 'office-role'), g.role));
         head.appendChild(txt(el('span', 'office-scope'), group.id === 'center' ? '中枢' : group.id === 'folk' ? '民间' : g.city));
@@ -3207,9 +3577,6 @@
         ch.title = s.title;
         txt(ch, s.no);
         ch.addEventListener('click', function () {
-          if (WX_CUR_ARC && !ARCSET[WX_CUR_ARC][s.id]) arcClear();
-          var art = document.querySelector('#storyList article[data-no="' + s.no + '"]');
-          if (!art) return;
           $$('#storyTools .tch').forEach(function (x) {
             var current = x === ch;
             x.classList.toggle('on', current);
@@ -3217,11 +3584,7 @@
           });
           if (volumeCurrent) txt(volumeCurrent, '当前 · ' + s.no);
           volumeNav.open = false;
-          var stickyOffset = stickyNavigationOffset(12);
-          var targetY = Math.max(0, readY() + art.getBoundingClientRect().top - stickyOffset);
-          window.scrollTo({ top: targetY, behavior: 'smooth' });
-          art.classList.add('story-flash');
-          setTimeout(function () { art.classList.remove('story-flash'); }, 2400);
+          if (volGo(s.no, true)) { if (volumeCurrent) txt(volumeCurrent, '当前 · ' + s.no); }
         });
         volumeList.appendChild(ch);
       });
@@ -3236,8 +3599,9 @@
       if (k === 'c') { focusChar(lx.getAttribute('data-v')); return; }
       if (k === 'city') { show('map'); openCity(lx.getAttribute('data-v')); return; }
       show('lexicon');
-      var ip = $('#lexSearch');
-      if (ip) { ip.value = lx.textContent; ip.dispatchEvent(new Event('input', { bubbles: true })); }
+      if (PAGE_HOOKS.lexicon) {
+        if (PAGE_HOOKS.lexicon(lx.textContent)) replaceEntryHistory({ raw: '#lexicon/' + encodeURIComponent(lx.textContent) });
+      }
     });
     STORY_RENDER = render;
     render();
@@ -3266,6 +3630,7 @@
       var body = el('div', 'upd-year-body');
       years[y].forEach(function (u, i) {
         var card = el('details', 'upd');
+        card.id = 'update-' + u.v;
         var h = el('summary', 'u-head');
         h.appendChild(txt(el('span', 'v'), u.v));
         h.appendChild(txt(el('span', 'date'), u.date));
@@ -3315,18 +3680,27 @@
 
     function imageUrl(c) { return c.portrait ? new URL(c.portrait, document.baseURI).href : ''; }
     function openPortrait(c) {
-      if (!c || !c.portrait || !portraitDialog || !portraitImage) return;
-      portraitImage.src = imageUrl(c);
-      portraitImage.alt = c.name + ' · ' + c.title;
-      txt(portraitCaption, c.name + ' · ' + c.title);
-      if (portraitDialog.showModal) portraitDialog.showModal();
+      if (!c || !c.portrait) return;
+      openImageZoom(imageUrl(c), c.name + ' · ' + c.title, c.name + ' · ' + c.title);
     }
-    function openProfile(id) {
+    function openProfile(id, fromHistory) {
       var c = WXCHARS.filter(function (item) { return item.id === id; })[0];
-      if (!c || !dialog || !dialogContent) return;
+      if (!c || !dialog || !dialogContent) return false;
       dialogContent.innerHTML = '';
       var panel = el('article', 'character-profile' + (c.portrait ? ' has-portrait' : ''));
-      if (c.portrait) panel.style.setProperty('--char-bg', 'url("' + imageUrl(c) + '")');
+      /* v1.70.0 详传不再拿画像当背景：横幅竖幅原样落纸，脸与题字不被 cover 切掉；点图仍可全屏细看 */
+      if (c.portrait) {
+        var portraitFigure = el('figure', 'profile-portrait');
+        var portraitImg = el('img', 'profile-portrait-image');
+        portraitImg.src = imageUrl(c);
+        portraitImg.alt = c.name + '画像';
+        portraitImg.decoding = 'async';
+        portraitImg.width = 1200; portraitImg.height = 900;
+        portraitFigure.appendChild(portraitImg);
+        portraitFigure.appendChild(txt(el('figcaption', 'profile-portrait-caption'), c.name + ' · 有据画像 · 点图可全屏细看'));
+        panel.appendChild(portraitFigure);
+        markImage(portraitImg);
+      }
       var head = el('header', 'character-profile-heading');
       var title = txt(el('h2'), c.name); title.id = 'characterDialogTitle';
       head.appendChild(title);
@@ -3356,13 +3730,20 @@
         zoom.type = 'button'; zoom.setAttribute('data-portrait-open', c.id);
         txt(zoom, '全屏看像 ⤢'); actions.appendChild(zoom);
       }
-      actions.appendChild(txt(el('span', 'origin'), '出 · ' + c.origin));
+      actions.appendChild(txt(el('span', 'origin'), '出处 · ' + c.origin));
       body.appendChild(actions);
       panel.appendChild(body);
       dialogContent.appendChild(panel);
-      if (dialog.showModal) dialog.showModal();
-      else dialog.setAttribute('open', '');
+      if (!dialog.open) {
+        if (dialog.showModal) dialog.showModal();
+        else dialog.setAttribute('open', '');
+      }
+      var route = { page: 'characters', entry: [c.id], raw: '#characters/' + c.id };
+      if (fromHistory) replaceEntryHistory(route, { overlay: 'character', characterId: c.id });
+      else pushOverlayState({ overlay: 'character', characterId: c.id, hash: route.raw });
+      return true;
     }
+    PAGE_HOOKS.characters = openProfile;
 
     txt($('#charsLead'), cnNum(WXCHARS.length) + '人，' + cnNum(WXCHARS.filter(function (c) { return c.cat === '塔主'; }).length) + '塔主；' + cnNum(WXCHARS.filter(function (c) { return c.portrait; }).length) + '幅有据画像；' + cnNum(WXCHARS.filter(function (c) { return !c.portrait; }).length) + '位只见代称或传闻、无可核定相貌者留白。点人物看详传，画像可全屏细观。');
     grid.addEventListener('click', function (e) {
@@ -3660,7 +4041,7 @@
       return '谚　' + WXSAYINGS[Math.floor(Math.random() * WXSAYINGS.length)];
     });
     if (typeof WXCITYSAYINGS !== 'undefined' && WXCITYSAYINGS.length) pools.push(function () {
-      return '京谚　' + WXCITYSAYINGS[Math.floor(Math.random() * WXCITYSAYINGS.length)];
+      return '京谚　' + citySayingLabel(WXCITYSAYINGS[Math.floor(Math.random() * WXCITYSAYINGS.length)]);
     });
     function once() {
       var line = pools[(once.n = (once.n || 0) + 1) % pools.length]();
@@ -3920,6 +4301,13 @@
       nodes.forEach(function (n) { svg.appendChild(nodeEl(n, R_FULL, false)); });
     }
 
+    /* 四字以上的名字（无名少年、图房画手）会顶出圆盘：用 textLength 把字距压进盘内，字号随 CSS 走 */
+    function fitSvgName(textNode, R) {
+      if (Array.from(textNode.textContent || '').length < 4) return;
+      textNode.setAttribute('textLength', String(Math.round(R * 2 - 10)));
+      textNode.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+    }
+
     function nodeEl(n, R, ego) {
       var g = elNS('g', NET_NS);
       g.setAttribute('class', 'net-node ' + groupCls(n.g) + (n.id === (focus || {}).id ? ' hl' : ''));
@@ -3933,6 +4321,7 @@
       g.appendChild(setAttrs(elNS('circle', NET_NS), { r: R + 5, class: 'net-ring' }));
       var nm = setAttrs(elNS('text', NET_NS), { y: 5.5, class: 'net-name' });
       nm.textContent = n.name;
+      fitSvgName(nm, R);
       g.appendChild(nm);
       var gp = setAttrs(elNS('text', NET_NS), { y: R + 20, class: 'net-group' });
       gp.textContent = n.g;
@@ -3952,7 +4341,7 @@
       if (!c) { drawFull(); return; }
       var EW = isNarrow ? 480 : 1000, EH = isNarrow ? 440 : 760;
       var CX = EW / 2, CY = EH / 2;
-      var NR = isNarrow ? 38 : 48;
+      var NR = isNarrow ? 42 : 48;
       svg.setAttribute('viewBox', '0 0 ' + EW + ' ' + EH);
       svg.style.aspectRatio = EW + ' / ' + EH;
       if (svg.__pz) svg.__pz.setSize(EW, EH);
@@ -4011,6 +4400,7 @@
       cg.appendChild(setAttrs(elNS('circle', NET_NS), { r: NR + 5, class: 'net-ring' }));
       var tn = setAttrs(elNS('text', NET_NS), { y: 7, class: 'net-name ego-name' });
       tn.textContent = c.name;
+      fitSvgName(tn, NR);
       cg.appendChild(tn);
       var tg2 = setAttrs(elNS('text', NET_NS), { y: NR + 22, class: 'net-group' });
       tg2.textContent = c.g;
@@ -4026,17 +4416,23 @@
     }
 
     /* ---------- 状态切换 ---------- */
-    function select(n, ego) {
+    /* 手机：图谱在上、详情在下——点人后把详情送到眼前；初始化与外部深链自己管滚动，不重复跳位 */
+    function narrowNow() { return window.matchMedia('(max-width: 720px)').matches; }
+    function select(n, ego, reveal) {
       focus = n;
       if (ego) { view = 'ego'; }
       draw();
       showNode(n);
       paint(n.id);
+      if (reveal === false || !narrowNow()) return;
+      requestAnimationFrame(function () { scrollToTarget(detail, 'start', true); });
     }
-    function goFull() {
+    function goFull(reveal) {
       view = 'full'; focus = null;
       draw();
       showNone();
+      if (reveal === false || !narrowNow()) return;
+      requestAnimationFrame(function () { scrollToTarget($('#netStage'), 'start', false); });
     }
     function draw() {
       svg.innerHTML = '';
@@ -4135,13 +4531,16 @@
     /* ---------- 外部入口：人物志「看关系网」 ---------- */
     PAGE_HOOKS.network = function (id) {
       var n = byId[id];
-      if (n) { select(n, isNarrow); return; }
-      focus = null; view = 'full'; draw();
+      if (n) { select(n, isNarrow, false); return true; }
+      /* 手机上找不到人时留在当前一人的视图里（全图 36 人在手机上字小到读不出），桌面才退回全图 */
+      if (isNarrow && focus) { draw(); }
+      else { focus = null; view = 'full'; draw(); }
       detail.innerHTML = '';
       var h = el('div', 'nd-head');
       h.appendChild(txt(el('h4'), '留白'));
       detail.appendChild(h);
       detail.appendChild(txt(el('p', 'nd-dim'), '此人在关系网上无名——名下无笔，账外之人。留白不是罪状，是不与人相欠。'));
+      return false;
     };
 
     svg.addEventListener('click', function () { if (view === 'ego') goFull(); else { focus = null; paint(null); showNone(); } });
@@ -4591,7 +4990,7 @@
     L.push('');
     L.push('## 谚');
     L.push('### 京谚' + WXCITYSAYINGS.length + '则');
-    WXCITYSAYINGS.forEach(function (s) { L.push('- ' + s); });
+    WXCITYSAYINGS.forEach(function (s) { L.push('- ' + citySayingLabel(s) + (s.source ? '（' + s.source + '）' : '')); });
     L.push('### 账房谚' + WXSAYINGS.length + '则');
     WXSAYINGS.forEach(function (s, i) { L.push((i + 1) + '. ' + s); });
     L.push('');
@@ -4643,53 +5042,52 @@
   function favCountNow() {
     try { return JSON.parse(localStorage.getItem('wx_favs') || '[]').length; } catch (e) { return 0; }
   }
-  function arcClear() {
-    if (!WX_CUR_ARC) return;
-    WX_CUR_ARC = null;
-    $$('#arcChips .chip').forEach(function (c) { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
-    var tp = $('#arcTip');
-    if (tp) txt(tp, '');
-    ARC_LABEL_SYNC();
-    if (ARC_NAV) ARC_NAV.open = false;
-    STORY_RENDER();
-  }
-  function arcFilter(name) {
-    WX_CUR_ARC = (WX_CUR_ARC === name) ? null : name;
+  function arcSelect(name) {
+    WX_CUR_ARC = name || null;
     $$('#arcChips .chip').forEach(function (c) {
-      var current = c.getAttribute('data-arc') === WX_CUR_ARC;
-      c.classList.toggle('on', current);
-      c.setAttribute('aria-pressed', current ? 'true' : 'false');
+      var on = c.getAttribute('data-arc') === WX_CUR_ARC;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     ARC_LABEL_SYNC();
     if (ARC_NAV) ARC_NAV.open = false;
-    var tip = $('#arcTip');
-    if (tip) {
+    var tp = $('#arcTip');
+    if (tp) {
       if (WX_CUR_ARC) {
         var aa = (typeof WXARCS !== 'undefined' ? WXARCS : []).filter(function (x) { return x.n === WX_CUR_ARC; })[0];
-        txt(tip, '正在展的线 · ' + WX_CUR_ARC + ' × ' + (aa ? aa.s.length : 0) + ' 卷——' + (aa ? aa.d : '') + '（再点一次收线）');
-      } else txt(tip, '');
+        txt(tp, '正在展的线 · ' + WX_CUR_ARC + ' × ' + (aa ? aa.s.length : 0) + ' 卷——' + (aa ? aa.d : '') + '（再点一次收线）');
+      } else txt(tp, '');
     }
     STORY_RENDER();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  function volGo(no) {
+  function arcClear() { if (WX_CUR_ARC) arcSelect(null); }
+  function arcFilter(name) {
+    arcSelect(WX_CUR_ARC === name ? null : name);
+    jumpScroll(0);
+  }
+  /* 跳卷：卷线与「我架」两道筛子都会把目标藏起来——先解开再定位，并说明解开了哪一道 */
+  function volGo(no, skipRoute) {
     var s0 = WXSTORIES.filter(function (x) { return x.no === no; })[0];
-    if (WX_CUR_ARC && s0 && !ARCSET[WX_CUR_ARC][s0.id]) arcClear();
-    show('stories');
-    var art = document.querySelector('#storyList article[data-no="' + no + '"]');
-    if (art) {
-      var offset = stickyNavigationOffset(12);
-      var targetY = Math.max(0, art.getBoundingClientRect().top + readY() - offset);
-      var far = Math.abs(targetY - readY()) > 2400;
-      if (far) {
-        var priorScroll = document.documentElement.style.scrollBehavior;
-        document.documentElement.style.scrollBehavior = 'auto';
-        window.scrollTo(0, targetY);
-        document.documentElement.style.scrollBehavior = priorScroll;
-      } else window.scrollTo({ top: targetY, behavior: 'smooth' });
-      art.classList.add('story-flash');
-      setTimeout(function () { art.classList.remove('story-flash'); }, 2400);
+    if (!s0) return false;
+    if (!skipRoute) show('stories', false, 0, '#stories/' + encodeURIComponent(no));
+    var cleared = [];
+    if (WX_CUR_ARC && (!ARCSET[WX_CUR_ARC] || !ARCSET[WX_CUR_ARC][s0.id])) { WX_CUR_ARC = null; cleared.push('卷线'); }
+    if (WX_FAV_ONLY) { WX_FAV_ONLY = false; cleared.push('我架'); }
+    if (cleared.length) {
+      $$('#arcChips .chip').forEach(function (c) { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+      var tp = $('#arcTip');
+      if (tp) txt(tp, '');
+      ARC_LABEL_SYNC();
+      if (ARC_NAV) ARC_NAV.open = false;
+      if (favLabelRefresh) favLabelRefresh();
+      STORY_RENDER();
+      announce('此卷不在「' + cleared.join('」「') + '」之内，已为你退出该筛选。');
     }
+    var art = document.querySelector('#storyList article[data-no="' + no + '"]');
+    if (!art) { announce('卷目里暂寻不见' + no + '。'); return false; }
+    scrollToTarget(art, 'start', false);
+    flashClass(art, 'story-flash', 2400);
+    return true;
   }
   /* 谱签反查（v1.13.0 是谱有卷）：卷→谱表升模块级，谱卡得挂回卷签 */
   var STORY_PU = {
@@ -4723,8 +5121,10 @@
       while ((m = VOLRX.exec(t))) {
         if (!ok[m[0]]) continue;
         frag.appendChild(document.createTextNode(t.slice(last, m.index)));
-        var sp = el('span', 'lx vol-lk');
+        /* 真链接：可键盘聚焦、可复制地址、可新标签打开；站内点击仍走跳卷 */
+        var sp = el('a', 'lx vol-lk');
         sp.setAttribute('data-no', m[0]);
+        sp.href = '#stories/' + encodeURIComponent(m[0]);
         txt(sp, m[0]);
         frag.appendChild(sp);
         last = m.index + m[0].length;
@@ -4737,7 +5137,11 @@
   }
   document.addEventListener('click', function (e) {
     var v = e.target.closest ? e.target.closest('.vol-lk') : null;
-    if (v) volGo(v.getAttribute('data-no'));
+    if (!v) return;
+    /* 修饰键点击（新标签/新窗口）放行默认行为，让地址真正可用 */
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    volGo(v.getAttribute('data-no'));
   });
 
   /* ---------------- 启动 ---------------- */
@@ -4770,7 +5174,8 @@
   markImages();
   setupReveal();
   setupBackToTop();
-  if (location.hash && location.hash.length > 1) show(location.hash.slice(1), true);
+  /* 入口地址统一走同一个解析器：页面、条目、弹窗三类地址一并处理，非法地址归正到 #home */
+  if (location.hash && location.hash.length > 1) openLocationRoute(history.state);
 
   /* ---------------- 主屏应用与离线册 ---------------- */
   var installButton = $('#installAppBtn');
@@ -4885,8 +5290,8 @@
     var CN_NUM = ['零','一','二','三','四','五','六','七','八','九','十'];
     if (n <= 10) return CN_NUM[n];
     if (n < 20) return '十' + (n % 10 ? CN_NUM[n % 10] : '');
-    if (n === 20) return '二十';
-    return '廿' + CN_NUM[n - 20];
+    if (n < 30) return '廿' + (n % 10 ? CN_NUM[n % 10] : '');
+    return volCn(Math.floor(n / 10)) + '十' + (n % 10 ? CN_NUM[n % 10] : '');
   }
   function navName(id) {
     var b = document.querySelector('#nav button[data-goto="' + id + '"]');
@@ -4906,7 +5311,7 @@
     if (h1) h1.textContent = name;
     if (h2) h2.textContent = 'VOL. ' + ('0' + (i + 1)).slice(-2);
     if (h3) h3.textContent = '卷' + volCn(i + 1);
-    if (f) f.textContent = '第 ' + volCn(i + 1) + ' 卷 · 共 廿一 卷';
+    if (f) f.textContent = '第 ' + volCn(i + 1) + ' 卷 · 共 ' + volCn(PAGES.length) + ' 卷';
     var pv = $('#leafPrev'), nx = $('#leafNext');
     if (pv) {
       pv.disabled = i <= 0;

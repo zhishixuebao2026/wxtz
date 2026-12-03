@@ -36,7 +36,7 @@ var WXCORE = {
       steps: [
         { label: '卷拾伍 · 失页', hint: '总账第一页被撕，目击者却没看清撕页人的脸。', page: 'stories', story: '卷拾伍' },
         { label: '卷拾捌 · 磨剑', hint: '灰廊口有人守着一块石头，等一个未必会回来的人。', page: 'stories', story: '卷拾捌' },
-        { label: '卷玖拾柒 · 线', hint: '小录事把旧卷牵成十六条线，线索仍须分别核实。', page: 'stories', story: '卷玖拾柒' },
+        { label: '卷玖拾柒 · 线', hint: '小录事把旧卷牵成十六条线，后续三签成十九线；线索仍须分别核实。', page: 'stories', story: '卷玖拾柒' },
         { label: '卷壹佰 · 同名', hint: '姓名相同不足以并籍；同底抄本也不算多份证言。', page: 'stories', story: '卷壹佰' }
       ]
     }
