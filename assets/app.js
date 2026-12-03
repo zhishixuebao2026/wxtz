@@ -41,6 +41,8 @@
     'assets/beings/05-seal-spirit.webp':[1536,1024],'assets/beings/06-white-remnant.webp':[1536,1024],
     'assets/beings/07-between-periods.webp':[1536,1024],'assets/beings/08-altered-record.webp':[1536,1024],
     'assets/beings/09-night-eraser.webp':[1536,1024],'assets/beings/10-boundary-post-spirit.webp':[1536,1024],
+    'assets/beings/11-patrol-stake-soldier.webp':[1536,1024],'assets/beings/12-terrace-keeper.webp':[1536,1024],
+    'assets/beings/13-ticket-clerk.webp':[1536,1024],'assets/beings/14-character-fisher.webp':[1536,1024],
     /* cities */
     'assets/cities/bai.webp':[1440,960],'assets/cities/chi.webp':[1440,960],'assets/cities/lan.webp':[1440,960],'assets/cities/ming.webp':[1440,960],
     'assets/cities/shu.webp':[1440,960],'assets/cities/wen.webp':[1672,941],'assets/cities/wuzi.webp':[1672,941],'assets/cities/xiu.webp':[1440,960],
