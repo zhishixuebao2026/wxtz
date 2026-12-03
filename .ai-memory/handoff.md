@@ -1,7 +1,7 @@
 ## Handoff Checkpoint
 
 **更新时间**: 2026-12-04（v1.71.0 收尾）
-**当前目标**: v1.75.0「岁令底图·庭审故纸八张」——岁令十二月令各一图、庭审四笔与故纸四幅补像、庭审卡首有图栏；v1.74.0 人物补像及更早各版保留。
+**当前目标**: v1.76.0「货殖补图·字笺首批十物」——货殖 28 处字笺首批十物配图（用户明确：字笺是占位符，要配图为正式图）；余 18 处字笺与异闻 56、公门 11 待后续批次；v1.75.0 及更早各版保留。
 **当前阶段**: 已交付 / 已推送
 **完成度**: 100%（v1.70.1 main@1588b2e；v1.70.2 本轮已提交推送）
 
@@ -15,6 +15,7 @@
 
 ### 未完成
 
+- 已交付 v1.76.0 货殖字笺首批：`assets/goods/` 十张 1200×800（setting-ink-cake/three-century-paper/five-grain-ledger/weight-sunk-wine/nine-turn-gold/palm-furnace/time-lichen/star-chart-rubbing/living-leaf-note/river-heart-inkstone）；goods 渲染器本有 goods-figure 钩子，字笺占位按条目 image 字段自动让位。
 - 已交付 v1.75.0 岁令底图与庭审故纸补像：`assets/suiling/m01–m12`（800×800 十二月令底图）、`assets/trials/` 四张、`assets/docs/` 四张（1200×800）；庭审渲染器首有图栏（仿 organ-card）；岁令卡以 `.bg-s01–12` 三层半透明挂底图，重心随母题偏移。
 - 已交付 v1.74.0 人物补像：`assets/portraits/si-ye-ren.webp`、`wuming-shaonian.webp`、`tufang-huashou.webp`（单幅 <250 KiB，画像红线比众生更严）；邪路不露脸、修士写下山、公门写案头。
 - 已交付 v1.73.0 众生补图：`assets/beings/11-*.webp`～`14-*.webp` 四众意象（1536×1024），众生谱十四众全有像、留白清零；捞字童补图时保留 v1.70 撤图旧注并加 v1.73 重绘注。

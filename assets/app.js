@@ -59,6 +59,10 @@
     'assets/trials/nameless-copy.webp':[1200,800],'assets/trials/stake-three-steps.webp':[1200,800],
     /* goods */
     'assets/goods/cloud-ridge-tea.webp':[1200,800],'assets/goods/day-alum.webp':[1200,800],'assets/goods/granary-transfer-tag.webp':[1200,800],
+    'assets/goods/setting-ink-cake.webp':[1200,800],'assets/goods/three-century-paper.webp':[1200,800],'assets/goods/five-grain-ledger.webp':[1200,800],
+    'assets/goods/weight-sunk-wine.webp':[1200,800],'assets/goods/nine-turn-gold.webp':[1200,800],'assets/goods/palm-furnace.webp':[1200,800],
+    'assets/goods/time-lichen.webp':[1200,800],'assets/goods/star-chart-rubbing.webp':[1200,800],'assets/goods/living-leaf-note.webp':[1200,800],
+    'assets/goods/river-heart-inkstone.webp':[1200,800],
     'assets/goods/official-dispatch-seal.webp':[1200,800],'assets/goods/remembered-iron.webp':[1200,800],'assets/goods/return-ticket.webp':[1200,800],
     'assets/goods/star-plate.webp':[1200,800],'assets/goods/sun-dial-record.webp':[1200,800],'assets/goods/twelve-tone-bell.webp':[1200,800],
     'assets/goods/waterway-pass.webp':[1200,800],
