@@ -1714,7 +1714,7 @@
       if (!src) return;
       (m[src] = m[src] || []).push({ item: item, name: name });
     }
-    WXCITIES.forEach(function (c) { add(c.image, c, c.name + '\uff08\u4eac\uff09'); });
+    WXCITIES.forEach(function (c) { add(c.scene, c, c.name + '\uff08\u4eac\uff09'); });
     WXMAP.roads.forEach(function (r) { add(r.scene, r, r.road + '\uff08' + r.kind + '\uff09'); });
     WXMAP.landmarks.forEach(function (l) { add(l.image, l, l.t + '\uff08\u5730\u6807\uff09'); });
     if (typeof WXSTAKES !== 'undefined') WXSTAKES.forEach(function (k) { add(k.image, k, k.no + ' ' + k.name + '\uff08\u754c\u6869\uff09'); });
