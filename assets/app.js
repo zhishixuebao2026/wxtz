@@ -99,6 +99,8 @@
     'assets/portraits/tie-wuming.webp':[1200,896],'assets/portraits/tuo-qingzhi.webp':[1448,1086],'assets/portraits/wenren-heng.webp':[900,1200],
     'assets/portraits/wu-zhongren.webp':[1448,1086],'assets/portraits/xiao-lushi.webp':[1448,1086],'assets/portraits/xu-liubai.webp':[1448,1086],
     'assets/portraits/xue-housheng.webp':[1448,1086],'assets/portraits/yan-busou.webp':[960,640],'assets/portraits/zheng-wu.webp':[1200,900],
+    'assets/portraits/si-ye-ren.webp':[1200,900],'assets/portraits/wuming-shaonian.webp':[900,1200],
+    'assets/portraits/tufang-huashou.webp':[1200,900],
     /* stories */
     'assets/stories/01-hook-needle.webp':[1536,1024],'assets/stories/02-night-bell.webp':[1536,1024],
     'assets/stories/03-floating-ledgers.webp':[1536,1024],'assets/stories/04-wordless-guest.webp':[1376,768],
