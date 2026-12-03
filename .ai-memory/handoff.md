@@ -3,7 +3,7 @@
 **更新时间**: 2026-12-03（v1.70.0 收尾）
 **当前目标**: v1.70.0「条条有址 · 手机可读」——P0 功能、P1 手机与打印、P2 内容统一、审计扩充四部分全部落地，待用户决定是否提交。
 **当前阶段**: 交付 / 待确认提交
-**完成度**: 100%（已提交并推送 main@0d9ddcc，2026-12-03）
+**完成度**: 100%（已提交 main@v1.70.1，配图去重；上一版 main@0d9ddcc 已推送）
 
 ### 已完成（相对 528cf5e，全部在 0d9ddcc 推送到 origin/main）
 
@@ -15,7 +15,7 @@
 
 ### 未完成
 
-- 已 commit 并 push：0d9ddcc（29 文件，+1185 / −347）；沙箱 git 无 GitHub 凭据，推送走 `github-connector` 技能的 `get_token.sh` + 一次性 `http.extraheader`，token 未写入 `.git/config`、未回显。
+- v1.70.1 配图去重：待提交（本轮）；上一版 v1.70.0 已推送。沙箱 git 无 GitHub 凭据，推送走 `github-connector` 技能的 `get_token.sh` + 一次性 `http.extraheader`，token 不写入 `.git/config`、不回显。
 - 两个待定设定已按默认推荐执行并写入更新志：灰廊口两簿互记为同一处；首页信息架构不动（保留式改造）。
 
 ### 关键决策

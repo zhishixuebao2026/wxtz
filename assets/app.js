@@ -745,6 +745,7 @@
       else if (entry[0] === 'road' && WXMAP.roads[Number(entry[1])]) openRoad(Number(entry[1]));
       else if (entry[0] === 'place') openPlace(entry[1]);
       else if (entry[0] === 'landmark') openLandmark(entry[1]);
+      else if (entry[0] === 'stake' && (typeof WXSTAKES !== 'undefined' ? WXSTAKES : []).some(function (k) { return k.no === entry[1]; })) openStake(entry[1]);
       else { fallback('图上没有这一处。'); return; }
       revealMapDetail();
       replaceEntryHistory(route);
@@ -1727,7 +1728,7 @@
     var src = item ? (item.scene || item.image) : '';
     if (!src) {
       var blank = el('figure', 'cd-scene cd-scene-map cd-scene-blank');
-      blank.appendChild(emptyScene(label, '\u6b64\u666f\u672a\u89c1\u6536\u56fe \u00b7 \u7559\u767d\u4e0d\u4f5c\u8bc1'));
+      blank.appendChild(emptyScene(label, item && item.imageBlank ? item.imageBlank : '\u6b64\u666f\u672a\u89c1\u6536\u56fe \u00b7 \u7559\u767d\u4e0d\u4f5c\u8bc1'));
       var blankCap = el('figcaption', 'cd-scene-caption');
       blankCap.appendChild(txt(el('span', 'cd-scene-label'), label + ' \u00b7 \u56fe\u666f\u672a\u6536'));
       blank.appendChild(blankCap);
@@ -2044,15 +2045,21 @@
           cards.forEach(function (card, cardIndex) { card.tabIndex = cardIndex === next ? 0 : -1; });
           cards[next].focus();
         });
-        var thumb = el('img', 'map-atlas-thumb');
-        thumb.src = record.image;
-        thumb.alt = '';
-        thumb.width = 384;
-        thumb.height = 256;
-        thumb.loading = index < 3 ? 'eager' : 'lazy';
-        thumb.decoding = 'async';
-        button.appendChild(thumb);
-        markImage(thumb);
+        if (record.image) {
+          var thumb = el('img', 'map-atlas-thumb');
+          thumb.src = record.image;
+          thumb.alt = '';
+          thumb.width = 384;
+          thumb.height = 256;
+          thumb.loading = index < 3 ? 'eager' : 'lazy';
+          thumb.decoding = 'async';
+          button.appendChild(thumb);
+          markImage(thumb);
+        } else {
+          var blankThumb = emptyScene(record.name, record.item && record.item.imageBlank ? record.item.imageBlank : '留白不作证');
+          blankThumb.classList.add('map-atlas-blank');
+          button.appendChild(blankThumb);
+        }
         var meta = el('span', 'map-atlas-card-meta');
         meta.appendChild(txt(el('span', 'map-atlas-card-region'), record.region));
         meta.appendChild(txt(el('strong'), record.name));
@@ -2243,7 +2250,7 @@
           markImage(image);
         } else {
           var bf = el('figure', 'being-figure');
-          bf.appendChild(emptyScene(b.name, '此谱未收图'));
+          bf.appendChild(emptyScene(b.name, b.imageBlank || '此谱未收图'));
           card.appendChild(bf);
         }
         card.appendChild(txt(el('p', 'head'), b.head));
@@ -4693,6 +4700,10 @@
           stakeFigure.appendChild(txt(el('figcaption', 'stake-card-caption'), k.imageCaption || k.name + '意象'));
           card.appendChild(stakeFigure);
           markImage(stakeImage);
+        } else {
+          var stakeBlank = el('figure', 'stake-card-figure');
+          stakeBlank.appendChild(emptyScene(k.name, k.imageBlank || '留白不作证'));
+          card.appendChild(stakeBlank);
         }
         var top = el('div', 'being-top');
         top.appendChild(txt(el('h4'), k.name));

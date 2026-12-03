@@ -278,7 +278,7 @@ const mapAtlasAssets = mapAtlasCities.map(x => [x.scene, x.sceneAlt, x.sceneCapt
   .concat(mapAtlasRoads.map(x => [x.scene, x.sceneAlt, x.sceneCaption]))
   .concat(placeRows.map(x => [x.image, x.alt || x.imageAlt, x.imageCaption]))
   .concat(mapAtlasLandmarks.map(x => [x.image, x.imageAlt, x.imageCaption]))
-  .concat(mapAtlasStakes.map(x => [x.image, x.imageAlt, x.imageCaption]));
+  .concat(mapAtlasStakes.filter(x => !x.imageBlank).map(x => [x.image, x.imageAlt, x.imageCaption]));
 const mapAtlasMissing = mapAtlasAssets.filter(x => !x[0] || !x[1] || !x[2] || !fs.existsSync(P + x[0]) || !x[0].endsWith('.webp'));
 const mapAtlasUiOk = /id="mapAtlasGrid"/.test(html) && /id="mapAtlasFilters"/.test(html) &&
   /function buildMapAtlas\(/.test(placeAppSource) && /openRoad\(i\)/.test(placeAppSource) &&
@@ -299,7 +299,7 @@ const mapData = q('WXMAP');
 const mapRoads = mapData.roads || [];
 const mapLandmarks = mapData.landmarks || [];
 const stakes = q('WXSTAKES') || [];
-const mapSceneRecords = mapRoads.concat(mapLandmarks, stakes.map(x => ({ scene: x.image, sceneAlt: x.imageAlt, sceneCaption: x.imageCaption, name: x.name })));
+const mapSceneRecords = mapRoads.concat(mapLandmarks, stakes.filter(x => !x.imageBlank).map(x => ({ scene: x.image, sceneAlt: x.imageAlt, sceneCaption: x.imageCaption, name: x.name })));
 const badMapScenes = mapSceneRecords.filter(item => {
   const src = item.scene || item.image;
   const alt = item.sceneAlt || item.imageAlt;
@@ -313,6 +313,14 @@ mapRoads.length === 19 && mapLandmarks.length === 3 && stakes.length === 12 && !
   ? ok('十九条道路、三处地图地标与十二根界桩皆有轻量 WebP、图说和替代文字')
   : ng('道桥/地标/界桩图像或说明缺项、体积偏大或格式错误：' + badMapScenes.map(x => x.name || x.road).join('、'));
 uncachedMapScenes.length ? ng('地图道桥/地标/界桩图未预缓存：' + uncachedMapScenes.join('、')) : ok('全部地图道桥、地标与界桩图均列入离线册');
+/* v1.70.1：留白须有据——撤掉错配复用的图后，界面三处占位与审计口径同步 */
+const blankStakes = stakes.filter(x => x.imageBlank);
+const blankBeings = q('WXBEINGS').filter(x => x.imageBlank);
+const blankOk = blankStakes.length === 3 && blankStakes.every(x => !x.image && x.imageBlank.length >= 10) &&
+  blankBeings.length === 3 && blankBeings.every(x => !x.image && x.imageBlank.length >= 10) &&
+  /imageBlank/.test(placeAppSource) && /map-atlas-blank/.test(css) && /stake-card-figure/.test(placeAppSource);
+blankOk ? ok('六处错配复用已撤图留白：三桩三人均有说明，图志、卷宗、界桩卡与众生谱统一占位')
+  : ng('留白条目缺说明或界面未接通：桩 ' + blankStakes.length + '、人 ' + blankBeings.length);
 const bespokeRouteNames = ['炉历道', '药终道', '票边道'];
 const bespokeRoutes = mapRoads.filter(x => bespokeRouteNames.includes(x.road));
 const bespokeRouteOk = bespokeRoutes.length === bespokeRouteNames.length && new Set(bespokeRoutes.map(x => x.scene)).size === bespokeRouteNames.length &&

@@ -1930,6 +1930,7 @@ img.wx-zoom:hover{filter:saturate(1.04) brightness(1.03)}
 .map-atlas-card:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .map-atlas-card[aria-pressed=true]{border-color:var(--gold);background:rgba(176,163,128,.1);box-shadow:0 0 0 1px rgba(176,163,128,.22)}
 .map-atlas-thumb{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#1a1d22;filter:saturate(.86);transition:filter .2s}
+.map-atlas-blank{aspect-ratio:3/2;min-height:0;gap:3px}.map-atlas-blank .wx-empty-seal{width:28px;height:28px;font-size:12px}.map-atlas-blank .wx-empty-name{font-size:11px;letter-spacing:.08em}.map-atlas-blank .wx-empty-note{font-size:10px;text-align:center;padding:0 6px;line-height:1.4}
 .map-atlas-card:hover .map-atlas-thumb,.map-atlas-card[aria-pressed=true] .map-atlas-thumb{filter:saturate(1)}
 .map-atlas-card-meta{display:grid;gap:4px;min-width:0;padding:8px 9px 9px}
 .map-atlas-card-region{overflow:hidden;color:var(--dim);font:10px/1.4 var(--hei);letter-spacing:.025em;text-overflow:ellipsis;white-space:nowrap}
