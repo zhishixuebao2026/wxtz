@@ -67,6 +67,9 @@
     'assets/goods/pigeon-tally.webp':[1200,800],'assets/goods/mountain-tendril.webp':[1200,800],'assets/goods/borrowed-time-lichen.webp':[1200,800],
     'assets/goods/white-fox-fire.webp':[1200,800],'assets/goods/snow-tally.webp':[1200,800],'assets/goods/pure-ash.webp':[1200,800],
     'assets/goods/funeral-paper-umbrella.webp':[1200,800],
+    'assets/goods/ink-post.webp':[1200,800],'assets/goods/strange-records.webp':[1200,800],'assets/goods/moisture-incense.webp':[1200,800],
+    'assets/goods/boundary-stone.webp':[1200,800],'assets/goods/smoke-fire-ledger.webp':[1200,800],'assets/goods/stake-measuring-rope.webp':[1200,800],
+    'assets/goods/broken-script-jar.webp':[1200,800],'assets/goods/undecided-paper.webp':[1200,800],
     'assets/goods/official-dispatch-seal.webp':[1200,800],'assets/goods/remembered-iron.webp':[1200,800],'assets/goods/return-ticket.webp':[1200,800],
     'assets/goods/star-plate.webp':[1200,800],'assets/goods/sun-dial-record.webp':[1200,800],'assets/goods/twelve-tone-bell.webp':[1200,800],
     'assets/goods/waterway-pass.webp':[1200,800],
@@ -137,7 +140,7 @@
     'assets/stories/s35.webp':[1376,768],'assets/stories/s36.webp':[1376,768],'assets/stories/s37.webp':[1376,768],
     'assets/stories/s38.webp':[1536,652],'assets/stories/s40.webp':[1376,768],'assets/stories/s41.webp':[1376,768],
     'assets/stories/s42.webp':[1376,768],'assets/stories/s43.webp':[1376,768],'assets/stories/s44.webp':[1376,768],
-    'assets/stories/s45.webp':[1376,768],
+    'assets/stories/s45.webp':[1376,768],'assets/stories/s46.webp':[1200,800],'assets/stories/s48.webp':[1200,800],
   };
   function markImage(img) {
     if (!img || img.getAttribute('data-wx-img') === '1') return;

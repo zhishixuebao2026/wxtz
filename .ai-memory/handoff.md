@@ -1,7 +1,7 @@
 ## Handoff Checkpoint
 
 **更新时间**: 2026-12-04（v1.71.0 收尾）
-**当前目标**: v1.77.0「货殖补图·字笺第二批十物」——货殖 28 处字笺第二批十物配图（心鼓…桐伞），收尾余 8 处；异闻 56、公门 11 待后续批次；v1.76.0 及更早各版保留。
+**当前目标**: v1.78.0「货殖收官·异闻起补」——货殖三十八物皆有图（字笺清空）；异闻起补两卷（卷肆拾陆/肆拾捌），尚余五十四卷未配图；公门 11 处未配图待后续；v1.77.0 及更早各版保留。
 **当前阶段**: 已交付 / 已推送
 **完成度**: 100%（v1.70.1 main@1588b2e；v1.70.2 本轮已提交推送）
 
@@ -15,6 +15,7 @@
 
 ### 未完成
 
+- 已交付 v1.78.0 货殖收官与异闻起补：`assets/goods/` 末批八张（ink-post/strange-records/moisture-incense/boundary-stone/smoke-fire-ledger/stake-measuring-rope/broken-script-jar/undecided-paper）；`assets/stories/` 两张按最新 sNN.webp 规范命名（s46 收昼、s48 老居民，1200×800）；异闻尚余 54 卷未配图，按卷序推进；公门实况 11 处无图（审计「五处公门」是硬编码五件，不禁超额；字笺清零后公门是次大待补区）。
 - 已交付 v1.77.0 货殖字笺第二批：`assets/goods/` 十张 1200×800（heart-drum/hear-rain-umbrella/black-gauze-jade/pigeon-tally/mountain-tendril/borrowed-time-lichen/white-fox-fire/snow-tally/pure-ash/funeral-paper-umbrella，注意借名岫京时芝用 borrowed-time-lichen 与玄京 time-lichen 区分）；余 8 处字笺待末批。
 - 已交付 v1.76.0 货殖字笺首批：`assets/goods/` 十张 1200×800（setting-ink-cake/three-century-paper/five-grain-ledger/weight-sunk-wine/nine-turn-gold/palm-furnace/time-lichen/star-chart-rubbing/living-leaf-note/river-heart-inkstone）；goods 渲染器本有 goods-figure 钩子，字笺占位按条目 image 字段自动让位。
 - 已交付 v1.75.0 岁令底图与庭审故纸补像：`assets/suiling/m01–m12`（800×800 十二月令底图）、`assets/trials/` 四张、`assets/docs/` 四张（1200×800）；庭审渲染器首有图栏（仿 organ-card）；岁令卡以 `.bg-s01–12` 三层半透明挂底图，重心随母题偏移。
