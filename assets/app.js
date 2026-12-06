@@ -2602,6 +2602,9 @@
       var moves = el('div', 'gp-moves');
       mode.moves.forEach(function (m, i) {
         var row = el('article', 'gp-move');
+        if (m.store === '潮签仓') row.classList.add('bg-tide');
+        else if (m.store === '候平仓') row.classList.add('bg-balance');
+        else if (m.store === '邻灶仓') row.classList.add('bg-hearth');
         row.appendChild(txt(el('span', 'gp-step'), '0' + (i + 1)));
         row.appendChild(txt(el('h4', 'gp-store'), m.store));
         row.appendChild(txt(el('p', 'gp-act'), m.act));

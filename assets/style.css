@@ -1316,6 +1316,10 @@ details.upd:not([open]):hover{opacity:1}
 .gp-act{margin-top:6px;color:var(--silk2);font-size:13px;line-height:1.8}
 .gp-audit{margin-top:12px;padding:8px 11px;border-left:2px solid var(--gold);background:rgba(176,163,128,.055);color:var(--silk2);font-size:13px;line-height:1.75}
 .granary-stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.gp-move.bg-tide,.gp-move.bg-balance,.gp-move.bg-hearth{border-color:rgba(176,163,128,.22);background-color:#0d1016;background-image:linear-gradient(155deg,rgba(9,10,13,.9) 0%,rgba(9,10,13,.6) 46%,rgba(9,10,13,.92) 100%);background-size:cover;background-position:50% 36%;background-repeat:no-repeat}
+.gp-move.bg-tide{background-image:linear-gradient(155deg,rgba(9,10,13,.9) 0%,rgba(9,10,13,.58) 46%,rgba(9,10,13,.92) 100%),url('granary/move-tide-port.webp')}
+.gp-move.bg-balance{background-image:linear-gradient(155deg,rgba(9,10,13,.9) 0%,rgba(9,10,13,.55) 46%,rgba(9,10,13,.92) 100%),url('granary/move-balance-loft.webp')}
+.gp-move.bg-hearth{background-image:linear-gradient(155deg,rgba(9,10,13,.9) 0%,rgba(9,10,13,.6) 46%,rgba(9,10,13,.92) 100%),url('granary/move-hearth-village.webp')}
 .granary-store{padding:15px 16px;border:1px solid var(--line2);border-top:2px solid var(--golddim);border-radius:4px;background:rgba(32,35,40,.48);scroll-margin-top:calc(90px + var(--safe-area-top));transition:border-color .2s,box-shadow .2s}
 .gs-mark{color:var(--verm2);font:10px var(--hei);letter-spacing:.16em}
 .gs-title{margin-top:5px;color:#ebe8de;font-size:18px;letter-spacing:.15em}
