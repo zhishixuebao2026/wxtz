@@ -1330,6 +1330,11 @@ details.upd:not([open]):hover{opacity:1}
   .gp-moves,.granary-stores{grid-template-columns:1fr}
 }
 
+/* ===== v1.81.0 仓衡三制体·仓埠晨景半透明底（装饰性意象，不作仓数凭据） ===== */
+.granary-hero{position:relative;margin-top:10px;padding:12px 18px 18px;overflow:hidden;border:1px solid var(--line);border-radius:6px;scroll-margin-top:calc(90px + var(--safe-area-top));background:linear-gradient(180deg,rgba(9,10,13,.18) 0%,rgba(9,10,13,.6) 52%,rgba(9,10,13,.94) 100%),url('granary/granary-port-dawn.webp') 50% 16%/cover no-repeat,#0d1016}
+.granary-hero>*{position:relative}
+.granary-hero .sec-title{margin-top:2px}
+
 /* v1.25.0 · 新分栏的纸面打印对比度 */
 @media print{
   .organ-group-head,.organ-card,.document-card{color:#111;background:#fff;border-color:#aaa;box-shadow:none;break-inside:avoid}

@@ -145,6 +145,8 @@
     'assets/stories/s55.webp':[1200,800],'assets/stories/s56.webp':[1200,800],'assets/stories/s57.webp':[1200,800],'assets/stories/s58.webp':[1200,800],'assets/stories/s59.webp':[1200,800],
     'assets/stories/s60.webp':[1200,800],'assets/stories/s61.webp':[1200,800],'assets/stories/s62.webp':[1200,800],'assets/stories/s63.webp':[1200,800],'assets/stories/s64.webp':[1200,800],
     'assets/stories/s65.webp':[1200,800],'assets/stories/s66.webp':[1200,800],'assets/stories/s67.webp':[1200,800],'assets/stories/s68.webp':[1200,800],'assets/stories/s69.webp':[1200,800],
+    'assets/stories/s70.webp':[1200,800],'assets/stories/s71.webp':[1200,800],'assets/stories/s72.webp':[1200,800],'assets/stories/s73.webp':[1200,800],'assets/stories/s74.webp':[1200,800],
+    'assets/stories/s75.webp':[1200,800],'assets/stories/s76.webp':[1200,800],'assets/stories/s77.webp':[1200,800],'assets/stories/s78.webp':[1200,800],
   };
   function markImage(img) {
     if (!img || img.getAttribute('data-wx-img') === '1') return;
