@@ -93,7 +93,11 @@
     /* organs */
     'assets/organs/coin-furnace-workshop.webp':[1200,800],'assets/organs/ink-order-office.webp':[1200,800],
     'assets/organs/joyful-stage-office.webp':[1200,800],'assets/organs/kitchen-hearth-office.webp':[1200,800],
-    'assets/organs/verification-balance-hall.webp':[1200,800],
+    'assets/organs/verification-balance-hall.webp':[1200,800],'assets/organs/heaven-ledger-court.webp':[1200,800],
+    'assets/organs/registry-office.webp':[1200,800],'assets/organs/sun-hanging-hall.webp':[1200,800],
+    'assets/organs/frost-edge-pavilion.webp':[1200,800],'assets/organs/star-step-terrace.webp':[1200,800],
+    'assets/organs/nether-ticket-vault.webp':[1200,800],'assets/organs/hundred-stakes-hall.webp':[1200,800],
+    'assets/organs/flat-current-ledger-room.webp':[1200,800],'assets/organs/night-watch-shed.webp':[1200,800],
     /* places */
     'assets/places/ash-corridor.webp':[1536,1024],'assets/places/ashen-corridor-outpost.webp':[1536,1024],
     'assets/places/beacon-wall-watch.webp':[1200,800],'assets/places/cancellation-pit.webp':[1536,1024],
