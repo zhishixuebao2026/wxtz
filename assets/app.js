@@ -51,7 +51,10 @@
     /* docs */
     'assets/docs/five-questions-board.webp':[1200,800],'assets/docs/frost-day-register.webp':[1200,800],
     'assets/docs/heaven-court-order.webp':[1200,800],'assets/docs/keep-open-petition.webp':[1200,800],
-    'assets/docs/three-witness-slip.webp':[1200,800],
+    'assets/docs/three-witness-slip.webp':[1200,800],'assets/docs/stake-contract.webp':[1200,800],
+    'assets/docs/lamplighter-house-rules.webp':[1200,800],'assets/docs/nine-tier-rule.webp':[1200,800],
+    'assets/docs/stage-facing-rule.webp':[1200,800],'assets/docs/morning-mint-rule.webp':[1200,800],
+    'assets/docs/stake-four-tag.webp':[1200,800],'assets/docs/kitchen-god-report.webp':[1200,800],
     'assets/docs/boundary-hall-bridge-measure.webp':[1200,800],'assets/docs/copy-hall-check-slip.webp':[1200,800],
     'assets/docs/fish-scale-master-atlas.webp':[1200,800],'assets/docs/fog-village-lamp-register.webp':[1200,800],
     /* trials */
@@ -94,6 +97,8 @@
     'assets/organs/coin-furnace-workshop.webp':[1200,800],'assets/organs/ink-order-office.webp':[1200,800],
     'assets/organs/joyful-stage-office.webp':[1200,800],'assets/organs/kitchen-hearth-office.webp':[1200,800],
     'assets/organs/verification-balance-hall.webp':[1200,800],'assets/organs/heaven-ledger-court.webp':[1200,800],
+    'assets/organs/flat-current-quay.webp':[1200,800],
+    'assets/organs/salvaging-barge.webp':[1200,800],
     'assets/organs/registry-office.webp':[1200,800],'assets/organs/sun-hanging-hall.webp':[1200,800],
     'assets/organs/frost-edge-pavilion.webp':[1200,800],'assets/organs/star-step-terrace.webp':[1200,800],
     'assets/organs/nether-ticket-vault.webp':[1200,800],'assets/organs/hundred-stakes-hall.webp':[1200,800],

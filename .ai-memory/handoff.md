@@ -1,7 +1,7 @@
 ## Handoff Checkpoint
 
 **更新时间**: 2026-12-04（v1.71.0 收尾）
-**当前目标**: v1.86.0「公门九处·天账庭至街口更棚」已交付——公门表再配九处署前场景（天账庭／司录处／悬日楼／霜棱阁／推步台／冥京票库／界桩堂／平流坊账房／街口更棚，皆 1200×800，`assets/organs/*.webp`）；公门自此十四署有图，余两处：平流坊（澜江舷外桨）、捞账船（废账海晾纸「未定有无」）；故纸 17 卷待后续；异闻全册一百零六卷有图；货殖两张大底图与仓务卡底图保持不动；v1.85.0 及更早各版保留。
+**当前目标**: v1.87.0「公门十六署齐·故纸七件入景」已交付——公门表最后两署平流坊/捞账船补图，十六署全有图；故纸初配七件（桩契甲一/灯匠铺家规/冥京票库九层规/常乐坊对台规条/早市铸钱则例/甲四桩悬牌/灶司岁报），故纸 16/26，余十件（抄本楼卷线目/红契存疑白契对验单/推步台岁名牌式/听火簿附条/图房则例两本并置/街口更规/捞纸晾验式/平流坊旧账留行式/在途粮报单转脚式/传更签式）；异闻全册一百零六卷有图；货殖两张大底图与仓务卡底图不动；v1.86.0 及更早各版保留。
 **当前阶段**: 已交付 / 已推送
 **完成度**: 100%（v1.70.1 main@1588b2e；v1.70.2 本轮已提交推送）
 
@@ -15,6 +15,7 @@
 
 ### 未完成
 
+- 已交付 v1.87.0 公门十六署齐·故纸七件入景：`assets/organs/flat-current-quay.webp`（平流坊）、`salvaging-barge.webp`（捞账船）；`assets/docs/stake-contract.webp`、`lamplighter-house-rules.webp`、`nine-tier-rule.webp`、`stage-facing-rule.webp`、`morning-mint-rule.webp`、`stake-four-tag.webp`、`kitchen-god-report.webp`；公门十六署全有图，故纸 16/26。
 - 已交付 v1.86.0 公门九处·天账庭至街口更棚：`assets/organs/heaven-ledger-court.webp`（天账庭）、`registry-office`、`sun-hanging-hall`、`frost-edge-pavilion`、`star-step-terrace`、`nether-ticket-vault`、`hundred-stakes-hall`、`flat-current-ledger-room`、`night-watch-shed`，1200×800；公门十四署有图，余平流坊与捞账船两处。
 - 已交付 v1.85.0 异闻终八卷·玖拾八至壹佰零六：`assets/stories/s98.webp`（鳞）、`s99`（两刻）、`s101`（空手）、`s102`（听火）、`s103`（不许销）、`s104`（绕路）、`s105`（梆）、`s106`（晾纸），1200×800；**异闻全册一百零六卷有图**。
 - 已交付 v1.84.0 异闻九卷·捌拾捌至玖拾七：`assets/stories/s88.webp`（桥影）、`s89`（打更）、`s90`（雪终）、`s91`（守台）、`s92`（票吏）、`s94`（悬日）、`s95`（墨池）、`s96`（衙门）、`s97`（线），1200×800；s93 沿用 `93-empty-grid.webp`；异闻九十八卷有图余八卷（卷玖拾捌至壹佰零陆：s98、s99、s101–s106），下一卷卷玖拾捌（鳞）。

@@ -17,13 +17,13 @@ var WXORGANS = [
   { n: '推步台', city: '玄京', seat: '玄京', role: '天信与岁名', head: '观星者——记星不记人', law: '说破天机者，缴泄账税。', ref: '卷贰拾柒、卷伍拾陆、卷玖拾壹' , image: 'assets/organs/star-step-terrace.webp', imageAlt: '玄京推步台之巅，浑天铜仪旁孤灯不熄，一把空椅候而不坐——星有信，守台的是人，目光留给星。', imageCaption: '推步台 · 灯不灭——人和天互相看着的那盏' },
   { n: '冥京票库', city: '冥京', seat: '冥京 · 地下九层', role: '票根与忘', head: '票吏——四十年一任', law: '退钱的时候，名字退不了。', ref: '卷捌拾柒、卷玖拾贰' , image: 'assets/organs/nether-ticket-vault.webp', imageAlt: '冥京雨巷尽头，圆门后九层台阶沉入黑暗，铜牌吊铃悬于空灯笼架——最底层一格留空，给下一位「忘」。', imageCaption: '冥京票库 · 钱可退，名字退不了' },
   { n: '界桩堂', city: '野京', seat: '野京', role: '一百零八桩', head: '堂不设主事——桩自己站着', law: '桩内是账，桩外是雾。', ref: '卷柒拾' , image: 'assets/organs/hundred-stakes-hall.webp', imageAlt: '野京界桩堂前，一百零八根界桩延向白雾，红布结结在桩上，堂空而门开，门口长凳无主——桩自己站着。', imageCaption: '界桩堂 · 桩内是账，桩外是雾' },
-  { n: '平流坊', city: '澜京', seat: '澜京', role: '江上债', head: '坊主', law: '江上的账，不收利，只认桨。', ref: '卷陆拾壹' },
+  { n: '平流坊', city: '澜京', seat: '澜京', role: '江上债', head: '坊主', law: '江上的账，不收利，只认桨。', ref: '卷陆拾壹' , image: 'assets/organs/flat-current-quay.webp', imageAlt: '澜江雨夜，平流坊埠头小站灯下，舷外依一桨相靠，铜尺斜立——江上的账，不收利，只认桨。', imageCaption: '平流坊 · 江上的账，不收利，只认桨' },
   { n: '常乐坊', city: '昭京', seat: '昭京', role: '戏与账戏', head: '不设坊主——对台自裁', law: '台上可以绕圈子，账上不行。', ref: '卷伍拾柒', image: 'assets/organs/joyful-stage-office.webp', imageAlt: '昭京木台上空着圆心，侧席置着鼓与戏面，边缘灯火未照成围观审判。', imageCaption: '常乐坊 · 台上绕圈，账上仍须落口。' },
   { n: '钱炉', city: '昭京', seat: '昭京', role: '早钱', head: '炉头', law: '过午的钱回炉。', ref: '卷陆拾肆', image: 'assets/organs/coin-furnace-workshop.webp', imageAlt: '日暮钱炉旁，匠人只铸一小批无字铜钱，旁边是回收铜料的冷却架。', imageCaption: '钱炉 · 过午的钱回炉，铜料另记去处。' },
   { n: '灶', city: null, seat: '家家户户', role: '香火与糖瓜', head: '三十年了，顶班的还是一页白纸', law: '案角永远空一小块——给没来供灶的人家留着。', ref: '卷伍拾捌', image: 'assets/organs/kitchen-hearth-office.webp', imageAlt: '家人围着灶火备餐，桌边放着一本合起的簿子，日常烟火并未变成公门仪式。', imageCaption: '灶 · 留白仍在家中，烟火不作公门凭证。' },
   /* —— v1.52.0 公门补三署 —— */
   { n: '平流坊账房', city: '澜京', seat: '澜京 · 平流坊', role: '坊账与旧行', head: '戚措娘——做了二十六年，旧账一行没销', law: '销了是替人认债，不销是替坊里留一句。', ref: '卷壹佰零叁' , image: 'assets/organs/flat-current-ledger-room.webp', imageAlt: '澜京平流坊账房灯下，老账房与小录事各坐一案，面对同一部老账平分读写，坊货成排于后——销一行不认一债，留着。', imageCaption: '平流坊账房 · 留着，便是留一句还没问出口的话' },
   { n: '街口更棚', city: '钟京', seat: '钟京 · 街口', role: '报更不报人', head: '三千——敲了三十年梆，不记谁家灯亮', law: '只报更次，不报人家；问人家事的财物入公用水桶。', ref: '卷壹佰零伍' , image: 'assets/organs/night-watch-shed.webp', imageAlt: '钟京街口更棚，空椅挂草鞋、半桶雨水、公用水桶与两块散银相伴，檐下木牌记更次——只报更次，不报人家。', imageCaption: '街口更棚 · 报时与报人只隔一层纸' },
-  { n: '捞账船', city: null, seat: '废账海 · 不定所', role: '捞获纸页并晾验', head: '燕不收——捞上来先晾一夜', law: '未经晾验而读者，其读法不算数；空白之页题「未定有无」。', ref: '卷壹佰零陆' }
+  { n: '捞账船', city: null, seat: '废账海 · 不定所', role: '捞获纸页并晾验', head: '燕不收——捞上来先晾一夜', law: '未经晾验而读者，其读法不算数；空白之页题「未定有无」。', ref: '卷壹佰零陆' , image: 'assets/organs/salvaging-barge.webp', imageAlt: '废账海退潮，捞账船满载失传之纸晾于船板，燕不收举竿挑起一页，细看水痕——空白处题「未定有无」。', imageCaption: '捞账船 · 未经晾验而读者，其读法不算数' }
 
 ];
