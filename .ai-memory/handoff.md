@@ -1,7 +1,7 @@
 ## Handoff Checkpoint
 
 **更新时间**: 2026-12-04（v1.71.0 收尾）
-**当前目标**: v1.88.0「故纸九件入景·余一」已交付——故纸再配九件（抄本楼卷线目／红契存疑·白契对验单／推步台岁名牌式／听火簿附条赤京炉坊式／图房则例两本并置／街口更规钟京／捞纸晾验式废账海／平流坊旧账留行式／传更签式），皆 1200×800，assets/docs/*.webp；故纸 25/26，余「在途粮报单·转脚式」一件，下一轮补齐即全册；公门十六署全有图；异闻全册一百零六卷有图；货殖两张大底图与仓务卡底图不动；v1.87.0 及更早各版保留。
+**当前目标**: v1.89.0「故纸全册·二十六件」已交付——在途粮报单·转脚式补齐（澜江竹箔滩头夕阳，稻谷样袋／木勺／里程码铜钩／谷穗朱封），故纸自此全册二十六件有图；至此全站所有原创图景无缺（人物/众生/界桩/道桥/京/地物/境界/岁令/货殖/庭审/故纸/公门/异闻/苍穹器件/见物）；货殖两张大底图与仓务卡底图不动；v1.88.0 及更早各版保留。
 **当前阶段**: 已交付 / 已推送
 **完成度**: 100%（v1.70.1 main@1588b2e；v1.70.2 本轮已提交推送）
 
@@ -15,6 +15,7 @@
 
 ### 未完成
 
+- 已交付 v1.89.0 故纸全册·二十六件：`assets/docs/grain-transit-ticket.webp`（此前 v1.88.0 余此一件）；至此图集不再有缺。
 - 已交付 v1.88.0 故纸九件入景·余一：`assets/docs/copy-tower-thread-register.webp`、`red-deed-check-slip.webp`、`star-terrace-tag.webp`、`quench-ledger-slip.webp`、`map-two-volumes.webp`、`street-bell-rule.webp`、`paper-drying-instruction.webp`、`old-ledger-line-keeper.webp`、`bell-pass-slip.webp`；故纸 25/26，余「在途粮报单·转脚式」。
 - 已交付 v1.87.0 公门十六署齐·故纸七件入景：`assets/organs/flat-current-quay.webp`（平流坊）、`salvaging-barge.webp`（捞账船）；`assets/docs/stake-contract.webp`、`lamplighter-house-rules.webp`、`nine-tier-rule.webp`、`stage-facing-rule.webp`、`morning-mint-rule.webp`、`stake-four-tag.webp`、`kitchen-god-report.webp`；公门十六署全有图，故纸 16/26。
 - 已交付 v1.86.0 公门九处·天账庭至街口更棚：`assets/organs/heaven-ledger-court.webp`（天账庭）、`registry-office`、`sun-hanging-hall`、`frost-edge-pavilion`、`star-step-terrace`、`nether-ticket-vault`、`hundred-stakes-hall`、`flat-current-ledger-room`、`night-watch-shed`，1200×800；公门十四署有图，余平流坊与捞账船两处。
