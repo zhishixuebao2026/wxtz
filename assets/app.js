@@ -55,6 +55,11 @@
     'assets/docs/lamplighter-house-rules.webp':[1200,800],'assets/docs/nine-tier-rule.webp':[1200,800],
     'assets/docs/stage-facing-rule.webp':[1200,800],'assets/docs/morning-mint-rule.webp':[1200,800],
     'assets/docs/stake-four-tag.webp':[1200,800],'assets/docs/kitchen-god-report.webp':[1200,800],
+    'assets/docs/copy-tower-thread-register.webp':[1200,800],'assets/docs/red-deed-check-slip.webp':[1200,800],
+    'assets/docs/star-terrace-tag.webp':[1200,800],'assets/docs/quench-ledger-slip.webp':[1200,800],
+    'assets/docs/map-two-volumes.webp':[1200,800],'assets/docs/street-bell-rule.webp':[1200,800],
+    'assets/docs/paper-drying-instruction.webp':[1200,800],'assets/docs/old-ledger-line-keeper.webp':[1200,800],
+    'assets/docs/bell-pass-slip.webp':[1200,800],'assets/docs/undefined.webp':[1200,800],
     'assets/docs/boundary-hall-bridge-measure.webp':[1200,800],'assets/docs/copy-hall-check-slip.webp':[1200,800],
     'assets/docs/fish-scale-master-atlas.webp':[1200,800],'assets/docs/fog-village-lamp-register.webp':[1200,800],
     /* trials */
