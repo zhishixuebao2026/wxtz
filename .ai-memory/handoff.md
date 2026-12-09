@@ -1,7 +1,7 @@
 ## Handoff Checkpoint
 
-**更新时间**: 2026-12-04（v1.70.2 收尾）
-**当前目标**: v1.70.2「异景留白 · 同景留图」——非人物配图复用审查完成，撤七处错图改留白，待提交。
+**更新时间**: 2026-12-04（v1.71.0 收尾）
+**当前目标**: v1.89.0「故纸全册·二十六件」已交付——在途粮报单·转脚式补齐（澜江竹箔滩头夕阳，稻谷样袋／木勺／里程码铜钩／谷穗朱封），故纸自此全册二十六件有图；至此全站所有原创图景无缺（人物/众生/界桩/道桥/京/地物/境界/岁令/货殖/庭审/故纸/公门/异闻/苍穹器件/见物）；货殖两张大底图与仓务卡底图不动；v1.88.0 及更早各版保留。
 **当前阶段**: 已交付 / 已推送
 **完成度**: 100%（v1.70.1 main@1588b2e；v1.70.2 本轮已提交推送）
 
@@ -15,7 +15,25 @@
 
 ### 未完成
 
-- v1.70.2 非人物配图去重：待提交（本轮）。全站 16 组复用图按「同处多视图 / 不同实体套同图」分流，撤甲二、甲九、甲十一三桩与野史道、律水道、昼闻道、历术道四道共七处，改 `imageBlank`；保留同处同景复用并由 `sceneUsers()` 的「此图亦用于」标注（顺修城景 `c.image`→`c.scene` 漏计）；审计过滤留白道路、留白断言扩至六桩三人四道共十三处；版本三处同号 v1.70.2、资源戳 v=213。
+- 已交付 v1.89.0 故纸全册·二十六件：`assets/docs/grain-transit-ticket.webp`（此前 v1.88.0 余此一件）；至此图集不再有缺。
+- 已交付 v1.88.0 故纸九件入景·余一：`assets/docs/copy-tower-thread-register.webp`、`red-deed-check-slip.webp`、`star-terrace-tag.webp`、`quench-ledger-slip.webp`、`map-two-volumes.webp`、`street-bell-rule.webp`、`paper-drying-instruction.webp`、`old-ledger-line-keeper.webp`、`bell-pass-slip.webp`；故纸 25/26，余「在途粮报单·转脚式」。
+- 已交付 v1.87.0 公门十六署齐·故纸七件入景：`assets/organs/flat-current-quay.webp`（平流坊）、`salvaging-barge.webp`（捞账船）；`assets/docs/stake-contract.webp`、`lamplighter-house-rules.webp`、`nine-tier-rule.webp`、`stage-facing-rule.webp`、`morning-mint-rule.webp`、`stake-four-tag.webp`、`kitchen-god-report.webp`；公门十六署全有图，故纸 16/26。
+- 已交付 v1.86.0 公门九处·天账庭至街口更棚：`assets/organs/heaven-ledger-court.webp`（天账庭）、`registry-office`、`sun-hanging-hall`、`frost-edge-pavilion`、`star-step-terrace`、`nether-ticket-vault`、`hundred-stakes-hall`、`flat-current-ledger-room`、`night-watch-shed`，1200×800；公门十四署有图，余平流坊与捞账船两处。
+- 已交付 v1.85.0 异闻终八卷·玖拾八至壹佰零六：`assets/stories/s98.webp`（鳞）、`s99`（两刻）、`s101`（空手）、`s102`（听火）、`s103`（不许销）、`s104`（绕路）、`s105`（梆）、`s106`（晾纸），1200×800；**异闻全册一百零六卷有图**。
+- 已交付 v1.84.0 异闻九卷·捌拾捌至玖拾七：`assets/stories/s88.webp`（桥影）、`s89`（打更）、`s90`（雪终）、`s91`（守台）、`s92`（票吏）、`s94`（悬日）、`s95`（墨池）、`s96`（衙门）、`s97`（线），1200×800；s93 沿用 `93-empty-grid.webp`；异闻九十八卷有图余八卷（卷玖拾捌至壹佰零陆：s98、s99、s101–s106），下一卷卷玖拾捌（鳞）。
+- 已交付 v1.83.0 异闻九卷·柒拾玖至捌拾柒：`assets/stories/s79.webp`/`s81`（廊下雾灯）/`s82`（灯芯）/`s83`（捞字）/`s84`（剪帆）/`s85`（存话）/`s86`（先响）/`s87`（票根），1200×800；s80 沿用既有 `80-copytower.webp`；异闻九十卷有图余十六卷，下一卷卷捌拾捌（桥影）。
+- 已交付 v1.82.0 仓衡三制仓务卡底图：`assets/granary/move-tide-port.webp`（潮签仓·埠尺水位验封签粟船）、`move-balance-loft.webp`（候平仓·棚架湿粮+霉粮一垫）、`move-hearth-village.webp`（邻灶仓·雪天村头灶膛三印即贴）；只作用于 `.gp-move` 卡面层（渐层压暗 92%→55-60%→92% 保正文可读），`.granary-hero` 与首页 `ledger-atmosphere` 两张大底图不动；三季卡复用同图。
+- 已交付 v1.81.0 仓衡三制底图与异闻九卷：`assets/granary/granary-port-dawn.webp`（1900×706，仓埠晨景，`.granary-hero` 整节包裹，渐层压暗保正文可读）；`assets/stories/` s70–s78（s70–s78，1200×800）；异闻八十一卷有图余二十五卷，下一卷卷柒拾玖（司秤）；公门 11 处待后续。
+- 已交付 v1.80.0 异闻十卷连补：`assets/stories/` s60–s69（s60/s61/s62/s63/s64/s65/s66/s67/s68/s69，1200×800）；s60 雾账界桩、s61 半江船票、s62 存·纸船灯、s63 赊·留格空白、s64 早钱·炉火听铜、s65 门神·斜账桃枝、s66 灯匠·里层字、s67 第五问·待、s68 待归·独白沐光、s69 补页人·墨尚未干；异闻七十二卷有图余三十四卷；用户已确认 v1.77/78 黑金线稿九批**不再重画**（维持现状）。
+- 已交付 v1.79.0 异闻十卷入册：`assets/stories/` s49–s59（s49/s50/s51/s53/s54/s55/s56/s57/s58/s59，1200×800，sNN.webp 命名）；s49 衡人立雨、s50 鉴真司一桌一鼓、s51 锈铜秤砣、s53 雪夜檐灯挂空牌、s54 墨序司雾裹纸山、s55 白雪空院日镜认领、s56 玄京夜市星命档口、s57 对台账戏、s58 灶前纸角三钱、s59 老槐破路；**风格改用电影质感写实概念绘**，不再沿用黑金线稿（用户明确提点：原有图都不是这种风格）；异闻六十二卷有图余四十四卷，下一卷卷陆拾；公门 11 处待后续。
+- 已交付 v1.78.0 货殖收官与异闻起补：`assets/goods/` 末批八张（ink-post/strange-records/moisture-incense/boundary-stone/smoke-fire-ledger/stake-measuring-rope/broken-script-jar/undecided-paper）；`assets/stories/` 两张按最新 sNN.webp 规范命名（s46 收昼、s48 老居民，1200×800）；异闻尚余 54 卷未配图，按卷序推进；公门实况 11 处无图（审计「五处公门」是硬编码五件，不禁超额；字笺清零后公门是次大待补区）。
+- 已交付 v1.77.0 货殖字笺第二批：`assets/goods/` 十张 1200×800（heart-drum/hear-rain-umbrella/black-gauze-jade/pigeon-tally/mountain-tendril/borrowed-time-lichen/white-fox-fire/snow-tally/pure-ash/funeral-paper-umbrella，注意借名岫京时芝用 borrowed-time-lichen 与玄京 time-lichen 区分）；余 8 处字笺待末批。
+- 已交付 v1.76.0 货殖字笺首批：`assets/goods/` 十张 1200×800（setting-ink-cake/three-century-paper/five-grain-ledger/weight-sunk-wine/nine-turn-gold/palm-furnace/time-lichen/star-chart-rubbing/living-leaf-note/river-heart-inkstone）；goods 渲染器本有 goods-figure 钩子，字笺占位按条目 image 字段自动让位。
+- 已交付 v1.75.0 岁令底图与庭审故纸补像：`assets/suiling/m01–m12`（800×800 十二月令底图）、`assets/trials/` 四张、`assets/docs/` 四张（1200×800）；庭审渲染器首有图栏（仿 organ-card）；岁令卡以 `.bg-s01–12` 三层半透明挂底图，重心随母题偏移。
+- 已交付 v1.74.0 人物补像：`assets/portraits/si-ye-ren.webp`、`wuming-shaonian.webp`、`tufang-huashou.webp`（单幅 <250 KiB，画像红线比众生更严）；邪路不露脸、修士写下山、公门写案头。
+- 已交付 v1.73.0 众生补图：`assets/beings/11-*.webp`～`14-*.webp` 四众意象（1536×1024），众生谱十四众全有像、留白清零；捞字童补图时保留 v1.70 撤图旧注并加 v1.73 重绘注。
+- 已交付 v1.72.0 境界底图：`assets/levels/lv0-*.webp`～`lv8-*.webp` 九幅近黑墨纸极淡线描母题，`.lv.bg-lv*` 三层背景（墨纱＋图＋卡底色），窄屏按母题重心 `background-position` 裁切；九图入离线册。
+- 已交付 v1.71.0 留白归图：十三处错配留白归位十处——六桩（枢野销桩、无字京桩、道旁桩、推步台桩、淬火簿桩、除夜桩）与四道（历术道、律水道、昼闻道、野史道）补绘入图；三人留白保留。画脉约定：桩近景承暗调写实、道远途承写意、北雪道承水墨；新图一律无可辨文字、1200×800 轻量 WebP（≤400KB）入离线册与 `WX_IMAGE_SIZES` 像素表，图注含撤图/存疑缘由。审计留白断言桩道清零、三人断言保留；版本三处同号 v1.71.0、资源戳 v=214。
 - 沙箱 git 无 GitHub 凭据，推送走 `github-connector` 技能的 `get_token.sh` + 一次性 `http.extraheader`，token 不写入 `.git/config`、不回显。
 - 两个待定设定已按默认推荐执行并写入更新志：灰廊口两簿互记为同一处；首页信息架构不动（保留式改造）。
 

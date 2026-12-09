@@ -7,6 +7,7 @@
 var WXTRIALS = [
   {
     id: 'bridge-lamp', no: '一', title: '金沟桥借灯', place: '晏京 · 金沟三桥', cityId: 'yan',
+    image: 'assets/trials/bridge-lamp.webp', imageAlt: '子夜涨水，石桥脚下还差最后一枚楔钉的光；岸上十二户人家各守一盏灯，一盏被提离队伍、悬在桥脚——借来的光。', imageCaption: '金沟桥借灯 · 借来的光，不算已同意。',
     law: ['守恒律', '勾稽律'],
     premise: '子夜涨水，桥脚尚差六灯刻的照明（一盏灯油燃一刻，记一灯刻），桥匠才能把最后一枚楔钉敲稳。丰仓秤旁，十二户人家各守一盏灯。账房可以借光，却不能把「无人反对」记作「已经同意」。',
     question: '灯从哪里来，谁来认这笔支出？',
@@ -31,6 +32,7 @@ var WXTRIALS = [
   },
   {
     id: 'nameless-copy', no: '二', title: '抄本楼的空名', place: '闻京 · 抄本楼', cityId: 'wen',
+    image: 'assets/trials/nameless-copy.webp', imageAlt: '抄本楼案头摊开的空账册，半页救人手记，姓名一栏空着；笔搁在空目录卡上，印格还空。', imageCaption: '抄本楼的空名 · 留白，后人也许再找不到那半页字。',
     law: ['证伪律', '勾稽律'],
     premise: '一位无名旅客在闻京住了三日，留下半页救人的手记，姓名一栏却始终空白。楼中催着封卷：若补上一个猜来的姓名，目录就能齐；若留白，后人也许再找不到那半页字。',
     question: '要补齐一行字，还是补齐它的来路？',
@@ -55,6 +57,7 @@ var WXTRIALS = [
   },
   {
     id: 'stake-three-steps', no: '三', title: '北三七桩退三步', place: '野京 · 北三七里', cityId: 'ye',
+    image: 'assets/trials/stake-three-steps.webp', imageAlt: '雾里河滩，一根界桩立在内侧三步，身后是旧桩孔一行、水边又一行空孔；平石上一枚朱印，只盖得一处。', imageCaption: '北三七桩退三步 · 一枚朱印，不能同时盖在两处。',
     law: ['守恒律', '勾稽律'],
     premise: '一根界桩一夜内向里退了三步。桩内十二户人家忽然成了账外人；若把桩推回去，桩外一段从未丈量过的河滩又会被算进来。界桩堂只剩一枚朱印，不能同时盖在两处。',
     question: '先救哪一边，才不把另一边抹掉？',
@@ -80,6 +83,7 @@ var WXTRIALS = [
   /* —— v1.52.0 第四案：空白之页 —— */
   {
     id: 'blank-page', no: '四', title: '空白页入册', place: '废账海 · 捞账船', cityId: '', placeId: 'debtless-sea',
+    image: 'assets/trials/blank-page.webp', imageAlt: '暗架厚册板之间，一页空白纸夹进板缝，松松系一线朱绳，垂一枚空白木牌，一盏低灯。', imageCaption: '空白页入册 · 未定有无，先夹进板缝。',
     law: ['证伪律', '勾稽律'],
     premise: '捞账人从废账海捞起一页空白纸。它可能是被水泡掉了字，也可能是本来就没写过。船上的规矩是：晾一夜再读；读完仍看不出，就夹进板缝，题「未定有无」。岸上的书办催着要入册，说册上不能有一页白的。',
     question: '这一页怎么写进册里？',

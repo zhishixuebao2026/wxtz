@@ -41,6 +41,8 @@
     'assets/beings/05-seal-spirit.webp':[1536,1024],'assets/beings/06-white-remnant.webp':[1536,1024],
     'assets/beings/07-between-periods.webp':[1536,1024],'assets/beings/08-altered-record.webp':[1536,1024],
     'assets/beings/09-night-eraser.webp':[1536,1024],'assets/beings/10-boundary-post-spirit.webp':[1536,1024],
+    'assets/beings/11-patrol-stake-soldier.webp':[1536,1024],'assets/beings/12-terrace-keeper.webp':[1536,1024],
+    'assets/beings/13-ticket-clerk.webp':[1536,1024],'assets/beings/14-character-fisher.webp':[1536,1024],
     /* cities */
     'assets/cities/bai.webp':[1440,960],'assets/cities/chi.webp':[1440,960],'assets/cities/lan.webp':[1440,960],'assets/cities/ming.webp':[1440,960],
     'assets/cities/shu.webp':[1440,960],'assets/cities/wen.webp':[1672,941],'assets/cities/wuzi.webp':[1672,941],'assets/cities/xiu.webp':[1440,960],
@@ -49,9 +51,33 @@
     /* docs */
     'assets/docs/five-questions-board.webp':[1200,800],'assets/docs/frost-day-register.webp':[1200,800],
     'assets/docs/heaven-court-order.webp':[1200,800],'assets/docs/keep-open-petition.webp':[1200,800],
-    'assets/docs/three-witness-slip.webp':[1200,800],
+    'assets/docs/three-witness-slip.webp':[1200,800],'assets/docs/stake-contract.webp':[1200,800],
+    'assets/docs/lamplighter-house-rules.webp':[1200,800],'assets/docs/nine-tier-rule.webp':[1200,800],
+    'assets/docs/stage-facing-rule.webp':[1200,800],'assets/docs/morning-mint-rule.webp':[1200,800],
+    'assets/docs/stake-four-tag.webp':[1200,800],'assets/docs/kitchen-god-report.webp':[1200,800],
+    'assets/docs/copy-tower-thread-register.webp':[1200,800],'assets/docs/red-deed-check-slip.webp':[1200,800],
+    'assets/docs/star-terrace-tag.webp':[1200,800],'assets/docs/quench-ledger-slip.webp':[1200,800],
+    'assets/docs/map-two-volumes.webp':[1200,800],'assets/docs/street-bell-rule.webp':[1200,800],
+    'assets/docs/paper-drying-instruction.webp':[1200,800],'assets/docs/old-ledger-line-keeper.webp':[1200,800],
+    'assets/docs/bell-pass-slip.webp':[1200,800],'assets/docs/grain-transit-ticket.webp':[1200,800],
+    'assets/docs/boundary-hall-bridge-measure.webp':[1200,800],'assets/docs/copy-hall-check-slip.webp':[1200,800],
+    'assets/docs/fish-scale-master-atlas.webp':[1200,800],'assets/docs/fog-village-lamp-register.webp':[1200,800],
+    /* trials */
+    'assets/trials/blank-page.webp':[1200,800],'assets/trials/bridge-lamp.webp':[1200,800],
+    'assets/trials/nameless-copy.webp':[1200,800],'assets/trials/stake-three-steps.webp':[1200,800],
     /* goods */
     'assets/goods/cloud-ridge-tea.webp':[1200,800],'assets/goods/day-alum.webp':[1200,800],'assets/goods/granary-transfer-tag.webp':[1200,800],
+    'assets/goods/setting-ink-cake.webp':[1200,800],'assets/goods/three-century-paper.webp':[1200,800],'assets/goods/five-grain-ledger.webp':[1200,800],
+    'assets/goods/weight-sunk-wine.webp':[1200,800],'assets/goods/nine-turn-gold.webp':[1200,800],'assets/goods/palm-furnace.webp':[1200,800],
+    'assets/goods/time-lichen.webp':[1200,800],'assets/goods/star-chart-rubbing.webp':[1200,800],'assets/goods/living-leaf-note.webp':[1200,800],
+    'assets/goods/river-heart-inkstone.webp':[1200,800],
+    'assets/goods/heart-drum.webp':[1200,800],'assets/goods/hear-rain-umbrella.webp':[1200,800],'assets/goods/black-gauze-jade.webp':[1200,800],
+    'assets/goods/pigeon-tally.webp':[1200,800],'assets/goods/mountain-tendril.webp':[1200,800],'assets/goods/borrowed-time-lichen.webp':[1200,800],
+    'assets/goods/white-fox-fire.webp':[1200,800],'assets/goods/snow-tally.webp':[1200,800],'assets/goods/pure-ash.webp':[1200,800],
+    'assets/goods/funeral-paper-umbrella.webp':[1200,800],
+    'assets/goods/ink-post.webp':[1200,800],'assets/goods/strange-records.webp':[1200,800],'assets/goods/moisture-incense.webp':[1200,800],
+    'assets/goods/boundary-stone.webp':[1200,800],'assets/goods/smoke-fire-ledger.webp':[1200,800],'assets/goods/stake-measuring-rope.webp':[1200,800],
+    'assets/goods/broken-script-jar.webp':[1200,800],'assets/goods/undecided-paper.webp':[1200,800],
     'assets/goods/official-dispatch-seal.webp':[1200,800],'assets/goods/remembered-iron.webp':[1200,800],'assets/goods/return-ticket.webp':[1200,800],
     'assets/goods/star-plate.webp':[1200,800],'assets/goods/sun-dial-record.webp':[1200,800],'assets/goods/twelve-tone-bell.webp':[1200,800],
     'assets/goods/waterway-pass.webp':[1200,800],
@@ -66,10 +92,22 @@
     'assets/map-scenes/route-north.webp':[1200,800],'assets/map-scenes/route-return-ticket.webp':[1280,853],
     'assets/map-scenes/route-river.webp':[1200,800],'assets/map-scenes/route-scale-road.webp':[1200,800],
     'assets/map-scenes/route-snow-ledger.webp':[1200,800],'assets/map-scenes/stake-riverbank.webp':[1200,800],
+    'assets/map-scenes/stake-erased-pass.webp':[1200,800],'assets/map-scenes/stake-blank-page.webp':[1200,800],
+    'assets/map-scenes/stake-ward-road.webp':[1200,800],'assets/map-scenes/stake-newyear-bell.webp':[1200,800],
+    'assets/map-scenes/route-sound-water.webp':[1200,800],'assets/map-scenes/route-dayfile.webp':[1200,800],
+    'assets/map-scenes/route-frontier-report.webp':[1200,800],
+    'assets/map-scenes/stake-observatory-steps.webp':[1200,800],'assets/map-scenes/stake-quench-register.webp':[1200,800],
+    'assets/map-scenes/route-calendar-art.webp':[1200,800],
     /* organs */
     'assets/organs/coin-furnace-workshop.webp':[1200,800],'assets/organs/ink-order-office.webp':[1200,800],
     'assets/organs/joyful-stage-office.webp':[1200,800],'assets/organs/kitchen-hearth-office.webp':[1200,800],
-    'assets/organs/verification-balance-hall.webp':[1200,800],
+    'assets/organs/verification-balance-hall.webp':[1200,800],'assets/organs/heaven-ledger-court.webp':[1200,800],
+    'assets/organs/flat-current-quay.webp':[1200,800],
+    'assets/organs/salvaging-barge.webp':[1200,800],
+    'assets/organs/registry-office.webp':[1200,800],'assets/organs/sun-hanging-hall.webp':[1200,800],
+    'assets/organs/frost-edge-pavilion.webp':[1200,800],'assets/organs/star-step-terrace.webp':[1200,800],
+    'assets/organs/nether-ticket-vault.webp':[1200,800],'assets/organs/hundred-stakes-hall.webp':[1200,800],
+    'assets/organs/flat-current-ledger-room.webp':[1200,800],'assets/organs/night-watch-shed.webp':[1200,800],
     /* places */
     'assets/places/ash-corridor.webp':[1536,1024],'assets/places/ashen-corridor-outpost.webp':[1536,1024],
     'assets/places/beacon-wall-watch.webp':[1200,800],'assets/places/cancellation-pit.webp':[1536,1024],
@@ -91,6 +129,8 @@
     'assets/portraits/tie-wuming.webp':[1200,896],'assets/portraits/tuo-qingzhi.webp':[1448,1086],'assets/portraits/wenren-heng.webp':[900,1200],
     'assets/portraits/wu-zhongren.webp':[1448,1086],'assets/portraits/xiao-lushi.webp':[1448,1086],'assets/portraits/xu-liubai.webp':[1448,1086],
     'assets/portraits/xue-housheng.webp':[1448,1086],'assets/portraits/yan-busou.webp':[960,640],'assets/portraits/zheng-wu.webp':[1200,900],
+    'assets/portraits/si-ye-ren.webp':[1200,900],'assets/portraits/wuming-shaonian.webp':[900,1200],
+    'assets/portraits/tufang-huashou.webp':[1200,900],
     /* stories */
     'assets/stories/01-hook-needle.webp':[1536,1024],'assets/stories/02-night-bell.webp':[1536,1024],
     'assets/stories/03-floating-ledgers.webp':[1536,1024],'assets/stories/04-wordless-guest.webp':[1376,768],
@@ -114,7 +154,20 @@
     'assets/stories/s35.webp':[1376,768],'assets/stories/s36.webp':[1376,768],'assets/stories/s37.webp':[1376,768],
     'assets/stories/s38.webp':[1536,652],'assets/stories/s40.webp':[1376,768],'assets/stories/s41.webp':[1376,768],
     'assets/stories/s42.webp':[1376,768],'assets/stories/s43.webp':[1376,768],'assets/stories/s44.webp':[1376,768],
-    'assets/stories/s45.webp':[1376,768],
+    'assets/stories/s45.webp':[1376,768],'assets/stories/s46.webp':[1200,800],'assets/stories/s48.webp':[1200,800],
+    'assets/stories/s49.webp':[1200,800],'assets/stories/s50.webp':[1200,800],'assets/stories/s51.webp':[1200,800],'assets/stories/s53.webp':[1200,800],'assets/stories/s54.webp':[1200,800],
+    'assets/stories/s55.webp':[1200,800],'assets/stories/s56.webp':[1200,800],'assets/stories/s57.webp':[1200,800],'assets/stories/s58.webp':[1200,800],'assets/stories/s59.webp':[1200,800],
+    'assets/stories/s60.webp':[1200,800],'assets/stories/s61.webp':[1200,800],'assets/stories/s62.webp':[1200,800],'assets/stories/s63.webp':[1200,800],'assets/stories/s64.webp':[1200,800],
+    'assets/stories/s65.webp':[1200,800],'assets/stories/s66.webp':[1200,800],'assets/stories/s67.webp':[1200,800],'assets/stories/s68.webp':[1200,800],'assets/stories/s69.webp':[1200,800],
+    'assets/stories/s70.webp':[1200,800],'assets/stories/s71.webp':[1200,800],'assets/stories/s72.webp':[1200,800],'assets/stories/s73.webp':[1200,800],'assets/stories/s74.webp':[1200,800],
+    'assets/stories/s75.webp':[1200,800],'assets/stories/s76.webp':[1200,800],'assets/stories/s77.webp':[1200,800],'assets/stories/s78.webp':[1200,800],
+    'assets/stories/s79.webp':[1200,800],'assets/stories/s81.webp':[1200,800],'assets/stories/s82.webp':[1200,800],'assets/stories/s83.webp':[1200,800],
+    'assets/stories/s84.webp':[1200,800],'assets/stories/s85.webp':[1200,800],'assets/stories/s86.webp':[1200,800],'assets/stories/s87.webp':[1200,800],
+    'assets/stories/s88.webp':[1200,800],'assets/stories/s89.webp':[1200,800],'assets/stories/s90.webp':[1200,800],'assets/stories/s91.webp':[1200,800],
+    'assets/stories/s92.webp':[1200,800],'assets/stories/s94.webp':[1200,800],'assets/stories/s95.webp':[1200,800],'assets/stories/s96.webp':[1200,800],
+    'assets/stories/s97.webp':[1200,800],'assets/stories/s98.webp':[1200,800],'assets/stories/s99.webp':[1200,800],'assets/stories/s101.webp':[1200,800],
+    'assets/stories/s102.webp':[1200,800],'assets/stories/s103.webp':[1200,800],'assets/stories/s104.webp':[1200,800],'assets/stories/s105.webp':[1200,800],
+    'assets/stories/s106.webp':[1200,800],
   };
   function markImage(img) {
     if (!img || img.getAttribute('data-wx-img') === '1') return;
@@ -2193,6 +2246,7 @@
     wrap.innerHTML = '';
     WXCORE.levels.list.forEach(function (lv) {
       var card = el('article', 'lv' + (lv.ghost ? ' ghost' : ''));
+      card.classList.add('bg-' + lv.id);
       if (lv.ghost) card.appendChild(txt(el('span', 'ghost-rib'), '存疑'));
       card.appendChild(txt(el('div', 'lv-num'), lv.numeral));
       card.appendChild(txt(el('h4', 'lv-name'), lv.name));
@@ -2495,6 +2549,19 @@
         else openCity(c.cityId);
       });
       head.appendChild(place); card.appendChild(head);
+      /* v1.75.0 庭审四笔有像：图栏与公门 / 故纸同构 */
+      if (c.image) {
+        var trialFig = el('figure', 'trial-figure');
+        var trialImg = el('img', 'trial-image');
+        trialImg.src = c.image;
+        trialImg.alt = c.imageAlt || (c.title + '意象');
+        trialImg.width = 1200; trialImg.height = 800;
+        trialImg.loading = 'lazy'; trialImg.decoding = 'async';
+        trialFig.appendChild(trialImg);
+        if (c.imageCaption) trialFig.appendChild(txt(el('figcaption', 'trial-figcaption'), c.imageCaption));
+        card.appendChild(trialFig);
+        markImage(trialImg);
+      }
       var laws = el('div', 'trial-laws');
       c.law.forEach(function (law) { laws.appendChild(txt(el('span', 'trial-law'), law)); });
       card.appendChild(laws);
@@ -2556,6 +2623,9 @@
       var moves = el('div', 'gp-moves');
       mode.moves.forEach(function (m, i) {
         var row = el('article', 'gp-move');
+        if (m.store === '潮签仓') row.classList.add('bg-tide');
+        else if (m.store === '候平仓') row.classList.add('bg-balance');
+        else if (m.store === '邻灶仓') row.classList.add('bg-hearth');
         row.appendChild(txt(el('span', 'gp-step'), '0' + (i + 1)));
         row.appendChild(txt(el('h4', 'gp-store'), m.store));
         row.appendChild(txt(el('p', 'gp-act'), m.act));
@@ -3150,9 +3220,11 @@
     txt($('#suilingPre'), WXSUILING.pre);
     var grid = $('#suilingGrid');
     grid.innerHTML = '';
-    WXSUILING.months.forEach(function (mo) {
+    WXSUILING.months.forEach(function (mo, mi) {
       var card = el('article', 'suiling-card');
       card.id = 'suiling-' + mo.m;
+      /* v1.75.0 岁令底图：十二月令各一图 */
+      card.classList.add('bg-s' + String(mi + 1).padStart(2, '0'));
       card.appendChild(txt(el('p', 'kicker'), mo.m));
       card.appendChild(txt(el('h4'), mo.name));
       card.appendChild(txt(el('p', 'order'), mo.order));
