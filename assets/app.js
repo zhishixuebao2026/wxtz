@@ -3255,16 +3255,16 @@
     lrBuild();
     var grid = $('#organGrid');
     if (!grid || typeof WXORGANS === 'undefined') return;
-    txt($('#organLead'), cnNum(WXORGANS.length) + '署分三门：中界中枢不系一京，京署各守其职，灶司在人家门内。看主事与署规，点城入图，点卷回案。');
+    txt($('#organLead'), cnNum(WXORGANS.length) + '署分三门：中界中枢不系一京，京署各守其职，灶司与捞船不在官京之列。看主事与署规，点城入图，点卷回案。');
     grid.addEventListener('click', function (e) {
       var lx = e.target.closest ? e.target.closest('.lx') : null;
       if (lx) lrGo(lx);
     });
     grid.innerHTML = '';
     var groups = [
-      { id: 'center', label: '中界中枢', note: '不系一京 · 守总账与墨序', rows: WXORGANS.filter(function (g) { return !g.city && g.n !== '灶'; }) },
+      { id: 'center', label: '中界中枢', note: '不系一京 · 守总账与墨序', rows: WXORGANS.filter(function (g) { return !g.city && g.n !== '灶' && g.n !== '捞账船'; }) },
       { id: 'city', label: '京署职司', note: '有署有籍 · 各守一项分寸', rows: WXORGANS.filter(function (g) { return !!g.city; }) },
-      { id: 'folk', label: '民间香火', note: '家家户户 · 留一格给未到之人', rows: WXORGANS.filter(function (g) { return g.n === '灶'; }) }
+      { id: 'folk', label: '民间与页外', note: '家家灶火与海上孤舟 · 不隶一京', rows: WXORGANS.filter(function (g) { return g.n === '灶' || g.n === '捞账船'; }) }
     ];
     groups.forEach(function (group) {
       if (!group.rows.length) return;
@@ -3282,7 +3282,7 @@
         card.id = 'organ-' + g.n;
         var head = el('header', 'office-head');
         head.appendChild(txt(el('span', 'office-role'), g.role));
-        head.appendChild(txt(el('span', 'office-scope'), group.id === 'center' ? '中枢' : group.id === 'folk' ? '民间' : g.city));
+        head.appendChild(txt(el('span', 'office-scope'), group.id === 'center' ? '中枢' : group.id === 'folk' ? (g.n === '捞账船' ? '页外' : '民间') : g.city));
         card.appendChild(head);
         card.appendChild(txt(el('h4'), g.n));
         if (g.image) {
@@ -3824,7 +3824,8 @@
     }
     PAGE_HOOKS.characters = openProfile;
 
-    txt($('#charsLead'), cnNum(WXCHARS.length) + '人，' + cnNum(WXCHARS.filter(function (c) { return c.cat === '塔主'; }).length) + '塔主；' + cnNum(WXCHARS.filter(function (c) { return c.portrait; }).length) + '幅有据画像；' + cnNum(WXCHARS.filter(function (c) { return !c.portrait; }).length) + '位只见代称或传闻、无可核定相貌者留白。点人物看详传，画像可全屏细观。');
+    var blankCharCnt = WXCHARS.filter(function (c) { return !c.portrait; }).length;
+    txt($('#charsLead'), cnNum(WXCHARS.length) + '人，' + cnNum(WXCHARS.filter(function (c) { return c.cat === '塔主'; }).length) + '塔主；' + cnNum(WXCHARS.filter(function (c) { return c.portrait; }).length) + '幅画像' + (blankCharCnt ? '；' + cnNum(blankCharCnt) + '位只见代称或传闻、无可核定相貌者留白' : '（全册已齐，其中仅存代称者以不露脸意象绘之）') + '。点人物看详传，画像可全屏细观。');
     grid.addEventListener('click', function (e) {
       var profile = e.target.closest ? e.target.closest('[data-character-profile]') : null;
       if (profile) { openProfile(profile.getAttribute('data-character-profile')); return; }
@@ -4080,7 +4081,7 @@
       var vd = el('div', 'j-verdict');
       if (sz < 0) {
         vd.className += ' j-hollow';
-        vd.appendChild(txt(el('span'), '判语：四柱不平。实在为负 ' + sz + '，此账透支——透支之数，年结加息偿还。'));
+        vd.appendChild(txt(el('span'), '判语：四柱未合。实在亏空 ' + Math.abs(sz) + '——差数先挂待核，须查明来路与漏项，不径作新债。'));
       } else if (sz === 0) {
         vd.className += ' j-ok';
         vd.appendChild(txt(el('span'), '判语：四柱归零。两手空空，一尘不染——给出去的才是我的。'));

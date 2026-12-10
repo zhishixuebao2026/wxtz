@@ -79,7 +79,7 @@ var WXPLACES = [
   { id: 'ashen-river-ferry', name: '灰河渡', region: '冥京 · 城下灰河', image: 'assets/cities/ming.webp', cityId: 'ming', cityShow: false,
     alt: '冥京石阶一层层下沉，息壤坊与无字票库隔着灰河相望，灯火安静。',
     imageCaption: '灰河渡 · 票随人行，身份另行核对。',
-    note: '河不宽，渡一趟却要验两回：一回验票，一回验人。渡口的规矩是「票不认名」——票只说这人该往哪儿去，不说他是谁；是谁，另由巡桩簿核对。' },
+    note: '河不宽，渡一趟却要验两回：一回验票，一回验人。渡口的规矩是「票不认名」——票只说这人该往哪儿去，不说他是谁；是谁，另由息壤坊籍簿核对。' },
   { id: 'paper-screen-lane', name: '无字纸屏巷', region: '闻京 · 覆瓦街巷', image: 'assets/cities/wen.webp', cityId: 'wen', cityShow: false,
     alt: '雨后闻京的抄本楼与覆瓦街巷层层铺展，楼中无字纸屏映着暖灯。',
     imageCaption: '无字纸屏巷 · 字没丢，只是还没人念。',
