@@ -1,9 +1,9 @@
 ## Handoff Checkpoint
 
-**更新时间**: 2026-12-04（v1.71.0 收尾）
-**当前目标**: v1.89.0「故纸全册·二十六件」已交付——在途粮报单·转脚式补齐（澜江竹箔滩头夕阳，稻谷样袋／木勺／里程码铜钩／谷穗朱封），故纸自此全册二十六件有图；至此全站所有原创图景无缺（人物/众生/界桩/道桥/京/地物/境界/岁令/货殖/庭审/故纸/公门/异闻/苍穹器件/见物）；货殖两张大底图与仓务卡底图不动；v1.88.0 及更早各版保留。
+**更新时间**: 2026-12-10（v1.90.0 收尾）
+**当前目标**: v1.90.0「全册通校·账面归位」已交付并推送（main@5429f97）——按外部审查清单订正全册错字、衍字、标点与病句，修正单卷硬错（雪终、议息、捞字、早钱、小像与梆子字数）与跨卷勾稽（卷线长短、更夫规矩否定词倒置、听火附条防跳读、关系网人物错配、历纪与故纸错引卷号、人物小传出处、公门自相矛盾与串署），界面账面归位（人物志导语、四柱验算器判语、捞账船归入「民间与页外」、拾句与巷约导语），更新志与溯源簿净言；版本三处同号 v1.90.0、资源戳 v=233；图集无缺状态不变。
 **当前阶段**: 已交付 / 已推送
-**完成度**: 100%（v1.70.1 main@1588b2e；v1.70.2 本轮已提交推送）
+**完成度**: 100%（v1.90.0 main@5429f97 已推送 origin/main）
 
 ### 已完成（相对 528cf5e，全部在 0d9ddcc 推送到 origin/main）
 
@@ -15,6 +15,7 @@
 
 ### 未完成
 
+- 已交付 v1.90.0 全册通校·账面归位：只执行审查清单「可执行修改」一组（E-01～E-38），共 166 处精确替换，16 个文件；清单「需作者拍板」一组（D-01～D-11）与「刻意设计勿改」一组（K-01～K-05）未动；锚点唯一性预检 166 处全部命中，审计十六科全绿，320/390/768/1440/1920 五档零横向溢出。
 - 已交付 v1.89.0 故纸全册·二十六件：`assets/docs/grain-transit-ticket.webp`（此前 v1.88.0 余此一件）；至此图集不再有缺。
 - 已交付 v1.88.0 故纸九件入景·余一：`assets/docs/copy-tower-thread-register.webp`、`red-deed-check-slip.webp`、`star-terrace-tag.webp`、`quench-ledger-slip.webp`、`map-two-volumes.webp`、`street-bell-rule.webp`、`paper-drying-instruction.webp`、`old-ledger-line-keeper.webp`、`bell-pass-slip.webp`；故纸 25/26，余「在途粮报单·转脚式」。
 - 已交付 v1.87.0 公门十六署齐·故纸七件入景：`assets/organs/flat-current-quay.webp`（平流坊）、`salvaging-barge.webp`（捞账船）；`assets/docs/stake-contract.webp`、`lamplighter-house-rules.webp`、`nine-tier-rule.webp`、`stage-facing-rule.webp`、`morning-mint-rule.webp`、`stake-four-tag.webp`、`kitchen-god-report.webp`；公门十六署全有图，故纸 16/26。
@@ -52,4 +53,4 @@
 
 ### 阻塞项
 
-- 无。
+- 审查清单 D-01～D-11 待作者拍板，其中 D-03（地图南北方位与道里尺度）会反向影响 v1.90.0 的两处：卷叁拾捌《议息》的东西岸改法与卷玖拾《雪终》的桩退三步解法——若选「重调坐标」方案，这两处须回头复核。
